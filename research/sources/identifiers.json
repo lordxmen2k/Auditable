@@ -1,0 +1,697 @@
+{
+ "arxiv": {
+  "adversarial_features": {
+   "arxiv_id": "1905.02175",
+   "expected": "Adversarial Examples Are Not Bugs",
+   "record": {
+    "authors": [
+     "Andrew Ilyas",
+     "Shibani Santurkar",
+     "Dimitris Tsipras",
+     "Logan Engstrom",
+     "Brandon Tran",
+     "Aleksander Madry"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "stat.ML",
+    "published": "2019-05-06",
+    "summary": "Adversarial examples have attracted significant attention in machine learning, but the reasons for their existence and pervasiveness remain unclear. We demonstrate that adversarial examples can be directly attributed to the presence of non-robust features: features derived from patterns in the data distribution that are highly predictive, yet brittle and incomprehensible to humans. After capturing these features within a theoretical framework, we establish their widespread existence in standard datasets. Finally, we present a simple setting where we can rigorously tie the phenomena we observe in practice to a misalignment between the (human-specified) notion of robustness and the inherent geometry of the data.",
+    "title": "Adversarial Examples Are Not Bugs, They Are Features",
+    "updated": "2019-08-12"
+   },
+   "resolved": true
+  },
+  "adversarial_probes": {
+   "arxiv_id": "2608.27954",
+   "expected": "Not to Break, but to Attest",
+   "record": {
+    "authors": [
+     "Cameron Wilding",
+     "Mina Shaker",
+     "Fatemeh Ganji"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CR",
+    "published": "2026-08-28",
+    "summary": "Post-deployment changes to large language models can alter behavior while leaving routine outputs largely unchanged, creating a challenge for AI governance when model weights are proprietary. We present a privacy-preserving zk-SNARK-based audit framework that searches for probes designed in the spirit of adversarial examples to amplify logit drift between an approved model and a modified deployment. Our framework explores complementary probe families under different access models. Token-based probes operate in a black-box setting and require only the input interface, tokenizer, and vocabulary. Embedding-based probes require gray-box access to the embedding interface. Stress probes rely on additional interface capabilities but do not require full white-box access to model weights or architecture. This range allows probe selection to balance sensitivity, access requirements, and deployment cost. We evaluate probe constructions across LLM architectures, model-tampering scenarios representative of post-deployment attacks, and GPU platforms. Importantly, our experimental results demonstrate that token-based probes consistently deliver the strongest mean sensitivity across models and GPU platforms, although operating in a black-box setting. Our Groth16 zk-SNARK workflow remains practical as the probe set scales from 1 to 50, where proving time increases from 1.02 to 1.78 seconds, verification remains near 0.84 seconds, and proof size remains constant.",
+    "title": "Not to Break, but to Attest: Adversarial Probes for Privacy-Preserving LLM Verification",
+    "updated": "2026-08-31"
+   },
+   "resolved": true
+  },
+  "attention": {
+   "arxiv_id": "1706.03762",
+   "expected": "Attention Is All You Need",
+   "record": {
+    "authors": [
+     "Ashish Vaswani",
+     "Noam Shazeer",
+     "Niki Parmar",
+     "Jakob Uszkoreit",
+     "Llion Jones",
+     "Aidan N. Gomez",
+     "Lukasz Kaiser",
+     "Illia Polosukhin"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2017-06-12",
+    "summary": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+    "title": "Attention Is All You Need",
+    "updated": "2023-08-02"
+   },
+   "resolved": true
+  },
+  "attention_lattice_gauge": {
+   "arxiv_id": "2610.37656",
+   "expected": "Attention as Lattice Gauge Theory",
+   "record": {
+    "authors": [
+     "Aakash Sarkar",
+     "Ananya Mukherjee",
+     "Motoshige Sato"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2026-10-27",
+    "summary": "Relations compose through the entity they share - Alice is Bob's mother and Bob is Carol's father, so Alice is Carol's grandmother - and the order matters, since a father's mother is not a mother's father; verifying a composed relation means closing the loop. We show that if each entity's coordinate frame may be rotated independently (per-entity frame freedom), three things follow. In the pure-gauge sector, relations that share no cycle cannot interact at all. The only gauge-invariant score of a triangle is a class function of its holonomy $H = T_{ij} T_{jk} T_{ki}$ - a Wilson loop. And the only equivariant update of an edge is $U = \u03a8(H)\\, T_{ij}$ with $\u03a8$ conjugation-equivariant. Edge attention by Wilson loops is therefore not one design among many but the unique form the symmetry permits. Three communities hold pieces of this form: the commuting-operator embeddings of knowledge graphs are its abelian (commuting) sector; AlphaFold's triangle update and the Edge Transformer have its shape - an edge updated through the third vertex - without its constraints; and lattice QCD builds it equivariantly on lattices. We instantiate the equivariant sub-family on general relational graphs as holonomy attention. With no training and composition alone, it infers unobserved $S_4$ relations on sparse graphs at 0.88 with a fifth of the edges corrupted, at or slightly below specialist synchronization algorithms, where every commutative architecture is capped at 0.083; its holonomy score flags corrupted triangles at AUC 0.99 where commuting scores are capped at 0.76 by a second selection rule, and it separates clusters without labels.",
+    "title": "Attention as Lattice Gauge Theory: Relations Interact Only Through Wilson Loops",
+    "updated": "2026-10-27"
+   },
+   "resolved": true
+  },
+  "calibration": {
+   "arxiv_id": "1706.04599",
+   "expected": "Calibration of Modern Neural Networks",
+   "record": {
+    "authors": [
+     "Chuan Guo",
+     "Geoff Pleiss",
+     "Yu Sun",
+     "Kilian Q. Weinberger"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2017-06-14",
+    "summary": "Confidence calibration -- the problem of predicting probability estimates representative of the true correctness likelihood -- is important for classification models in many applications. We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated. Through extensive experiments, we observe that depth, width, weight decay, and Batch Normalization are important factors influencing calibration. We evaluate the performance of various post-processing calibration methods on state-of-the-art architectures with image and document classification datasets. Our analysis and experiments not only offer insights into neural network learning, but also provide a simple and straightforward recipe for practical settings: on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions.",
+    "title": "On Calibration of Modern Neural Networks",
+    "updated": "2017-08-03"
+   },
+   "resolved": true
+  },
+  "contrastive_decoding": {
+   "arxiv_id": "2210.15097",
+   "expected": "Contrastive Decoding",
+   "record": {
+    "authors": [
+     "Xiang Lisa Li",
+     "Ari Holtzman",
+     "Daniel Fried",
+     "Percy Liang",
+     "Jason Eisner",
+     "Tatsunori Hashimoto",
+     "Luke Zettlemoyer",
+     "Mike Lewis"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2022-10-27",
+    "summary": "Given a language model (LM), maximum probability is a poor decoding objective for open-ended generation, because it produces short and repetitive text. On the other hand, sampling can often produce incoherent text that drifts from the original topics. We propose contrastive decoding (CD), a reliable decoding approach that optimizes a contrastive objective subject to a plausibility constraint. The contrastive objective returns the difference between the likelihood under a large LM (called the expert, e.g. OPT-13B) and a small LM (called the amateur, e.g. OPT-125M), and the constraint ensures that the outputs are plausible. CD is inspired by the fact that the failures of larger LMs (e.g., repetition, incoherence) are even more prevalent in smaller LMs, and that this difference signals which texts should be preferred. CD requires zero additional training, and produces higher quality text than decoding from the larger LM alone. It also works across model scales (OPT-13B and GPT2-1.5B) and significantly outperforms four strong decoding algorithms (e.g., nucleus, top-k) in automatic and human evaluations across wikipedia, news and story domains.",
+    "title": "Contrastive Decoding: Open-ended Text Generation as Optimization",
+    "updated": "2023-07-10"
+   },
+   "resolved": true
+  },
+  "kernel_methods": {
+   "arxiv_id": "2101.11020",
+   "expected": "kernel methods",
+   "record": {
+    "authors": [
+     "Maria Schuld"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "quant-ph",
+    "published": "2021-01-26",
+    "summary": "With near-term quantum devices available and the race for fault-tolerant quantum computers in full swing, researchers became interested in the question of what happens if we replace a supervised machine learning model with a quantum circuit. While such \"quantum models\" are sometimes called \"quantum neural networks\", it has been repeatedly noted that their mathematical structure is actually much more closely related to kernel methods: they analyse data in high-dimensional Hilbert spaces to which we only have access through inner products revealed by measurements. This technical manuscript summarises and extends the idea of systematically rephrasing supervised quantum models as a kernel method. With this, a lot of near-term and fault-tolerant quantum models can be replaced by a general support vector machine whose kernel computes distances between data-encoding quantum states. Kernel-based training is then guaranteed to find better or equally good quantum models than variational circuit training. Overall, the kernel perspective of quantum machine learning tells us that the way that data is encoded into quantum states is the main ingredient that can potentially set quantum models apart from classical machine learning models.",
+    "title": "Supervised quantum machine learning models are kernel methods",
+    "updated": "2021-04-17"
+   },
+   "resolved": true
+  },
+  "mbr_decoding": {
+   "arxiv_id": "2111.09388",
+   "expected": "Minimum Bayes Risk Decoding",
+   "record": {
+    "authors": [
+     "Markus Freitag",
+     "David Grangier",
+     "Qijun Tan",
+     "Bowen Liang"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2021-11-17",
+    "summary": "In Neural Machine Translation, it is typically assumed that the sentence with the highest estimated probability should also be the translation with the highest quality as measured by humans. In this work, we question this assumption and show that model estimates and translation quality only vaguely correlate. We apply Minimum Bayes Risk (MBR) decoding on unbiased samples to optimize diverse automated metrics of translation quality as an alternative inference strategy to beam search. Instead of targeting the hypotheses with the highest model probability, MBR decoding extracts the hypotheses with the highest estimated quality. Our experiments show that the combination of a neural translation model with a neural reference-based metric, BLEURT, results in significant improvement in human evaluations. This improvement is obtained with translations different from classical beam-search output: these translations have much lower model likelihood and are less favored by surface metrics like BLEU.",
+    "title": "High Quality Rather than High Model Probability: Minimum Bayes Risk Decoding with Neural Metrics",
+    "updated": "2022-04-25"
+   },
+   "resolved": true
+  },
+  "mean_field_transformers": {
+   "arxiv_id": "2608.25055",
+   "expected": "Mean-Field Theory of Transformers",
+   "record": {
+    "authors": [
+     "Michael Herty",
+     "Hailiang Liu"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "math.AP",
+    "published": "2026-08-25",
+    "summary": "We develop a rigorous mean-field theory for transformer networks that captures two large-scale limits inherent in the architecture: the number of tokens $N\\to\\infty$ in the input sequence and the number of attention heads $H\\to\\infty$ in each layer. It further considers an infinite number of layers leading to a time-continuous formulation. The resulting framework couples two interacting mean-field objects: a token distribution $\u03bc_t\\in\\mathcal P(\\mathbb R^d)$, which evolves through network depth $t\\in[0,T]$ according to a McKean--Vlasov transport equation, and the attention-parameter distribution $\u03c1_s\\in\\mathcal P(\u0398)$, that evolves through training time $s\\ge0$ according to a Wasserstein gradient flow of the empirical risk, with optional entropic or Tikhonov regularization. We establish a comprehensive analytical foundation for the system coupling the transformer and the training dynamics; in particular, we establish global well-posedness of the resulting nonlinear Fokker--Planck system describing the coupled mean-field and training dynamics. Beyond well-posedness, we connect the mean-field formulation to optimization. For shallow, single-layer attention models, we prove exponential convergence to the entropy-regularized global optimum under a log-Sobolev condition. For genuinely deep, compositional transformers, we establish local linear convergence under a Neural Tangent Kernel non-degeneracy condition.",
+    "title": "A Mean-Field Theory of Transformers: Well-Posedness of the Coupled Data--Parameter Dynamics and Global Convergence of Training",
+    "updated": "2026-08-25"
+   },
+   "resolved": true
+  },
+  "neural_text_degeneration": {
+   "arxiv_id": "1904.09751",
+   "expected": "Curious Case of Neural Text Degeneration",
+   "record": {
+    "authors": [
+     "Ari Holtzman",
+     "Jan Buys",
+     "Li Du",
+     "Maxwell Forbes",
+     "Yejin Choi"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2019-04-22",
+    "summary": "Despite considerable advancements with deep neural language models, the enigma of neural text degeneration persists when these models are tested as text generators. The counter-intuitive empirical observation is that even though the use of likelihood as training objective leads to high quality models for a broad range of language understanding tasks, using likelihood as a decoding objective leads to text that is bland and strangely repetitive. In this paper, we reveal surprising distributional differences between human text and machine text. In addition, we find that decoding strategies alone can dramatically effect the quality of machine text, even when generated from exactly the same neural language model. Our findings motivate Nucleus Sampling, a simple but effective method to draw the best out of neural generation. By sampling text from the dynamic nucleus of the probability distribution, which allows for diversity while effectively truncating the less reliable tail of the distribution, the resulting text better demonstrates the quality of human text, yielding enhanced diversity without sacrificing fluency and coherence.",
+    "title": "The Curious Case of Neural Text Degeneration",
+    "updated": "2020-02-14"
+   },
+   "resolved": true
+  },
+  "nn_qft": {
+   "arxiv_id": "2602.10209",
+   "expected": "Neural Network Quantum Field Theory",
+   "record": {
+    "authors": [
+     "Dmitry S. Ageev",
+     "Yulia A. Ageeva"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2026-02-10",
+    "summary": "We propose a neural-network construction of Euclidean scalar quantum field theories from transformer attention heads, defining $n$-point correlators by averaging over random network parameters in the NN-QFT framework. For a single attention head, shared random softmax weights couple different width coordinates and induce non-Gaussian field statistics that persist in the infinite-width limit $d_k\\to\\infty$. We compute the two-point function in an attention-weight representation and show how Euclidean-invariant kernels can be engineered via random-feature token embeddings. We then analyze the connected four-point function and identify an \"independence-breaking\" contribution, expressible as a covariance over query-key weights, which remains finite at infinite width. Finally, we show that summing many independent heads with standard $1/N_h$ normalization suppresses connected non-Gaussian correlators as $1/N_h$, yielding a Gaussian NN-QFT in the large-head limit.",
+    "title": "Neural Network Quantum Field Theory from Transformer Architectures",
+    "updated": "2026-02-10"
+   },
+   "resolved": true
+  },
+  "physics_of_lm_1": {
+   "arxiv_id": "2305.13673",
+   "expected": "Physics of Language Models",
+   "record": {
+    "authors": [
+     "Zeyuan Allen-Zhu",
+     "Yuanzhi Li"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2023-05-23",
+    "summary": "Transformer-based language models are effective but complex, and understanding their inner workings and reasoning mechanisms is a significant challenge. Previous research has primarily explored how these models handle simple tasks like name copying or selection, and we extend this by investigating how these models perform recursive language structure reasoning defined by context-free grammars (CFGs). We introduce a family of synthetic CFGs that produce hierarchical rules, capable of generating lengthy sentences (e.g., hundreds of tokens) that are locally ambiguous and require dynamic programming to parse. Despite this complexity, we demonstrate that generative models like GPT can accurately learn and reason over CFG-defined hierarchies and generate sentences based on it. We explore the model's internals, revealing that its hidden states precisely capture the structure of CFGs, and its attention patterns resemble the information passing in a dynamic programming algorithm. This paper also presents several corollaries, including showing why absolute positional embeddings is inferior to relative and rotary embeddings; uniform attention alone is surprisingly effective (motivating our follow-up work on Canon layers); encoder-only models (e.g., BERT, DeBERTa) struggle with deep structure reasoning on CFGs compared to autoregressive models (e.g., GPT); and injecting structural or syntactic noise into pretraining data markedly improves robustness to corrupted language prompts.",
+    "title": "Physics of Language Models: Part 1, Learning Hierarchical Language Structures",
+    "updated": "2025-05-19"
+   },
+   "resolved": true
+  },
+  "physics_of_lm_3_2": {
+   "arxiv_id": "2309.14402",
+   "expected": "Physics of Language Models",
+   "record": {
+    "authors": [
+     "Zeyuan Allen-Zhu",
+     "Yuanzhi Li"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2023-09-25",
+    "summary": "Language models can store vast factual knowledge, yet their ability to flexibly use this knowledge for downstream tasks (e.g., via instruction finetuning) remains questionable. This paper investigates four fundamental knowledge manipulation tasks: retrieval (e.g., \"What is person A's attribute X?\"), classification (e.g., \"Is A's attribute X even or odd?\"), comparison (e.g., \"Is A greater than B in attribute X?\"), and inverse search (e.g., \"Which person's attribute X equals T?\"). We show that language models excel in knowledge retrieval but struggle even in the simplest classification or comparison tasks unless Chain of Thoughts (CoTs) are employed during both training and inference. Moreover, their performance in inverse knowledge search is virtually 0%, regardless of the prompts. Our primary contribution is a controlled, synthetic experiment that confirms these weaknesses are inherent to language models: they cannot efficiently manipulate knowledge from pre-training data, even when such knowledge is perfectly stored in the models, despite adequate training and sufficient model size. Our findings also apply to modern pretrained language models such as GPT-4, thus giving rise to many Turing tests to distinguish Humans from contemporary AIs.",
+    "title": "Physics of Language Models: Part 3.2, Knowledge Manipulation",
+    "updated": "2024-07-16"
+   },
+   "resolved": true
+  },
+  "physics_of_lm_3_3": {
+   "arxiv_id": "2404.05405",
+   "expected": "Physics of Language Models",
+   "record": {
+    "authors": [
+     "Zeyuan Allen-Zhu",
+     "Yuanzhi Li"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2024-04-08",
+    "summary": "Scaling laws describe the relationship between the size of language models and their capabilities. Unlike prior studies that evaluate a model's capability via loss or benchmarks, we estimate the number of knowledge bits a model stores. We focus on factual knowledge represented as tuples, such as (USA, capital, Washington D.C.) from a Wikipedia page. Through multiple controlled datasets, we establish that language models can and only can store 2 bits of knowledge per parameter, even when quantized to int8, and such knowledge can be flexibly extracted for downstream applications. Consequently, a 7B model can store 14B bits of knowledge, surpassing the English Wikipedia and textbooks combined based on our estimation. More broadly, we present 12 results on how (1) training duration, (2) model architecture, (3) quantization, (4) sparsity constraints such as MoE, and (5) data signal-to-noise ratio affect a model's knowledge storage capacity. Notable insights include: * The GPT-2 architecture, with rotary embedding, matches or even surpasses LLaMA/Mistral architectures in knowledge storage, particularly over shorter training durations. This arises because LLaMA/Mistral uses GatedMLP, which is less stable and harder to train. * Prepending training data with domain names (e.g., wikipedia.org) significantly increases a model's knowledge capacity. Language models can autonomously identify and prioritize domains rich in knowledge, optimizing their storage capacity.",
+    "title": "Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws",
+    "updated": "2024-04-08"
+   },
+   "resolved": true
+  },
+  "reproducibility": {
+   "arxiv_id": "2003.12206",
+   "expected": "Improving Reproducibility",
+   "record": {
+    "authors": [
+     "Joelle Pineau",
+     "Philippe Vincent-Lamarre",
+     "Koustuv Sinha",
+     "Vincent Larivi\u00e8re",
+     "Alina Beygelzimer",
+     "Florence d'Alch\u00e9-Buc",
+     "Emily Fox",
+     "Hugo Larochelle"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2020-03-27",
+    "summary": "One of the challenges in machine learning research is to ensure that presented and published results are sound and reliable. Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings. Reproducibility is also an important step to promote open and accessible research, thereby allowing the scientific community to quickly integrate new findings and convert ideas to practice. Reproducibility also promotes the use of robust experimental workflows, which potentially reduce unintentional errors. In 2019, the Neural Information Processing Systems (NeurIPS) conference, the premier international conference for research in machine learning, introduced a reproducibility program, designed to improve the standards across the community for how we conduct, communicate, and evaluate machine learning research. The program contained three components: a code submission policy, a community-wide reproducibility challenge, and the inclusion of the Machine Learning Reproducibility checklist as part of the paper submission process. In this paper, we describe each of these components, how it was deployed, as well as what we were able to learn from this initiative.",
+    "title": "Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)",
+    "updated": "2020-12-30"
+   },
+   "resolved": true
+  },
+  "self_consistency": {
+   "arxiv_id": "2203.11171",
+   "expected": "Self-Consistency",
+   "record": {
+    "authors": [
+     "Xuezhi Wang",
+     "Jason Wei",
+     "Dale Schuurmans",
+     "Quoc Le",
+     "Ed Chi",
+     "Sharan Narang",
+     "Aakanksha Chowdhery",
+     "Denny Zhou"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.CL",
+    "published": "2022-03-21",
+    "summary": "Chain-of-thought prompting combined with pre-trained large language models has achieved encouraging results on complex reasoning tasks. In this paper, we propose a new decoding strategy, self-consistency, to replace the naive greedy decoding used in chain-of-thought prompting. It first samples a diverse set of reasoning paths instead of only taking the greedy one, and then selects the most consistent answer by marginalizing out the sampled reasoning paths. Self-consistency leverages the intuition that a complex reasoning problem typically admits multiple different ways of thinking leading to its unique correct answer. Our extensive empirical evaluation shows that self-consistency boosts the performance of chain-of-thought prompting with a striking margin on a range of popular arithmetic and commonsense reasoning benchmarks, including GSM8K (+17.9%), SVAMP (+11.0%), AQuA (+12.2%), StrategyQA (+6.4%) and ARC-challenge (+3.9%).",
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "updated": "2023-03-07"
+   },
+   "resolved": true
+  },
+  "superposition": {
+   "arxiv_id": "2209.10652",
+   "expected": "Toy Models of Superposition",
+   "record": {
+    "authors": [
+     "Nelson Elhage",
+     "Tristan Hume",
+     "Catherine Olsson",
+     "Nicholas Schiefer",
+     "Tom Henighan",
+     "Shauna Kravec",
+     "Zac Hatfield-Dodds",
+     "Robert Lasenby"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2022-09-21",
+    "summary": "Neural networks often pack many unrelated concepts into a single neuron - a puzzling phenomenon known as 'polysemanticity' which makes interpretability much more challenging. This paper provides a toy model where polysemanticity can be fully understood, arising as a result of models storing additional sparse features in \"superposition.\" We demonstrate the existence of a phase change, a surprising connection to the geometry of uniform polytopes, and evidence of a link to adversarial examples. We also discuss potential implications for mechanistic interpretability.",
+    "title": "Toy Models of Superposition",
+    "updated": "2022-09-21"
+   },
+   "resolved": true
+  },
+  "superposition_are_features": {
+   "arxiv_id": "2508.17456",
+   "expected": "They Are Superposition",
+   "record": {
+    "authors": [
+     "Liv Gorton",
+     "Owen Lewis"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2025-08-24",
+    "summary": "Adversarial examples -- inputs with imperceptible perturbations that fool neural networks -- remain one of deep learning's most perplexing phenomena despite nearly a decade of research. While numerous defenses and explanations have been proposed, there is no consensus on the fundamental mechanism. One underexplored hypothesis is that superposition, a concept from mechanistic interpretability, may be a major contributing factor, or even the primary cause. We present four lines of evidence in support of this hypothesis, greatly extending prior arguments by Elhage et al. (2022): (1) superposition can theoretically explain a range of adversarial phenomena, (2) in toy models, intervening on superposition controls robustness, (3) in toy models, intervening on robustness (via adversarial training) controls superposition, and (4) in ResNet18, intervening on robustness (via adversarial training) controls superposition.",
+    "title": "Adversarial Examples Are Not Bugs, They Are Superposition",
+    "updated": "2025-09-13"
+   },
+   "resolved": true
+  },
+  "verifiable_evaluations": {
+   "arxiv_id": "2402.02675",
+   "expected": "Verifiable evaluations",
+   "record": {
+    "authors": [
+     "Tobin South",
+     "Alexander Camuto",
+     "Shrey Jain",
+     "Shayla Nguyen",
+     "Robert Mahari",
+     "Christian Paquin",
+     "Jason Morton",
+     "Alex 'Sandy' Pentland"
+    ],
+    "doi": "",
+    "journal_ref": "",
+    "primary": "cs.LG",
+    "published": "2024-02-05",
+    "summary": "In a world of increasing closed-source commercial machine learning models, model evaluations from developers must be taken at face value. These benchmark results-whether over task accuracy, bias evaluations, or safety checks-are traditionally impossible to verify by a model end-user without the costly or impossible process of re-performing the benchmark on black-box model outputs. This work presents a method of verifiable model evaluation using model inference through zkSNARKs. The resulting zero-knowledge computational proofs of model outputs over datasets can be packaged into verifiable evaluation attestations showing that models with fixed private weights achieve stated performance or fairness metrics over public inputs. We present a flexible proving system that enables verifiable attestations to be performed on any standard neural network model with varying compute requirements. For the first time, we demonstrate this across a sample of real-world models and highlight key challenges and design solutions. This presents a new transparency paradigm in the verifiable evaluation of private models.",
+    "title": "Verifiable evaluations of machine learning models using zkSNARKs",
+    "updated": "2024-05-22"
+   },
+   "resolved": true
+  }
+ },
+ "doi": {
+  "accountability_gap": {
+   "crossref": {
+    "authors": [
+     "Inioluwa Deborah Raji",
+     "Andrew Smart",
+     "Rebecca N. White",
+     "Margaret Mitchell",
+     "Timnit Gebru",
+     "Ben Hutchinson",
+     "Jamila Smith-Loud",
+     "Daniel Theron"
+    ],
+    "container": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+    "publisher": "ACM",
+    "title": "Closing the AI accountability gap",
+    "type": "proceedings-article",
+    "url": "https://doi.org/10.1145/3351095.3372873",
+    "year": 2020
+   },
+   "doi": "10.1145/3351095.3372873",
+   "expected": "accountability gap",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  },
+  "adversarial_ml_nist": {
+   "crossref": {
+    "authors": [
+     "Apostol Vassilev",
+     "Alina Oprea",
+     "Alie Fordyce",
+     "Hyrum Anderson"
+    ],
+    "container": "",
+    "publisher": "National Institute of Standards and Technology (U.S.)",
+    "title": "Adversarial machine learning :",
+    "type": "report",
+    "url": "https://doi.org/10.6028/nist.ai.100-2e2023",
+    "year": 2024
+   },
+   "doi": "10.6028/NIST.AI.100-2e2023",
+   "expected": "Adversarial machine learning",
+   "resolution": {
+    "final": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+    "http": 200
+   },
+   "resolved": true
+  },
+  "ai_rmf": {
+   "crossref": {
+    "authors": [
+     "Elham Tabassi"
+    ],
+    "container": "",
+    "publisher": "National Institute of Standards and Technology (U.S.)",
+    "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+    "type": "report",
+    "url": "https://doi.org/10.6028/nist.ai.100-1",
+    "year": 2023
+   },
+   "doi": "10.6028/NIST.AI.100-1",
+   "expected": "Artificial Intelligence Risk Management",
+   "resolution": {
+    "final": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "http": 200
+   },
+   "resolved": true
+  },
+  "born_1926": {
+   "crossref": {
+    "authors": [
+     "Max Born"
+    ],
+    "container": "Zeitschrift f\ufffdr Physik",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Zur Quantenmechanik der Sto\ufffdvorg\ufffdnge",
+    "type": "journal-article",
+    "url": "https://doi.org/10.1007/bf01397477",
+    "year": 1926
+   },
+   "doi": "10.1007/BF01397477",
+   "expected": "Quantenmechanik der Sto",
+   "resolution": {
+    "final": "https://link.springer.com/article/10.1007/BF01397477?error=cookies_not_supported&code=364825a1-7d40-4bf5-b7e5-68cec738b3d3",
+    "http": 200
+   },
+   "resolved": true
+  },
+  "datasheets": {
+   "crossref": {
+    "authors": [
+     "Timnit Gebru",
+     "Jamie Morgenstern",
+     "Briana Vecchione",
+     "Jennifer Wortman Vaughan",
+     "Hanna Wallach",
+     "Hal Daum\u00e9 III",
+     "Kate Crawford"
+    ],
+    "container": "Communications of the ACM",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "title": "Datasheets for datasets",
+    "type": "journal-article",
+    "url": "https://doi.org/10.1145/3458723",
+    "year": 2021
+   },
+   "doi": "10.1145/3458723",
+   "expected": "Datasheets",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  },
+  "einstein_1916": {
+   "crossref": {
+    "authors": [
+     "A. Einstein"
+    ],
+    "container": "Annalen der Physik",
+    "publisher": "Wiley",
+    "title": "Die Grundlage der allgemeinen Relativit\u00e4tstheorie",
+    "type": "journal-article",
+    "url": "https://doi.org/10.1002/andp.19163540702",
+    "year": 1916
+   },
+   "doi": "10.1002/andp.19163540702",
+   "expected": "Grundlage der allgemeinen Relativit",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  },
+  "metamorphic_relations": {
+   "crossref": {
+    "authors": [
+     "Zhi Quan Zhou",
+     "Liqun Sun",
+     "Tsong Yueh Chen",
+     "Dave Towey"
+    ],
+    "container": "IEEE Transactions on Software Engineering",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "title": "Metamorphic Relations for Enhancing System Understanding and Use",
+    "type": "journal-article",
+    "url": "https://doi.org/10.1109/tse.2018.2876433",
+    "year": 2020
+   },
+   "doi": "10.1109/TSE.2018.2876433",
+   "expected": "Metamorphic Relations",
+   "resolution": {
+    "final": "https://ieeexplore.ieee.org/document/8493260/",
+    "http": 202
+   },
+   "resolved": true
+  },
+  "metamorphic_review": {
+   "crossref": null,
+   "doi": "10.1145/3143564",
+   "expected": "Metamorphic testing",
+   "resolution": {
+    "final": null,
+    "http": 404
+   },
+   "resolved": false
+  },
+  "model_cards": {
+   "crossref": {
+    "authors": [
+     "Margaret Mitchell",
+     "Simone Wu",
+     "Andrew Zaldivar",
+     "Parker Barnes",
+     "Lucy Vasserman",
+     "Ben Hutchinson",
+     "Elena Spitzer",
+     "Inioluwa Deborah Raji"
+    ],
+    "container": "Proceedings of the Conference on Fairness, Accountability, and Transparency",
+    "publisher": "ACM",
+    "title": "Model Cards for Model Reporting",
+    "type": "proceedings-article",
+    "url": "https://doi.org/10.1145/3287560.3287596",
+    "year": 2019
+   },
+   "doi": "10.1145/3287560.3287596",
+   "expected": "Model Cards",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  },
+  "stochastic_parrots": {
+   "crossref": {
+    "authors": [
+     "Emily M. Bender",
+     "Timnit Gebru",
+     "Angelina McMillan-Major",
+     "Shmargaret Shmitchell"
+    ],
+    "container": "Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency",
+    "publisher": "ACM",
+    "title": "On the Dangers of Stochastic Parrots",
+    "type": "proceedings-article",
+    "url": "https://doi.org/10.1145/3442188.3445922",
+    "year": 2021
+   },
+   "doi": "10.1145/3442188.3445922",
+   "expected": "Stochastic Parrots",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  },
+  "who_audits_auditors": {
+   "crossref": {
+    "authors": [
+     "Sasha Costanza-Chock",
+     "Inioluwa Deborah Raji",
+     "Joy Buolamwini"
+    ],
+    "container": "2022 ACM Conference on Fairness Accountability and Transparency",
+    "publisher": "ACM",
+    "title": "Who Audits the Auditors? Recommendations from a field scan of the algorithmic auditing ecosystem",
+    "type": "proceedings-article",
+    "url": "https://doi.org/10.1145/3531146.3533213",
+    "year": 2022
+   },
+   "doi": "10.1145/3531146.3533213",
+   "expected": "Who Audits the Auditors",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  },
+  "wilson_1974": {
+   "crossref": {
+    "authors": [
+     "Kenneth G. Wilson"
+    ],
+    "container": "Physical Review D",
+    "publisher": "American Physical Society (APS)",
+    "title": "Confinement of quarks",
+    "type": "journal-article",
+    "url": "https://doi.org/10.1103/physrevd.10.2445",
+    "year": 1974
+   },
+   "doi": "10.1103/PhysRevD.10.2445",
+   "expected": "Confinement of quarks",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true
+  }
+ },
+ "url": {
+  "einstein_1922": {
+   "confirmed_manually": "The Meaning of Relativity, Internet Archive scan ost-physics-36276-pdf; the archive returned 429 to the checker and was confirmed by search",
+   "expected": "relativity",
+   "resolution": {
+    "final": null,
+    "http": 429
+   },
+   "resolved": true,
+   "url": "https://archive.org/details/ost-physics-36276-pdf"
+  },
+  "eu_ai_act": {
+   "expected": "2024/1689",
+   "resolution": {
+    "final": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=en",
+    "http": 200
+   },
+   "resolved": true,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=en"
+  },
+  "nist_metamorphic": {
+   "expected": "Metamorphic",
+   "resolution": {
+    "final": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920197",
+    "http": 200
+   },
+   "resolved": true,
+   "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920197"
+  },
+  "oecd_ai_principles": {
+   "confirmed_manually": "OECD AI principles, oecd.org/en/topics/ai-principles.html; the host returned 403 to the checker and was confirmed by search",
+   "expected": "AI Principles",
+   "resolution": {
+    "final": null,
+    "http": 403
+   },
+   "resolved": true,
+   "url": "https://www.oecd.org/en/topics/ai-principles.html"
+  }
+ }
+}
