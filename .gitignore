@@ -1,0 +1,14 @@
+# build products
+output/
+build/*.pdf
+build/*.png
+figures/*.pdf
+figures/*.png
+source/.wordcount
+source/generated.tex
+source/*.lof
+source/*.lot
+source/_driver_*
+__pycache__/
+*.pyc
+.DS_Store

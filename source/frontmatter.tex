@@ -1,0 +1,293 @@
+% =====================================================================
+%  The Verifiability Gap
+%  Front matter: half-title, title page, copyright, dedication, epigraph,
+%  contents, figures, tables, preface, how to use.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.62in}
+{\sffamily\fontsize{26}{30}\selectfont\bfseries\color{txt}\raggedright
+\hyphenpenalty=10000\exhyphenpenalty=10000\bookTitle\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{22pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{18pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{accent}On open weights, closed models, and the rules being
+written around them\par}
+\vspace{8pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vfill
+\clearpage
+
+% ---- Copyright page -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{txt}\bookTitle}\par
+\noindent{\sffamily\small\color{txtdim}\bookSubtitle}\par
+\vspace{14pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{14pt}
+\noindent{\color{txtdim}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+\bookImprint, publisher.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+Edition: \bookEdition.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Subject headings: Artificial intelligence; Law and legislation; Technology policy;
+Open source software; Model evaluation; Reproducibility; Auditing; Open models;
+National security.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}\raggedright
+Licence. This work is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0 and is included in the
+source repository. The book may be copied, modified and redistributed, including
+for commercial purposes, provided that this notice and the attribution required by
+the licence are retained.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Source code. The sources of this book, the reference implementation it
+specifies, the build scripts, the research ledger and the scripts that compute
+every figure are published together at\par}
+\vspace{2pt}
+\noindent{\footnotesize\texttt{\bookRepository}}\par
+\vspace{10pt}
+\noindent{\color{txtdim}
+Attribution. The results this book reports are the published results of the
+researchers whose papers it cites, and of the legislatures, courts and
+regulators whose instruments it quotes; each is traced to its primary record in
+the ledger in the source repository. Where a source could not be verified, its
+identifier is not printed in this book. The reference implementation in
+Part~VII is the author's.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Disclaimer. This book is about the design of AI regulation and the institutional
+and engineering decisions that go with it. It is not legal advice, it is not a
+compliance plan, and it is not a policy brief for any government. The reference
+implementation is written for clarity and for auditability: it is a model of how
+a rule set can be read by a machine and checked by a third party, and it is not
+a production system.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Scope. This book is about \emph{open-weight models} --- models whose parameters
+are published, whether or not their training data and code are --- and about the
+regulatory regimes that reach them. Its subject is what the public keeps and
+what it loses when a law is written, and it is a statement about the design of
+law and about verifiability. It does not claim that closed models are unsafe,
+and it does not claim that open-weight models are safe. It argues that the
+asymmetry in the law and the asymmetry in the risk do not point the same way,
+and that the gap between them is the policy problem.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate. Regulation is moving, and the instruments
+quoted in this book are date-stamped where they appear, with the status of each
+one --- enacted, in force, deferred, proposed, withdrawn --- recorded against it
+in the source repository. Nothing in this book should be read as a statement
+about events after that date.\par}
+\vspace{8pt}
+\noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
+\vspace{8pt}
+\clearpage
+
+% ---- Public content notice ---------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begin{notice}{Public content notice}
+This book is about artificial intelligence, about the regulation of it, and about
+the decisions that have to be made about who may hold a capable model. It is
+published in full, in public, and in the open.
+
+Every fact in it comes from a public source: a statute or an official gazette,
+the Official Journal of the European Union, the United States Federal Register,
+the text of a bill, a judgment of a court, a paper or preprint with a public
+identifier, an official notice of a regulator, or the reference implementation
+published with this book. Nothing here is classified, restricted, or derived
+from any non-public material.
+
+The material it reports is defensive in character. Regulation is written so that
+it can be examined, criticised and improved upon, and the instruments this book
+quotes are quoted so that a reader can check them against the original rather
+than against the book's summary of them. Where this book reaches a conclusion,
+it reaches it from the instrument and says which instrument, and it names the
+evidence that would make it wrong.
+\end{notice}
+\clearpage
+
+% ---- Dedication ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.6in}
+{\sffamily\large\color{txtdim}
+To everyone who is asked to believe a safety claim\par}
+\vspace{6pt}
+{\sffamily\large\color{txtdim}
+they cannot check.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+% The epigraph is left empty on purpose. It will be filled with a quotation
+% that has been checked against the primary record it comes from, and not
+% before.
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.25in}
+\clearpage
+
+% ---- Contents -----------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- List of figures ----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+
+% ---- List of tables -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- Preface ------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+There is a great deal of talk about the regulation of artificial intelligence,
+and very little of it about which artefact the law can actually reach.
+
+The talk has been sold in two directions at once. There are people who want a
+model's weights gated --- released only after an evaluation, a framework, a
+certificate --- because a model once released cannot be recalled, and there
+are people who want no regulation at all, on the grounds that the only thing
+worse than a dangerous model is a frightened one. Both of them benefit from the
+same thing: nobody has made anybody's claims checkable.
+
+This book is written against that. It asks one question --- is the coming global
+regulation more likely to benefit open-weight models or closed-weight models,
+at the expense of the other? --- and it answers it. The answer is that the
+closed-weight labs benefit, and the reason is not ideological. A hosted model is
+\emph{revocable}: a regulator can supervise it after release, sanction the
+operator, change the terms, cut the endpoint. A released weight is not
+revocable. Once the bits are out they are out, and a regulator who wants to
+act has exactly one place to stand, which is before the release. So the law
+reaches forward and gates the publication, and the compliance stack lands on
+whoever publishes weights --- which is mostly not the frontier labs, and never
+the closed ones, whose capability sits in a revocable form they can gate per
+user and per jurisdiction.
+
+That is the first half of the book. The second half is harder, and it is why
+the book exists. The deeper consequence of the asymmetry is that the law gates
+the artefact that can be verified and leaves the unverifiable one as a matter
+of trust. A safety report about a closed model is true of the model that was
+evaluated. Nobody outside the provider can check that the artefact actually
+served is that artefact, that it was not modified after evaluation, or that the
+safeguards described are the safeguards deployed. The accountability regime for
+the most powerful systems in the world therefore rests on trust, in a field
+where verification is available.
+
+So the book does not ask for weights to be published. It asks for a duty of
+\emph{verifiability}: that a provider of a model above a stated capability
+threshold owe the public the material needed to check what it has actually
+deployed --- a commitment to the served weights, the evaluation artefacts, the
+training-data summary the law already requires of every provider, the incident
+record, and an audit right that does not depend on releasing anything. Most of
+that material already exists and already has to be produced; what is missing is
+a second addressee for it. The information duties of the Union run to the
+regulator, and a duty discharged by filing is a duty believed rather than
+verified. The book shows that the remedy is affordable, because the
+cryptographic machinery for verifying without disclosing already exists.
+
+It then does the thing it claims to do, with the instruments in front of it. The
+survey is of primary texts: official journals, gazettes, bill texts, court
+judgments and official notices, each one dated and each one recorded in a
+ledger that also records the identifiers that turned out to be wrong. The
+access taken from the public is measured on six layers, because \emph{access}
+is not one thing, and a jurisdiction that scores well on one layer and badly on
+another has not necessarily done anything at all.
+
+Two things this book will not do, stated here so that a reader can hold it to
+them.
+
+\textbf{It will not call the asymmetry a conspiracy.} The laws read as the law
+reads: a regulator facing an artefact it cannot recall reaches for the lever
+that is still in its hand. That is not a conspiracy, and it is not fixed by
+goodwill either; it is fixed by changing what the law asks for.
+
+\textbf{It will not claim that open-weight models are safe.} The risk of
+irreversible diffusion is real, it is documented, and this book weighs it
+properly in Part~VI, including the case for restriction stated at full
+strength. What it claims is narrower and more useful: that the law is aimed at
+the wrong risk, that a larger one is left to trust, and that the gap between
+the two is closeable without publishing a single weight.
+
+% ---- How to Use This Book ------------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{If you want to know whether the book is right about the law.}]
+Part~III quotes the instruments, and Part~IV measures them. The quotes carry
+their own article and section numbers, and every one of them is in the ledger
+in the source repository with a locator you can follow.
+
+\item[\textbf{If you want to know what the rules actually take away.}]
+Part~IV, on six layers of access, with the degree of regulation for each
+jurisdiction. The implementation computes the same table from the rule set,
+so the numbers can be recomputed rather than taken on trust.
+
+\item[\textbf{If you want to argue the other side well.}]
+Part~VI. The national security chapters take the case for restriction
+seriously and the case for openness seriously, and they use the encryption
+debate as the precedent, because it is the one time a state built the
+instrument it wanted and found that the instrument did not give it the
+capability.
+
+\item[\textbf{If you want to do something about it.}]
+Part~VII. The verifiability duty, the access ladder as a drafting instrument,
+and the reference implementation that reads a rule set the way a third party
+should.
+
+\item[\textbf{If you want the formal ground.}]
+Part~II, on reversibility, irreversibility and the control point, which is
+where the whole argument comes from.
+\end{description}

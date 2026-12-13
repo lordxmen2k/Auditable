@@ -1,0 +1,437 @@
+% =====================================================================
+%  The Verifiability Gap
+%  Back matter: what's next, glossary, notes and references, further
+%  reading, index, acknowledgments, about the author, colophon.
+% =====================================================================
+
+% ---- What's Next ---------------------------------------------------------
+\chapter*{What's Next}
+\addcontentsline{toc}{chapter}{What's Next}
+\markboth{What's Next}{What's Next}
+
+The next thing in this area is not another rule. It is a rule set that a third
+party can read, and a machine can execute, and that says the same thing in every
+jurisdiction it applies in. A regulator who wants to know what a release costs
+the people who make one should not have to hire a lawyer to find out, and a
+developer who wants to know what a rule will cost them should not have to
+guess. Part~VII is an argument for that instrument as much as it is an
+argument for a particular duty, and the rule set it works through is a working
+model of one: a set of rules with citations in it, from which the same
+numbers can be computed twice and compared.
+
+Two lines of work are open as this book is written. The first is the
+measurement problem: nobody has published, in comparable form across
+jurisdictions, how much access each regime actually removes, and until that
+exists the question in this book's title stays a matter of impression. The
+second is the enforcement question --- what a verifiability duty looks like
+when the party who would have to check it is not the party who would be
+hurt, and what it costs that party to do so.
+
+A third thing is narrower and almost immediate. The obligations that run to a
+regulator are, in the Union's own instruments, the obligations that are
+already written; what is missing is a recipient. The demand in
+Chapter~\ref{ch:40} is not for more paperwork. It is for the same paperwork
+to have a second addressee.
+
+\clearpage
+
+% ---- Glossary ------------------------------------------------------------
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+
+Every term below is defined here in the sense the book uses it, which is not
+always the sense it is inherited with. A term that the law defines for itself
+--- a free and open-source licence, a general-purpose AI model --- is defined
+here by pointing at the instrument that defines it.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[\textbf{Access layer}] One of six questions the law may answer
+separately: the weights, the compute, the service, the information, the
+derivatives, or the research. A regime that restricts one of them has not
+restricted the others, which is why the book reports a jurisdiction as a
+six-tuple and never as a single number.
+
+\item[\textbf{Access profile}] A jurisdiction's six-tuple, together with the
+distribution it describes: whether the publisher is the one making the
+release or the one hosting it, and whether the profile is the one for a
+frontier model or the one for an ordinary one.
+
+\item[\textbf{Addressee}] The party a duty of information runs to. The
+distinction the book turns on is between a duty whose addressee is the
+regulator and a duty whose addressee is the public, because the first is
+discharged by filing and the second only by publishing.
+
+\item[\textbf{Chokepoint}] The nearest reversible point in a chain of
+distribution, at which a supervisor can intervene. The state that could not
+gate the secret gated the custody of the key; the state that cannot gate a
+released weight gates the publication.
+
+\item[\textbf{Closed-weight model}] A model whose weights are not published,
+and which is offered, if it is offered at all, through an endpoint the
+provider controls. The term describes the distribution, not the quality of the
+model, and it carries no implication that the model is unsafe.
+
+\item[\textbf{Compelled access}] A legal requirement that a party holding
+data disclose it to a state. The baseline against which the open-weight
+argument on sovereignty is measured.
+
+\item[\textbf{Degree of regulatory force}] The scale from 0 to 5 on which a
+jurisdiction's instruments are placed: 0, no AI-specific instrument; 1, a
+strategy or policy statement; 2, binding duties inside existing law; 3, a
+binding statute with obligations; 4, a binding statute with enforcement
+powers and thresholds; 5, a binding statute reaching model release itself.
+The scale measures capacity to gate, not ambition.
+
+\item[\textbf{Duty stack}] The set of obligations that attach to a single
+actor at a single moment: an evaluation before a release, a framework of
+commitments before a release, an incident report after a failure, a freeze on
+a release that has not happened, a fine that accrues daily. The stack is what
+determines whether a duty can be discharged once or must be maintained.
+
+\item[\textbf{Free and open-source licence}] The Union's own term. Article
+53(2) of the AI Act excepts a model released under such a licence whose
+parameters, architecture information and usage information are publicly
+available. It is a test of availability and of licence, and it is not a test
+of whether a third party can reproduce the result.
+
+\item[\textbf{Gate index}] The share of a regime's control that is exercised
+at the moment of publication rather than after it. A high gate index means the
+law intervenes before the irreversible step; a low one means it supervises
+afterwards.
+
+\item[\textbf{General-purpose AI model}] The category the Union's Chapter~V
+addresses, and the category whose providers are bound by the obligations on
+technical documentation, downstream information, copyright policy and the
+public summary of training content.
+
+\item[\textbf{Incidence}] The ratio of the control a regime exercises over
+an open-weight publisher to the control it exercises over a hosted provider.
+An incidence above one means the law falls harder on the publisher of weights
+than on the operator of an endpoint.
+
+\item[\textbf{Irreversibility}] The property of a distribution under which
+the capability, once delivered, cannot be withdrawn from the users who hold
+it. A property of an artefact, not of a policy.
+
+\item[\textbf{Model Openness Framework}] A framework of seventeen components
+in three classes, which scores a release by how complete the artefacts of its
+development lifecycle are. Class~III is the least complete and Class~I the
+most complete. One of the two tests this book scores openness against.
+
+\item[\textbf{Open Source AI Definition}] The Open Source Initiative's
+definition of open source for artificial intelligence: the four freedoms of
+use, study, modification and sharing, together with the required elements of
+data information, code and parameters. The other of the two tests.
+
+\item[\textbf{Open-weight release}] The publication of a model's parameters
+so that a third party may run, modify and redistribute them, whether or not
+the training data and the training code are published with them. Weaker than
+open source by the OSI's own definition, and the category the Union's
+carve-out actually reaches.
+
+\item[\textbf{Partial order}] The relation between access profiles under
+which one profile is above another when it removes at least as much access in
+every layer and strictly more in some. The book reports profiles under this
+relation and refuses to collapse them into a single score.
+
+\item[\textbf{Provider, in the Union's sense}] The party that develops a
+general-purpose AI model and puts it on the market, whether or not it is the
+party that operates any service through which the model is reached.
+
+\item[\textbf{Revocability}] The property of a distribution under which the
+capability can be withdrawn from the users who hold it. A hosted endpoint is
+revocable; a published weight is not.
+
+\item[\textbf{Serious incident}] The category of event that the Union's
+Chapter~V and the state instruments of the United States require to be
+reported, on a timetable, to a regulator. The category is defined by the
+instruments, not by this book.
+
+\item[\textbf{Systemic risk, in the Union's sense}] What a general-purpose
+AI model is presumed to have when its training consumed more than a stated
+number of floating point operations, or when its capabilities are otherwise
+presumed to be high-impact. The classification test carries no open-source
+exception.
+
+\item[\textbf{Verifiability duty}] A duty to make a claim checkable from
+outside the provider, without requiring the disclosure of the thing the claim
+is about. The five elements of the duty proposed in this book are given in
+Chapter~\ref{ch:40}.
+
+\item[\textbf{Verifiability gap}] The share of a regime's addressed duties
+that run to an authority rather than to the public. Where it is high, the law
+verifies less than it appears to, because what it receives it takes on trust.
+\end{description}
+
+\clearpage
+
+% ---- Notes and References ------------------------------------------------
+\chapter*{Notes and References}
+\addcontentsline{toc}{chapter}{Notes and References}
+\markboth{Notes and References}{Notes and References}
+
+Every source below was checked against a primary record during the research
+pass, and the ledger in the source repository records the status of each
+check, including the identifiers that were checked and found wrong. A source is
+not cited in the text until its identifier resolves. Where a source's own text
+could not be read, only its status and date are given, and the book says so
+where it matters.
+
+\begin{enumerate}[leftmargin=2.2em,label=\textcolor{accent}{\ttfamily \arabic*.},itemsep=3pt]
+
+\item \textbf{Abelson, H., Anderson, R., Bellovin, S. M., Benaloh, J., Blaze,
+M., Diffie, W., Gilmore, J., Green, M., Landau, S., Neumann, P. G., Rivest,
+R. L., Schiller, J. I., Schneier, B., Specter, M. A. and Weitzner, D. J.}
+\emph{Keys under doormats: mandating insecurity by requiring government
+access to all data and communications}. \emph{The Journal of Cybersecurity},
+article tyv009, published 17 November 2015. DOI \code{10.1093/cybsec/tyv009}.
+The registration record carries no volume or issue number.
+
+\item \textbf{Bernstein v. United States Department of Justice}, 177 F.3d
+1139 (9th Cir. 6 May 1999).
+
+\item \textbf{Blaze, M.} \emph{Protocol failure in the escrowed encryption
+standard}. Proceedings of the 2nd ACM Conference on Computer and
+Communications Security (CCS '94), ACM Press, pp. 59--67, Fairfax, Virginia,
+1994. DOI \code{10.1145/191177.191193}.
+
+\item \textbf{Brazil, PL 2338/2023}, \emph{Marco Legal da Intelig\^encia
+Artificial}, author Sen. Rodrigo Pacheco (PSD/MG), approved by the Senate
+plenum 26 December 2024, remitted to the Chamber of Deputies 17 March 2025,
+tramita\c{c}\~ao encerrada. Public consultation 35,806 in favour against
+31,547 against.
+
+\item \textbf{Bureau of Industry and Security, Department of Commerce.}
+\emph{Framework for Artificial Intelligence Diffusion}. 90 FR 4544, 15 January
+2025. \textbf{Revoked} by the interim final rule at 91 FR 74970.
+
+\item \textbf{Bureau of Industry and Security, Department of Commerce.}
+\emph{Addressing Remote Access to Advanced Semiconductors; Interim Final
+Rule}. 91 FR 74970, effective 19 November 2026. RIN 0694-AK50. Comments due
+19 January 2027.
+
+\item \textbf{China.} \emph{Interim Measures for the Management of
+Generative AI Services}. 2023. In force August 2023.
+
+\item \textbf{China.} \emph{Measures for Labelling AI-Generated and
+Synthetic Content}. Guobian Tongzi [2025] No. 2, issued 14 March 2025, in
+force 1 September 2025.
+
+\item \textbf{Colorado.} SB 24-205, the Colorado AI Act.
+
+\item \textbf{Council of Europe.} \emph{Framework Convention on Artificial
+Intelligence, human rights, democracy and the rule of law}. CETS 225, opened
+for signature 5 September 2024.
+
+\item \textbf{Executive Order 14365.} \emph{Ensuring a National Policy
+Framework for Artificial Intelligence}. The White House, 11 December 2025.
+
+\item \textbf{GPAI Code of Practice, Transparency Chapter}. European
+Commission, document 118120.
+
+\item \textbf{Hong Kong.} \emph{Generative AI Technical and Application
+Guideline v1.1}. December 2025. A technical guideline, not a statute.
+
+\item \textbf{India.} \emph{IT (Intermediary Guidelines and Digital Media
+Ethics Code) Rules, 2021}, as updated 10 February 2026.
+
+\item \textbf{Israel.} \emph{Israel AI Strategy Report 2026}. May 2026.
+
+\item \textbf{Japan.} \emph{AI Promotion Act}. In force. Only the status of
+the statute was verified; its text was not read.
+
+\item \textbf{Legislation and Regulation (EU) 2024/1689 (Artificial
+Intelligence Act)}. Consolidated text of 27 July 2026. EUR-Lex CELEX
+\code{02024R1689-20260727}.
+
+\item \textbf{Office of Science and Technology Policy.} \emph{America's AI
+Action Plan}. July 2025.
+
+\item \textbf{Open Source Initiative.} \emph{The Open Source AI Definition
+1.0}. \code{opensource.org/ai/open-source-ai-definition}.
+
+\item \textbf{Regulation (EU) 2026/1744}. The Digital Omnibus on artificial
+intelligence.
+
+\item \textbf{Stanford University, Institute for Human-Centered Artificial
+Intelligence.} \emph{AI Index Report 2026}, Chapter 3, \emph{Responsible
+AI}, and Chapter 8, \emph{Policy and Governance}.
+
+\item \textbf{Taiwan.} \emph{Artificial Intelligence Basic Act}. On the
+statute's books; the text was not read.
+
+\item \textbf{Texas.} House Bill 149, the Texas Responsible Artificial
+Intelligence Governance Act, as enrolled. HB00149F.
+
+\item \textbf{The Council of State of the European Union.} COM(2026) 503
+final, the European Open Source Strategy, and the Cloud and AI Development
+Act. ST-10220-2026-INIT, received 3 June 2026.
+
+\item \textbf{United Kingdom.} \emph{Crime and Policing Act 2026} (2026 c.
+20), s. 249.
+
+\item \textbf{United States, Congress.} SAFE AI Act, discussion draft
+(Jacobs--Maloy--Beyer), 2 December 2026. Only four sections of this draft are
+cited, and only as read through the search index of the document.
+
+\item \textbf{United States, California.} SB 53, the Transparency in
+Frontier AI Act. Signed 29 September 2025.
+
+\item \textbf{United States, Illinois.} HB 3773. In force 1 January 2026.
+
+\item \textbf{United States, New York.} S6953B/A6453B, the RAISE Act.
+Announced 19 December 2025.
+
+\item \textbf{United States Code, Title 18.} \S\,2713, the CLOUD Act.
+
+\item \textbf{United States, Federal Register.} \emph{Escrowed Encryption
+Standard}. Proposed at 58 FR 40791, 30 July 1993; approved as FIPS 185 at
+59 FR, 9 February 1994, FR Doc. 94-2919, RIN 0693-AB19, Docket No.
+930659-4017, effective 11 March 1994. Related: 60 FR 45143, 30 August 1995;
+61 FR 65462, 13 December 1996; 61 FR 68572, 30 December 1996; 63 FR 50516,
+22 September 1998.
+
+\item \textbf{Swiss Federal Office of Communications (BAKOM)}.
+\emph{Artificial Intelligence}. Published 28 October 2026.
+
+\item \textbf{United Arab Emirates.} \emph{Charter for the Development and
+Use of Artificial Intelligence}. Issued 10 June 2024. A charter, not a statute;
+the text was not read.
+
+\item \textbf{RAND Corporation.} \emph{The Artificial General Intelligence
+Race and International Security}. PEA4155-1, September 2025.
+
+\item \textbf{Shang, K., Yu, J. and Chen, G.} \emph{Fine-Tuning Integrity:
+Verifiable Constraints on Model Updates with Zero-Knowledge Proofs}.
+arXiv:\code{2604.04738}, version 2 of 7 July 2026.
+
+\item \textbf{Wallace, X. et al.} \emph{Estimating Worst-Case Frontier Risks
+of Open-Weight LLMs}. arXiv:\code{2508.03153}, 5 August 2025.
+
+\item \textbf{White, M. et al.} \emph{The Model Openness Framework}.
+arXiv:\code{2403.13784}.
+
+\item \textbf{Anonymous.} \emph{Toward a Threat Actor Profiling Taxonomy for
+Pre-Release Risk Management of Open-Weight Frontier Models}.
+arXiv:\code{2608.25361}.
+\end{enumerate}
+
+\clearpage
+
+% ---- Further Reading -----------------------------------------------------
+\chapter*{Further Reading}
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{Further Reading}{Further Reading}
+
+These are the works a reader who wants to argue with this book, or to extend
+it, should read. Each is listed with what it is for.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[\textbf{The Model Openness Framework}] arXiv:\code{2403.13784}. The
+most careful attempt to say what a release must contain before it can be
+called open. Read alongside the Union's own test, which asks a different
+question, and the disagreement in Chapter~\ref{ch:02} becomes plain.
+
+\item[\textbf{The Open Source AI Definition 1.0}] The four freedoms applied
+to artificial intelligence. The strongest form of the claim that open weights
+are a category rather than a spectrum, and the definition the law's carve-out
+does not use.
+
+\item[\textbf{Keys under doormats}] The best statement of why exceptional
+access to a capability everybody holds destroys the property everybody needs.
+The chapter it is cited in, Chapter~\ref{ch:36}, depends on reading it
+before reading the more recent arguments against it.
+
+\item[\textbf{Bernstein v. United States Department of Justice}] 177 F.3d
+1139. The holding that a prepublication licensing scheme for scientific
+expression is a prior restraint. Nobody has yet tested it against a
+regulation of model weights.
+
+\item[\textbf{The AI Index Report 2026}] The source of the transparency
+series and the openness scores in Part~V. Read the chapter on responsible AI
+for the indexes and the chapter on policy and governance for the bill counts,
+and treat the two together, because the book treats them together.
+
+\item[\textbf{The fine-tuning integrity work of Shang, Yu and Chen}]
+arXiv:\code{2604.04738}. The measurements that make the verifiability duty
+of Chapter~\ref{ch:40} an accounting question rather than a rhetorical one.
+
+\item[\textbf{The RAND work on the AGI race and international security}]
+PEA4155-1. The clearest published statement that the capacity to signal a
+capability without intrusive inspection is itself a form of security. The
+national security argument in Chapter~\ref{ch:37} is an application of it.
+
+\item[\textbf{The open-weight threat-modelling literature}] In particular
+arXiv:\code{2608.25361}. The field's own account of the irreversibility of a
+weight release, stated more plainly than any statute, and the source of the
+strongest counter-case in Chapter~\ref{ch:33}.
+\end{description}
+
+\clearpage
+
+% ---- Index ---------------------------------------------------------------
+% The index marks are inserted into the chapters by build/add_index.py and
+% the index itself is built by makeindex. Nothing to write here.
+\printindex
+
+% ---- Acknowledgments -----------------------------------------------------
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\markboth{Acknowledgments}{Acknowledgments}
+
+This book exists because its arguments were written down before they were
+believed. Every number in it was computed from a rule set in which each rule
+carries the citation of the instrument it came from, and every quotation was
+checked, character for character, against the document it was taken from.
+Several of the checks failed, and the failures are recorded in the same
+repository as the successes. Two facts that had been entered from a summary
+were found to have been entered backwards, and the book is better for it: the
+correction strengthened the argument it was going to weaken.
+
+The research ledger is the debt of record. Anyone who wants to check this
+book, including its author in a year's time, should start there and work
+outwards, because a monograph whose claims can be walked back to a statute is
+a better object than one whose claims can only be read.
+
+\clearpage
+
+% ---- About the Author ----------------------------------------------------
+\chapter*{About the Author}
+\addcontentsline{toc}{chapter}{About the Author}
+\markboth{About the Author}{About the Author}
+
+Gerald Enrique Nelson Mc Kenzie is the author of this book and the designer of
+the rule set it computes. He writes about cryptography, artificial
+intelligence systems, and the infrastructure that connects them, and he
+publishes the code with the books. This is the second monograph in a series
+on the machinery that makes a model claim checkable; the first was
+\emph{The Bounded Loop}, on the verification of self-improving systems.
+
+\clearpage
+
+% ---- Colophon ------------------------------------------------------------
+\chapter*{Colophon}
+\addcontentsline{toc}{chapter}{Colophon}
+\markboth{Colophon}{Colophon}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}P{1.5in} X@{}}
+\toprule
+Author & \bookAuthor \\
+Publisher & \bookImprint \\
+Edition & \bookEdition \\
+DOI & \bookDOI \\
+Licence & \bookLicense \\
+Source code & \texttt{\bookRepository} \\
+Subject headings & Artificial intelligence; Regulation; Open source; Model
+evaluation; Transparency; National security; Public policy \\
+Extent & \bookPages\ numbered pages, \bookWords\ words \\
+Errata & None at the time of publication; corrections are recorded in the
+source repository \\
+\bottomrule
+\end{tabularx}
