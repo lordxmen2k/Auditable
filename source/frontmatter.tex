@@ -1,5 +1,5 @@
 % =====================================================================
-%  The Verifiability Gap
+%  Auditable
 %  Front matter: half-title, title page, copyright, dedication, epigraph,
 %  contents, figures, tables, preface, how to use.
 % =====================================================================
@@ -31,8 +31,8 @@
 \vspace{18pt}
 {\sffamily\large\color{txt}\bookAuthor\par}
 \vspace{6pt}
-{\sffamily\small\color{accent}On open weights, closed models, and the rules being
-written around them\par}
+{\sffamily\small\color{accent}On auditability, measurement, and the rules that
+could be written about them\par}
 \vspace{8pt}
 {\sffamily\color{txtdim}\bookImprint, publisher\par}
 \vspace{4pt}
@@ -61,9 +61,9 @@ Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
 Edition: \bookEdition.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Subject headings: Artificial intelligence; Law and legislation; Technology policy;
-Open source software; Model evaluation; Reproducibility; Auditing; Open models;
-National security.\par}
+Subject headings: Artificial intelligence; Model evaluation; Auditing;
+Reproducibility; Measurement; Technology policy; Law and legislation;
+Standards; Physics.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}\raggedright
 Licence. This work is published under the Apache License, Version 2.0. The complete
@@ -75,8 +75,6 @@ the licence are retained.\par}
 \noindent{\color{txtdim}
 DOI: \bookDOI.\par}
 \vspace{10pt}
-\noindent{\color{txtdim}
-ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
 Source code. The sources of this book, the reference implementation it
@@ -87,36 +85,34 @@ every figure are published together at\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
 Attribution. The results this book reports are the published results of the
-researchers whose papers it cites, and of the legislatures, courts and
+researchers whose papers it cites, and of the legislatures, standards bodies and
 regulators whose instruments it quotes; each is traced to its primary record in
 the ledger in the source repository. Where a source could not be verified, its
-identifier is not printed in this book. The reference implementation in
-Part~VII is the author's.\par}
+identifier is not printed in this book. The reference implementation that
+accompanies the book is the author's.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Disclaimer. This book is about the design of AI regulation and the institutional
-and engineering decisions that go with it. It is not legal advice, it is not a
-compliance plan, and it is not a policy brief for any government. The reference
-implementation is written for clarity and for auditability: it is a model of how
-a rule set can be read by a machine and checked by a third party, and it is not
-a production system.\par}
+Disclaimer. This book is about the design of AI rules and about the
+engineering that a rule about measurement implies. It is not legal advice, it
+is not a compliance plan, and it is not a policy brief for any government. The
+reference implementation is written for clarity and for auditability: it is a
+model of how a specification can be read by a machine and checked by a third
+party, and it is not a production system.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Scope. This book is about \emph{open-weight models} --- models whose parameters
-are published, whether or not their training data and code are --- and about the
-regulatory regimes that reach them. Its subject is what the public keeps and
-what it loses when a law is written, and it is a statement about the design of
-law and about verifiability. It does not claim that closed models are unsafe,
-and it does not claim that open-weight models are safe. It argues that the
-asymmetry in the law and the asymmetry in the risk do not point the same way,
-and that the gap between them is the policy problem.\par}
+Scope. This book is about \emph{auditability}: what can be checked about a
+machine-learning model by somebody who did not build it, at what cost, and
+under what arrangement. Its subject is the design of rules and of
+specifications, and it is a statement about verification. It does not claim
+that released models are safe, and it does not claim that hosted models are
+dangerous. It argues that the axis along which the existing rules are drawn
+is the wrong one, and that the right axis is available at a known price.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Facts current as of \bookFactsDate. Regulation is moving, and the instruments
-quoted in this book are date-stamped where they appear, with the status of each
-one --- enacted, in force, deferred, proposed, withdrawn --- recorded against it
-in the source repository. Nothing in this book should be read as a statement
-about events after that date.\par}
+Facts current as of \bookFactsDate. The instruments quoted in this book are
+date-stamped where they appear, and the status of each one is recorded in the
+source repository. Nothing in this book should be read as a statement about
+events after that date.\par}
 \vspace{8pt}
 \noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
 \vspace{8pt}
@@ -126,23 +122,22 @@ about events after that date.\par}
 \clearpage
 \thispagestyle{empty}
 \begin{notice}{Public content notice}
-This book is about artificial intelligence, about the regulation of it, and about
-the decisions that have to be made about who may hold a capable model. It is
+This book is about artificial intelligence, about the measurement of it, and
+about the decisions that have to be made about who may check a claim. It is
 published in full, in public, and in the open.
 
-Every fact in it comes from a public source: a statute or an official gazette,
-the Official Journal of the European Union, the United States Federal Register,
-the text of a bill, a judgment of a court, a paper or preprint with a public
-identifier, an official notice of a regulator, or the reference implementation
-published with this book. Nothing here is classified, restricted, or derived
-from any non-public material.
+Every fact in it comes from a public source: an official journal, the text of
+a regulation, a paper or preprint with a public identifier, a standard
+published by a standards body, or the reference implementation published with
+this book. Nothing here is classified, restricted, or derived from any
+non-public material.
 
-The material it reports is defensive in character. Regulation is written so that
-it can be examined, criticised and improved upon, and the instruments this book
-quotes are quoted so that a reader can check them against the original rather
-than against the book's summary of them. Where this book reaches a conclusion,
-it reaches it from the instrument and says which instrument, and it names the
-evidence that would make it wrong.
+The material it reports is defensive in character. Rules are written so that
+they can be examined, criticised and improved upon, and the instruments this
+book quotes are quoted so that a reader can check them against the original
+rather than against the book's summary of them. Where this book reaches a
+conclusion, it reaches it from the instrument and says which instrument, and
+it names the evidence that would make it wrong.
 \end{notice}
 \clearpage
 
@@ -151,19 +146,24 @@ evidence that would make it wrong.
 \thispagestyle{empty}
 \vspace*{1.6in}
 {\sffamily\large\color{txtdim}
-To everyone who is asked to believe a safety claim\par}
+To everyone who will be asked to sign for a claim\par}
 \vspace{6pt}
 {\sffamily\large\color{txtdim}
-they cannot check.\par}
+that was never made checkable.\par}
 \clearpage
 
 % ---- Epigraph ------------------------------------------------------------
-% The epigraph is left empty on purpose. It will be filled with a quotation
-% that has been checked against the primary record it comes from, and not
-% before.
 \clearpage
 \thispagestyle{empty}
 \vspace*{1.25in}
+\begin{quote}
+\itshape
+verifying a composed relation means closing the loop
+\end{quote}
+\begin{flushright}
+\small\color{txtdim}
+Sarkar, Mukherjee and Sato, \emph{Attention as Lattice Gauge Theory}, 2026
+\end{flushright}
 \clearpage
 
 % ---- Contents -----------------------------------------------------------
@@ -190,72 +190,80 @@ they cannot check.\par}
 \markboth{Preface}{Preface}
 
 There is a great deal of talk about the regulation of artificial intelligence,
-and very little of it about which artefact the law can actually reach.
+and almost none of it about what a regulator is actually able to find out.
 
-The talk has been sold in two directions at once. There are people who want a
-model's weights gated --- released only after an evaluation, a framework, a
-certificate --- because a model once released cannot be recalled, and there
-are people who want no regulation at all, on the grounds that the only thing
-worse than a dangerous model is a frightened one. Both of them benefit from the
-same thing: nobody has made anybody's claims checkable.
+The talk is organised around a distinction that everybody accepts and nobody
+has examined: a model whose weights are published, and a model whose weights
+are not. The distinction runs through the statutes, through the standards, and
+through the terms on which the model providers themselves describe their
+products. It is a distinction about \emph{distribution}. It is not a
+distinction about evidence.
 
-This book is written against that. It asks one question --- is the coming global
-regulation more likely to benefit open-weight models or closed-weight models,
-at the expense of the other? --- and it answers it. The answer is that the
-closed-weight labs benefit, and the reason is not ideological. A hosted model is
-\emph{revocable}: a regulator can supervise it after release, sanction the
-operator, change the terms, cut the endpoint. A released weight is not
-revocable. Once the bits are out they are out, and a regulator who wants to
-act has exactly one place to stand, which is before the release. So the law
-reaches forward and gates the publication, and the compliance stack lands on
-whoever publishes weights --- which is mostly not the frontier labs, and never
-the closed ones, whose capability sits in a revocable form they can gate per
-user and per jurisdiction.
+This book takes a different axis. It asks one question --- should the rules
+that govern a machine-learning model be written by how the model is
+distributed, or by whether the model can be audited at all? --- and it
+answers it. The answer is that the rules should be written against
+auditability, and the reason is not a preference. It is that the
+distribution form of a model tells you almost nothing about the risk of the
+model, and rather a lot about who the law finds easy to supervise.
 
-That is the first half of the book. The second half is harder, and it is why
-the book exists. The deeper consequence of the asymmetry is that the law gates
-the artefact that can be verified and leaves the unverifiable one as a matter
-of trust. A safety report about a closed model is true of the model that was
-evaluated. Nobody outside the provider can check that the artefact actually
-served is that artefact, that it was not modified after evaluation, or that the
-safeguards described are the safeguards deployed. The accountability regime for
-the most powerful systems in the world therefore rests on trust, in a field
-where verification is available.
+The consequence is a specification, and the specification is five criteria.
+A model is frame-independent if its behaviour does not depend on a
+redundancy in the description of its input. It is configurationally faithful
+if what was audited is what is deployed. It carries a protocol if every
+number about it travels with the arrangement that produced it. It is
+interference-free enough to audit if the geometry of its representation can
+be examined rather than trusted. And it keeps an incident record if the
+sequence of its decisions can be replayed.
 
-So the book does not ask for weights to be published. It asks for a duty of
-\emph{verifiability}: that a provider of a model above a stated capability
-threshold owe the public the material needed to check what it has actually
-deployed --- a commitment to the served weights, the evaluation artefacts, the
-training-data summary the law already requires of every provider, the incident
-record, and an audit right that does not depend on releasing anything. Most of
-that material already exists and already has to be produced; what is missing is
-a second addressee for it. The information duties of the Union run to the
-regulator, and a duty discharged by filing is a duty believed rather than
-verified. The book shows that the remedy is affordable, because the
-cryptographic machinery for verifying without disclosing already exists.
+Three of those five criteria come from the structure of measurement as
+quantum mechanics states it, and two come from the behaviour of the systems
+being audited. That is the book's central claim, and it is a claim about
+where criteria come from rather than about what is dangerous. Quantum
+mechanics is the most precisely stated theory we have of what it means to
+measure something, and it is therefore the right place to look for what a
+claim about a model has to carry with it if it is to be worth anything.
 
-It then does the thing it claims to do, with the instruments in front of it. The
-survey is of primary texts: official journals, gazettes, bill texts, court
-judgments and official notices, each one dated and each one recorded in a
-ledger that also records the identifiers that turned out to be wrong. The
-access taken from the public is measured on six layers, because \emph{access}
-is not one thing, and a jurisdiction that scores well on one layer and badly on
-another has not necessarily done anything at all.
+The book also does the thing it claims to do, in code, because a
+specification that is not executable is a description of an intention. The
+reference implementation that accompanies it builds a model from a raw
+corpus, enumerates the redundancies in the description of an input, applies
+each of them, and reports what changed. It runs the five gates. It then
+audits the same model in three deployment regimes and prints, criterion by
+criterion, what each regime lets an outside party reach.
 
-Two things this book will not do, stated here so that a reader can hold it to
-them.
+The result is a table that the rest of the book is an argument about. A
+closed provider can be tested behaviourally: an auditor may send it
+anything and compare the answers, and that test is meaningful, because the
+redundancies in the description are the auditor's to choose. Everything else
+is out of reach. The configuration, the protocol, the representation and the
+provider's own account of its traffic cannot be checked by anybody else. The
+gates report those four criteria as unverified, which is not the same as
+failed, and the difference between the two words is where the policy
+argument lives.
 
-\textbf{It will not call the asymmetry a conspiracy.} The laws read as the law
-reads: a regulator facing an artefact it cannot recall reaches for the lever
-that is still in its hand. That is not a conspiracy, and it is not fixed by
-goodwill either; it is fixed by changing what the law asks for.
+Two things this book will not do, stated here so that a reader can hold it
+to them.
 
-\textbf{It will not claim that open-weight models are safe.} The risk of
-irreversible diffusion is real, it is documented, and this book weighs it
-properly in Part~VI, including the case for restriction stated at full
-strength. What it claims is narrower and more useful: that the law is aimed at
-the wrong risk, that a larger one is left to trust, and that the gap between
-the two is closeable without publishing a single weight.
+\textbf{It will not claim that auditing makes a model safe.} Auditing makes a
+claim checkable. It does not make the thing checked good. A gate that passes
+says that the arrangement was carried out and that the number reproduced; it
+says nothing about whether the number was the right number to begin with.
+A book that blurred that would be selling a comfort it cannot deliver.
+
+\textbf{It will not claim that the physics gives you the model.} The
+quantum vocabulary is the most borrowed and the least earned in this field,
+and Part~VII is the book auditing its own method. Two of the analogies in
+these pages generate claims that the evidence could refuse, and two do not.
+The two that do not are in the book anyway, in the chapter about the
+precedent for their failure, because a book that hid its own weak analogies
+would be asking for a trust it had not earned.
+
+What the book offers is narrower and, the author thinks, more useful. It
+offers a standard: a claim about a model is worth what the arrangement under
+which somebody else could have refused it is worth. That standard is
+checkable, it is cheap for a released model and expensive for a hosted one,
+and the law can be written to it.
 
 % ---- How to Use This Book ------------------------------------------------
 \chapter*{How to Use This Book}
@@ -265,29 +273,32 @@ the two is closeable without publishing a single weight.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{If you want to know whether the book is right about the law.}]
-Part~III quotes the instruments, and Part~IV measures them. The quotes carry
-their own article and section numbers, and every one of them is in the ledger
-in the source repository with a locator you can follow.
+\item[\textbf{If you want the argument in one page.}]
+Chapter~5. The claim, its conditions, and the three things that follow from
+it.
 
-\item[\textbf{If you want to know what the rules actually take away.}]
-Part~IV, on six layers of access, with the degree of regulation for each
-jurisdiction. The implementation computes the same table from the rule set,
-so the numbers can be recomputed rather than taken on trust.
+\item[\textbf{If you want the criteria.}]
+Part~III. One chapter per criterion: the principle it comes from, what it
+demands, the number it produces, and the way it fails.
 
-\item[\textbf{If you want to argue the other side well.}]
-Part~VI. The national security chapters take the case for restriction
-seriously and the case for openness seriously, and they use the encryption
-debate as the precedent, because it is the one time a state built the
-instrument it wanted and found that the instrument did not give it the
-capability.
+\item[\textbf{If you want to see it work.}]
+Part~IV, and the reference implementation. The negative result is in
+Chapter~21: augmenting the training set over the group of redundancies does
+not repair a model that has taken a shortcut on formatting, and the reason
+is the most useful thing the code says.
 
-\item[\textbf{If you want to do something about it.}]
-Part~VII. The verifiability duty, the access ladder as a drafting instrument,
-and the reference implementation that reads a rule set the way a third party
-should.
+\item[\textbf{If you want to know what a closed model can be checked for.}]
+Part~V, and the table in Chapter~27. One criterion survives a sealed
+endpoint; four do not, and the chapter says what an arrangement would have
+to look like for them to.
 
-\item[\textbf{If you want the formal ground.}]
-Part~II, on reversibility, irreversibility and the control point, which is
-where the whole argument comes from.
+\item[\textbf{If you want to write the rule.}]
+Part~VI. Chapter~33 gives the shape of the instrument, Chapter~34 shows what
+the existing law already asks for, and Chapter~36 sets out what a duty must
+say to be enforceable.
+
+\item[\textbf{If you want to argue against it.}]
+Part~VII. Chapter~39 sets out the test the book's own analogies must pass,
+Chapter~42 says what the audit cannot show, and Chapter~43 lists the
+evidence that would make the position wrong.
 \end{description}
