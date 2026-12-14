@@ -4,13 +4,16 @@
 %  Vertical positions are measured in inches from the foot of the page.
 %
 %  The plate under the type is a generated image, not a drawing: a single
-%  short upright hairline of pale mint light, and beside it a horizontal
-%  row of twelve small amber points, each a little different, the row
-%  ending abruptly. The hairline is the arrangement; the row is the
-%  record the measurement leaves behind. It is the counterpart of the
-%  front plate — light that has been recorded rather than light that
-%  closes a loop — and it sits in the bottom sixth of the page, clear
-%  of the blurb and of the imprint.
+%  narrow upright hairline of pale mint light standing on an unseen
+%  surface, with a soft pool of light spreading around its foot and one
+%  small warm amber point where the light meets the ground. It is the
+%  counterpart of the front plate, which is many open paths and one
+%  closed one: here there is one arrangement, and the trace it leaves.
+%
+%  The line stands at two thirds of the width, so the type runs down a
+%  narrow column at the left and the light stands in the margin beside
+%  it. No lettering falls on the artwork, and the imprint runs over the
+%  flat black at the foot, clear of the pool.
 % =====================================================================
 \documentclass{article}
 \usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
@@ -52,12 +55,12 @@
     {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.jpg}};
 
   % ---- the legibility scrim ----------------------------------------------
-  %  One gradient over the imprint only. It stops short of the amber
-  %  row, which stays the brightest thing on the back.
-  \foreach \i in {0,...,13} {
-    \fill[ground, fill opacity={0.40*(1-\i/14)}]
-      ([yshift={\i*0.05in}]current page.south west)
-      rectangle ([yshift={(\i+1)*0.05in}]current page.south west);
+  %  One gradient over the foot of the left column, where the imprint
+  %  runs, so that the grain cannot pick out the small type.
+  \foreach \i in {0,...,11} {
+    \fill[ground, fill opacity={0.40*(1-\i/12)}]
+      ([xshift=0.85in,yshift={\i*0.05in}]current page.south west)
+      rectangle ([xshift=2.95in,yshift={(\i+1)*0.05in}]current page.south west);
   }
 
   % ---- title --------------------------------------------------------------
@@ -69,9 +72,10 @@
          rectangle ([xshift=2.88in,yshift=8.465in]current page.south west);
 
   % ---- the blurb -----------------------------------------------------------
-  \node[anchor=north west,inner sep=0,text=ink,align=justify,
-        text width=4.32in] at ([xshift=0.90in,yshift=8.22in]current page.south west)
-    {\fontsize{8.8}{11.9}\selectfont\sffamily
+  %  A narrow column at the left of the line of light.
+  \node[anchor=north west,inner sep=0,text=ink,align=left,
+        text width=2.70in] at ([xshift=0.90in,yshift=8.22in]current page.south west)
+    {\fontsize{8.6}{11.6}\selectfont\sffamily
      The law has arrived at the moment of release, and it has arrived at
      the wrong question.
 
@@ -82,19 +86,14 @@
      the field writes the rule on the first axis, and writes it so that
      released models carry duties that hosted models do not.
 
-     This book takes the second axis. It asks what follows if a rule is
-     written against verifiability instead, and it works the question out
-     from the structure of measurement itself.
+     This book takes the second axis. Five criteria follow from the
+     structure of measurement itself: the model must be blind to the
+     redundancies in the description of its input, deployed in the
+     configuration that was audited, reported with the protocol that
+     produced its numbers, examined in the geometry in which its features
+     interfere, and accompanied by a record of what it did.
 
-     Five criteria follow, and they are the same for a released model and a
-     hosted one. The model must be blind to the redundancies in the
-     description of its input. It must be deployed in the configuration
-     that was audited. Its numbers must arrive attached to the protocol
-     that produced them. Its representation must be examined in the
-     geometry in which its features interfere. And it must be accompanied by
-     a record of what it did, in order, so that the record can be replayed.
-
-     Three statuses, not two: PASS, FAIL, and UNVERIFIABLE. The third
+     Three statuses, not two: PASS, FAIL, and \mbox{UNVERIFIABLE}. The third
      carries the argument, because the closed provider's position is
      neither a failure nor a pass. It is the absence of evidence, and the
      existing law treats a provider's account of itself as evidence.
@@ -107,20 +106,20 @@
      then exactly zero.
 
      Seven parts, forty-four chapters, and a reference implementation in
-     which every gate has a test that shows it catches the defect it exists
-     for. For the people who have to sign off on the thing.};
+     which every gate has a test that shows it catches the defect it
+     exists for.};
 
   % ---- credits -------------------------------------------------------------
   \fill[accent] ([xshift=0.90in,yshift=1.60in]current page.south west)
          rectangle ([xshift=1.48in,yshift=1.625in]current page.south west);
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.90in,yshift=1.26in]current page.south west)
-    {\fontsize{11.6}{13.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.90in,yshift=1.28in]current page.south west)
+    {\fontsize{10.6}{12.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
 
   \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.90in,yshift=0.92in]current page.south west)
-    {\fontsize{8.2}{11.0}\selectfont\sffamily
+    {\fontsize{7.8}{10.4}\selectfont\sffamily
      \bookImprint\enspace\textperiodcentered\enspace \bookEdition\\
-     \bookLicense\enspace\textperiodcentered\enspace DOI \bookDOI};
+     DOI \bookDOI};
 \end{tikzpicture}
 \null
 \end{document}

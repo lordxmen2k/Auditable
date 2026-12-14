@@ -12,9 +12,14 @@
   ],
   "redraws": [
     {
-      "draw": "image-model generation, first attempt at the back plate",
+      "draw": "image-model generation, first attempt at the back plate, for the first pair of plates",
       "result": "the subject was right but it stood too high and too far left: the slit ran from 32 per cent of the frame height to the bottom edge and sat across the imprint area",
       "resolution": "the back plate was generated again with the subject low and to the right; the second plate was still too tall and ran off the foot of the frame, so a third was generated with the subject rearranged as a short horizontal group in the bottom sixth"
+    },
+    {
+      "draw": "image-model generation, the second pair of plates, after the first pair was judged too thin",
+      "result": "the front of the first pair was a field of parallel rails with one closed rectangle, which was legible but static: it showed the idea without showing the failure that makes the idea matter, and the back was a hairline beside a row of dots that read as decoration",
+      "resolution": "both plates were regenerated on a new idea. The front became many open filaments braiding past one another, none of them returning, with one bright closed path among them and a single amber point where it meets itself. The back became one upright hairline of light standing on an unseen surface with a pool of light around its foot and an amber point where it meets the ground. The back cover layout was rebuilt around it: a narrow column of type down the left and the line of light standing in the margin beside it, where the earlier layout ran the blurb across the full width and would have put type on the plate"
     }
   ],
   "shipped_artwork": {
@@ -23,21 +28,21 @@
       "file": "figures/cover_front_art.jpg",
       "print_size": "6 x 9 in at 300 DPI (1800 x 2700 px)",
       "source_pixels": "3360 x 5024",
-      "node_id": "473979188740190",
-      "sha256": "dab65cbe6cd550f214eb9ee76636462df6d6c90ab12542240ac80c7f512e3f1f",
-      "subject": "a field of very fine parallel rails of pale mint light, and among them one single closed rectangle drawn brighter than the rest, with a small warm amber point at one corner of it",
-      "prompt": "Cover artwork for a technical monograph titled \"Auditable\". A deep indigo-black ground. Across the middle of the picture runs a vast field of very fine, closely spaced parallel rails of pale mint light, all horizontal, all evenly spaced, running from the left edge to the right edge and fading into the darkness at both edges. Among these many parallel open rails, one single closed rectangular loop stands out: the loop is formed by four of the rails turning to close on themselves, drawn brighter than the rest, so that a clean rectangle of mint light sits inside the field with its own interior empty and dark. The loop is the only closed figure among the open rails, and it sits slightly right of centre and slightly below the middle. Flat orthographic graphic composition, vertical poster format, fine grain in the black, soft halo around the light, hairline precision. The upper quarter and the lower fifth of the frame are empty black, so that a publisher can set a title and an imprint over them; the artwork carries no lettering of its own. Print-like, high contrast, minimal, dark, with a single restrained warm amber accent point at one corner of the loop.",
-      "note": "the closed rectangle is the one figure in the picture that does not run off the edge, and it is the quantity in a gauge description that cannot be removed. The rails stop about 1.7 in above the foot, so the type sits in the empty bands above and below them and nothing falls on the artwork"
+      "node_id": "473989674209550",
+      "sha256": "c7708b92f6acb44d9ae48cbbaf4f51bfad50da875934ac6fa6634cc14667f66c",
+      "subject": "many thin pale mint filaments braiding across a dark ground, none of them returning to where they began, and among them one bright closed rounded rectangle that arrives exactly where it left, with a single small warm amber point where it meets itself",
+      "prompt": "Cover artwork for a technical monograph. A deep indigo-black ground with fine grain. Across the middle band of the picture, many thin pale mint-white filaments of light trace paths through the frame: they wander, they split, they braid past one another and they die out one by one, each one a slightly different route through the same space, and not one of them returns to where it began. Except one. One filament is brighter and steadier than the rest, and it closes itself into a large rounded rectangle: out along the top, down the right side, back along the bottom, and in along the left, until it arrives exactly at the point where it left. Where the filament meets itself there is one small warm amber point of light, hard and bright. The closed filament is the only complete figure in the picture; every other path trails off and fades into the black. Everything above and below the central band is empty flat black. Flat orthographic graphic composition, vertical poster format, long-exposure light trails, hairline precision, deep shadows, soft halo around the light, fine grain, print-like, very high contrast, minimal, dark, with a single restrained warm amber accent, and carrying no lettering of its own.",
+      "note": "the many open paths are the ways an input can be described, and the one closed path is the quantity that does not depend on the description. The type sits in the empty black above and below the central band, so nothing falls on the artwork"
     },
     "back": {
       "file": "figures/cover_back_art.jpg",
       "print_size": "6 x 9 in at 300 DPI (1800 x 2700 px)",
       "source_pixels": "3360 x 5024",
-      "node_id": "473980475056400",
-      "sha256": "480c2e976292a08eea594cf5227f27b3c9c5d7c8e5550e228b85f48729e4198f",
-      "subject": "a single short upright hairline of pale mint light, and beside it a horizontal row of twelve small warm amber points, each a little different, the row ending abruptly",
-      "prompt": "Cover artwork for a technical monograph. Deep indigo-black ground with fine grain. The subject is a single measurement and the record it leaves, arranged as a SHORT HORIZONTAL GROUP that sits entirely in the bottom sixth of the picture, spanning the right half of the width and no more. In that group: one short upright hairline of pale mint-white light, about one twelfth of the frame height, standing alone; and immediately to its right, a horizontal row of twelve tiny warm amber points, evenly spaced, each one a small dot of a slightly different size, the row running to the right and ending abruptly. The whole group is small and low: the upper five sixths of the picture is empty flat black, and the left half of the picture is empty flat black, including the bottom-left corner, which is completely clear. Flat orthographic graphic composition, vertical poster format, hairline precision, soft halo, print-like, high contrast, minimal, dark, with a single restrained warm amber accent, and carrying no lettering of its own.",
-      "note": "the hairline is the arrangement and the row of points is the record the measurement leaves behind. It is the counterpart of the front plate: light that has been recorded rather than light that closes a loop. It sits in the bottom sixth, below the blurb, and the imprint runs clear of it on the left"
+      "node_id": "473989497332044",
+      "sha256": "3abd3a940895ba714920fe872ca8bfb81a3bf81df0200f73cba8768b2f3c3fe5",
+      "subject": "one narrow upright hairline of pale mint light standing on an unseen surface, a soft pool of light spreading around its foot, and one small warm amber point where the light meets the ground",
+      "prompt": "Cover artwork for a technical monograph, the companion to a front cover showing one closed path of light among many open ones. Here the subject is a single arrangement and the trace it leaves, and it is SMALL and LOW in the frame, set well to the RIGHT. In the bottom sixth of the picture, on the right-hand side, stands one narrow vertical slit of pale mint-white light, no taller than a fifth of the frame height and no wider than a hair, with a soft halo. Beside it a vast dim grey surface recedes into the black, catching only a little light. On that surface the slit casts a tall narrow bar of shadow: on one side its edge is clean and hard, and on the other side the edge dissolves into a soft diffuse blur, and the blurred half is as wide as the sharp half. At the foot of the slit there is one small warm amber point where the light meets the surface. Everything else in the picture is empty flat black: the entire upper five sixths, and the whole left half including the bottom-left corner, which is completely clear. Flat orthographic graphic composition, vertical poster format, a single hard light source, one deep shadow, hairline precision, soft halo, fine grain, print-like, very high contrast, minimal, dark, with a single restrained warm amber accent, and carrying no lettering of its own.",
+      "note": "the hairline is the arrangement and the point at its foot is the record the measurement leaves. The line stands at two thirds of the width, so the back cover was laid out with a narrow column of type down the left and the light standing in the margin beside it; the earlier layout ran the blurb across the full width and would have put type on the plate"
     }
   }
 }
