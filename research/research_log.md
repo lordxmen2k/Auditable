@@ -216,3 +216,12 @@ assessment article number, of ISO/IEC 42001:2023, of the general-purpose
 AI Code of Practice, and of the primary statement of contextuality. Those
 remain open items, and they remain open because an identifier that has not
 been verified may not be printed.
+
+**The book was rebuilt and verified.** 349 pages including the two cover
+leaves, 347 numbered. The PDF gate passes eleven checks of eleven: no LaTeX
+error, no undefined reference, no overfull box above 25 points, no missing
+character, no warning, every font embedded, no blank page, and the outline
+matching the contents. Two independent builds are byte-identical, at
+sha256 4fd7914d8fe581e0d9cc2c5902c8b9b3b6dffc87dcd35edd3f82fe9469d07bda.
+The manuscript gate passes on 44 chapters and 84,665 words of running text,
+a mean of 1,924 a chapter.
