@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build "The Verifiability Gap" to PDF.
+# Build "Auditable" to PDF.
 # Usage: ./build.sh
 set +e
 cd "$(dirname "$0")"
@@ -103,6 +103,6 @@ if [ "$FINAL" != "$PAGES" ]; then
   exit 1
 fi
 cd ..
-cp "$SRC/main.pdf" "$OUT/The-Verifiability-Gap.pdf"
+cp "$SRC/main.pdf" "$OUT/Auditable.pdf"
 echo "PAGES=$PAGES (of $TOTAL including covers)  WORDS=$WORDS"
-pdfinfo "$OUT/The-Verifiability-Gap.pdf" | head -12
+pdfinfo "$OUT/Auditable.pdf" | head -12

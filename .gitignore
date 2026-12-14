@@ -1,14 +1,36 @@
-# build products
+# LaTeX intermediates
+source/*.aux
+source/*.idx
+source/*.ind
+source/*.ilg
+source/*.log
+source/*.out
+source/*.toc
+source/*.fls
+source/*.fdb_latexmk
+source/main.pdf
+source/cover_front.pdf
+source/cover_back.pdf
+
+# build output
 output/
-build/*.pdf
-build/*.png
-figures/*.pdf
-figures/*.png
+__pycache__/
+*.pyc
+.DS_Store
+
+# scratch
+.tmpwork/
+.inspect/
+.patch_figs*.py
+build/.figcache.pkl
+
+# build-time values, regenerated on every build
 source/.wordcount
 source/generated.tex
 source/*.lof
 source/*.lot
 source/_driver_*
-__pycache__/
-*.pyc
-.DS_Store
+
+# the raster copies are not tracked; the vector figures and the cover
+# artwork are, so that the book can be built from a clone
+figures/*.png
