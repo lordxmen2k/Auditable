@@ -73,9 +73,57 @@ have not yet been verified and therefore may not be used.
 
 ---
 
+## 14 December 2026
+
+**The manuscript was written in seven parts, and it is finished.** Forty-four
+chapters, seven part heads at chapters 1, 7, 13, 19, 26, 33 and 39. The
+gate counts a mean of 1,848 words a chapter, with the shortest at 1,700 and
+the longest at 2,100. Every quotation in the manuscript was found verbatim
+in a held document and every identifier was found on the list that the
+machine check generates, so the gate passes with nothing left unverified.
+
+**The figures were computed and then laid out again.** Eight figures, each
+computed from the reference implementation or from the ledger. The first
+build of the collision detector found twenty-two collisions: column text
+running off the canvas in two figures, overlapping cell labels in two more,
+and a caption sitting on top of the last row in a fifth. Three things were
+wrong underneath them. The axes did not fill the canvas, so a position
+computed in inches was not the position on the page. The canvas was being
+cropped to its tight bounding box, which silently changed the width of
+every figure and with it the size of every label in it. And the box helper
+drew no text at all unless it was asked to wrap, which had left the
+criterion codes out of three figures. With the axes filling the canvas and
+the canvas saved whole, the detector now reports no collisions.
+
+**Two covers were drawn for this title.** The front plate is a field of
+fine parallel rails with one closed rectangle among them. The back plate
+is a short upright hairline beside a row of twelve small points. The back
+plate was drawn three times: the first version stood too high and too far
+left and ran across the imprint, the second ran off the foot of the page,
+and the third was composed as a short horizontal group in the bottom sixth.
+The record is in research/cover_draw.json.
+
+**The book builds.** 318 numbered pages, 320 with the covers, a body of
+87,945 words. The verification gate passes eleven checks of eleven after
+one correction: the reading guide in the front matter carried a stray
+bracket in the fifth of its six entries, which cost the build a paragraph
+and produced the only LaTeX error in the book.
+
+---
+
 ## Still open
 
-The manuscript has not been written. The parts are specified and the
-chapter list is fixed, but 44 chapters of prose do not yet exist, and the
-figures do not exist either. The cover plates do not exist. The next work
-is the writing phase, the figures, and then the build.
+The book builds and it is verified, and it is not published. The DOI
+written into the book, 10.5281/zenodo.25080741, is reserved and does not
+resolve; publishing it is the owner's action, because only the account that
+holds the reservation can activate it. The deposit metadata is drafted and
+waiting in the repository.
+
+The access-arrangement literature is still not verified: confidential
+computing, attestation and the model-extraction risk. Part V was written
+from the ledger and from the code, and it says so rather than citing
+identifiers that have not been checked. The same is true of the conformity
+assessment article number, of ISO/IEC 42001:2023, of the general-purpose
+AI Code of Practice, and of the primary statement of contextuality. Those
+remain open items, and they remain open because an identifier that has not
+been verified may not be printed.

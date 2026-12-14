@@ -37,7 +37,8 @@ cannot be exercised has not been satisfied.
     python3 -m unittest discover -s code/tests
 
 One file, standard library only, no installation. Deterministic: two runs
-produce byte-identical reports.
+produce byte-identical reports, and the 23 selftest checks and the 8 unit
+tests pass.
 
 The code walks the whole process — raw corpus, split, gauge group,
 training, artefact, protocol, the five criteria, deployment, the incident
@@ -66,18 +67,31 @@ The ledger is the only source of truth, and it is in research/.
     research/WRITING_BRIEF.md        the brief for the writing phase
     research/research_log.md         what was done, with the numbers
     research/sources/                the documents that may be quoted
+    research/FIGURES.md              the eight figures and their captions
+    research/cover_draw.json         what was asked of the cover plates
 
 Two scripts make the ledger mechanical rather than remembered:
 
     python3 research/verify_identifiers.py    resolve every identifier, check its title
     python3 research/fetch_sources.py         hold the documents the book quotes
+    python3 research/write_identifiers.py     regenerate the list the manuscript is checked against
+    python3 research/write_references.py      regenerate the reference list
 
 ## Status
 
+The book is finished and it builds. Forty-four chapters in seven parts, a
+mean of 1,848 words a chapter, eight computed figures, two covers drawn
+for this title, and a body of 87,945 words over 318 numbered pages. The
+manuscript gate and the PDF gate both pass.
+
 The research is done: thirty-four of thirty-five identifiers resolve to the
-record the book means, eighteen documents are held, and the ledger carries
-twelve findings. The manuscript is being written. The book is not
-published.
+record the book means, twenty documents are held, and the ledger carries
+twelve findings.
+
+**The book is not published.** The DOI above is reserved and does not yet
+resolve, and there is no release: publishing the record is the owner's
+action, because only the account that holds the reservation can activate
+it. The deposit metadata is drafted and waiting in this repository.
 
 ## Licence
 
