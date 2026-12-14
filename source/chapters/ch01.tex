@@ -1,5 +1,5 @@
+\setpartaccount{\input{orientations/part1}}
 \part{The Question}
-\input{orientations/part1}
 \chapter{The question, stated exactly}
 \label{ch:01}
 
@@ -33,7 +33,13 @@ So the Act's own rule of classification is already written against what a model 
 
 It is worth being precise about what the exception removes, because the point is not only that the law has two axes. The duties the exception removes are the duties about the arrangement: the technical documentation of the training and testing process and the results of the evaluation, and the documentation that would let a downstream provider understand the capabilities and limitations of the model. Those are the two pieces that describe what was done rather than what was built. The duty to publish a training-content summary survives, because the exception names only the duties in points (a) and (b). The result is an arrangement in which the obligation that survives for an open model is about its data, and the obligations that do not survive are about its evaluation.
 
-That combination has a history in the field's own literature, and the history is not about disclosure. The reproducibility programme at the conference where most of this work is published treats the arrangement as part of the finding: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206). The reporting instruments that followed made the same move about the object rather than the artefact. A model card (10.1145/3287560.3287596) describes a model together with the conditions under which it was measured; a datasheet (10.1145/3458723) describes a dataset together with the conditions under which it was collected. Neither asks whether the weights were released. Both ask what arrangement produced the number.
+That combination has a history in the field's own literature, and the history is not about disclosure. The arrangement in which a number was produced is part of the finding and not a detail about it: what a paper claims is that a second party can repeat the number, and the arrangement that makes that possible is part of the claim rather than a supplement to it. One published programme at the conference where most of this work is published states the requirement in its own terms: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206).
+
+\begin{seamnote}{In plain terms}
+A 2019 programme at the conference where most of this work is published asked authors to release code, set a public challenge in which others tried to reproduce\idx{Reproduction} published results, and attached a checklist about experimental setup to every submission. The book takes from it the expectation that a published number arrives with the arrangement that produced it.
+\end{seamnote}
+
+The reporting instruments that followed made the same move about the object rather than the artefact. A model card (10.1145/3287560.3287596) describes a model together with the conditions under which it was measured; a datasheet (10.1145/3458723) describes a dataset together with the conditions under which it was collected. Neither asks whether the weights were released. Both ask what arrangement produced the number.
 
 \section{The axis this book takes}
 

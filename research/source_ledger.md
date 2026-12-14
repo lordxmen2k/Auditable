@@ -234,6 +234,31 @@ who can check.
 | The AI Act's conformity-assessment articles (9 to 17) as held | the excerpt file holds Articles 9, 11, 12, 14, 17, 43, 51 and 53; the conformity-assessment article number is to be confirmed | open |
 | NIST AI RMF 1.0, the measurement and documentation functions | quoted only after the text is held | open |
 
+## E13. The architecture being audited, and the shape of what a model stores
+
+**Evidence.** The attention architecture the book audits is the one
+introduced in arXiv:1706.03762. The studies of what a trained model
+stores are in the same line: in experiments with grammars whose rules
+nest, the hidden states of a trained model captured the levels of the
+hierarchy and the attention patterns passed information the way a
+parsing procedure does (arXiv:2305.13673); a model retrieved a stored
+fact on demand but could not classify or compare stored attributes
+unless it was trained and queried with a written-out chain of
+reasoning, and an inverse search succeeded at a rate of virtually zero
+percent (arXiv:2309.14402); and the capacity of the store is
+measured at two bits of knowledge per parameter (arXiv:2404.05405).
+None of the three is quoted in the book, because no full text of them
+is held: they are cited for the claims they make, and the identifiers
+were checked against their records.
+
+**Consequence.** The object an audit holds is a structured store with a
+measured capacity rather than a set of parameters, and the behaviour of
+a model under a stated arrangement is a function of that store. This
+is why the correlator, and not the checkpoint, is the object of an
+audit of an ensemble, and why the ensemble is not a metaphor: the
+parameters of a trained model are already a distribution over
+structures.
+
 ---
 
 ## The rules that follow from the findings

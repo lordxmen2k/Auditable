@@ -1,5 +1,5 @@
+\setpartaccount{\input{orientations/part3}}
 \part{The Five Criteria}
-\input{orientations/part3}
 \chapter{From principle to criterion}
 \label{ch:13}
 
@@ -9,17 +9,15 @@ That is not only a gap in vocabulary. It is a gap in method, and the method has 
 
 \section{Evidence: the law already asks for the arrangement}
 
-The general-purpose obligations of Regulation (EU) 2024/1689 are addressed to the provider, and they describe the model through its documentation. Article 53(1)(a) requires the provider to ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation''. Article 53(1)(d) requires a publicly available account of the training content, drawn up ``according to a template provided by the AI Office''.
+The general-purpose obligations of Regulation (EU) 2024/1689 are addressed to the provider, and they describe the model through its documentation. The law has already chosen the axis this book argues for: the object of the duty is not the weights and not the interface but the documentation of the training, the testing and the evaluation of the model, and the regulation does not ask whether a model was released or hosted; it asks what a provider can show. Article 53(1)(a) requires the provider to ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation''. Article 53(1)(d) requires a publicly available account of the training content, drawn up ``according to a template provided by the AI Office''.
 
-Two things are worth noticing about those duties. The first is that the law has already chosen the axis this book argues for. The object of the duty is not the weights and not the interface. It is the documentation of the training, the testing and the evaluation of the model. The regulation does not ask whether a model was released or hosted; it asks what a provider can show.
+One thing follows from those duties. A documentation duty is not yet a measurement. A document is an arrangement of claims. A measurement is a claim about a thing, together with the arrangement under which the claim was made and a way for somebody else to repeat it. The difference between the two is the business of this book, and the law currently has no word for it: what is asked for is a record, and what an audit needs is a number that somebody outside the provider can reproduce\idx{Reproduction}.
 
-The second is that a documentation duty is not yet a measurement. A document is an arrangement of claims. A measurement is a claim about a thing, together with the arrangement under which the claim was made and a way for somebody else to repeat it. The difference between the two is the business of this book, and the law currently has no word for it: what is asked for is a record, and what an audit needs is a number that somebody outside the provider can reproduce\idx{Reproduction}.
-
-The research community made the same move, and made it earlier. The model card (10.1145/3287560.3287596) and the datasheet (10.1145/3458723) are instruments for fixing the arrangement before a number is reported: the split, the population, the metric, the conditions. The reproducibility programme in machine learning put a number on what happens when the arrangement is not fixed, and its finding is the measure of the problem: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206).
+The research community made the same move, and made it earlier. The model card (10.1145/3287560.3287596) and the datasheet (10.1145/3458723) are instruments for fixing the arrangement before a number is reported: the split, the population, the metric, the conditions. That the arrangement moves the number is not a matter of opinion. The reproducibility programme in machine learning put a number on it, and its finding is the measure of the problem: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206).
 
 \section{The rule of derivation}
 
-A criterion is a principle that has been made into a test with a number in it. That is narrower than a checklist of desiderata, and the difference is the difference between a rule and a wish. Three conditions separate the two.
+A criterion is a principle that has been made into a test with a number in it. The test has four parts and no others: an audited object, one quantity computed from that object, one threshold, and one verdict. Each part can be named, and the naming is what makes a criterion attackable, since a reader can ask what was audited, what was computed from it, against what number, and what came of the comparison. That is narrower than a checklist of desiderata, and the difference is the difference between a rule and a wish. Three conditions separate the two.
 
 The first condition is that the principle must be about the structure of measurement and not about the form in which a model is distributed. A principle that says a released model is safer than a hosted service cannot produce a criterion, because the quantity it would need to compare does not exist: there is no instrument that reports safety, and the two objects it names differ in every respect except the one it names. A principle that says a number without its arrangement is not a fact about anything does produce a criterion, because the arrangement can be written down, hashed, and compared, and the comparison returns a verdict.
 
@@ -56,7 +54,7 @@ Three of the five therefore come from the structure of measurement, and two come
 
 \section{Three statuses, and the one that carries the argument}
 
-The gate that implements these criteria reports three statuses: PASS\idx{PASS}, FAIL\idx{FAIL}, and UNVERIFIABLE\idx{UNVERIFIABLE}. The third is the one that carries the argument, and it is the one the existing language of audit does not have.
+The gate that implements these criteria reports three statuses: PASS\idx{PASS}, FAIL\idx{FAIL}, and UNVERIFIABLE\idx{UNVERIFIABLE}. The third is the one that carries the argument, and it is the one the existing language of audit does not have. UNVERIFIABLE is a status in its own right rather than a mild form of FAIL: it reports that a property was not measured, because the thing that would have to be measured was not reachable from where the auditor stands. What it reports is the position of the auditor rather than a property of the model, and it can be discharged by arranging access rather than by changing the model.
 
 The reason it is missing is structural rather than careless. In a regime where the provider supplies the description, the auditor can always obtain a number: the provider's. An absence of evidence and an evidence of absence then look the same from inside the audit, and a legal instrument that treats the provider's description as the object of the duty has no way to say that nothing was found because nothing could be reached. The reference implementation has three branches for this reason. Each criterion takes the audited object, and returns UNVERIFIABLE when the object is not available, FAIL when the object is available and the number is bad, and PASS when the object is available and the number is good.
 
@@ -72,13 +70,13 @@ def criterion(name, status, numbers, note):
     return {"criterion": name, "status": status, "numbers": numbers, "note": note}
 \end{codeblock}
 
-The distinction between the second and the third is the distinction between a finding about the model and a finding about the audit. A FAIL says that a property was measured and is absent. An UNVERIFIABLE says that a property was not measured, because the thing that would have to be measured was not reachable. The second is a result about the system; the third is a result about the position of the auditor, and it can be discharged by arranging access rather than by changing the model.
+The distinction between the second and the third is the distinction between a finding about the model and a finding about the audit. A FAIL says that a property was measured and is absent. An UNVERIFIABLE says that a property was not measured at all, because the thing that would have to be measured was not reachable, and what was missing was the access rather than the property.
 
 \section{The limit of the claim}
 
 What the derivation does not establish is that these are the right five criteria. It establishes that each of the five follows from a stated principle, and it makes the principles visible, which is a way of making them attackable. The principle underneath the three measurement-derived criteria is that auditability is a property of the arrangement and not of the form of distribution. If that principle is wrong, then the five criteria are the wrong five, and the fact that they were derived rather than chosen does not rescue them; what derivation buys is that the assumption can be named and argued about, which is more than a list of good intentions buys.
 
-Nor does the derivation establish that the criteria are satisfiable, or that they are satisfiable at a price anybody will pay. Only one of the five can be satisfied by a provider who discloses nothing beyond an endpoint, and the reason is structural rather than generous: frame-independence is a test of behaviour, and behaviour is reachable through the interface the provider must provide. The other four return UNVERIFIABLE, and an UNVERIFIABLE is not a mild form of FAIL, since it is a statement about the audit rather than about the model. A regime that required these five criteria would not be satisfied by a provider who publishes assurances, and it would not be satisfied either by a provider who publishes everything except the arrangements that would let somebody else check.
+Nor does the derivation establish that the criteria are satisfiable, or that they are satisfiable at a price anybody will pay. Only one of the five can be satisfied by a provider who discloses nothing beyond an endpoint, and the reason is structural rather than generous: frame-independence is a test of behaviour, and behaviour is reachable through the interface the provider must provide. The other four return UNVERIFIABLE, and the remedy for that status is access rather than a change to the model.
 
 \begin{keytakeaways}
 \item A criterion is a principle made into a test with a number in it: an audited object, one quantity, one threshold, one verdict.

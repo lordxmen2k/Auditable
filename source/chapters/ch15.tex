@@ -1,7 +1,7 @@
 \chapter{C2, configuration fidelity}
 \label{ch:15}
 
-The second criterion changes what is being audited. The audited object is not the checkpoint and not the service. It is the configuration\idx{Configuration}: the artefact, the decision rule, the scaffold, and the protocol under which the system was measured, taken together and hashed.
+The second criterion changes what is being audited. The audited object is not the checkpoint and not the service. It is the configuration\idx{Configuration}: the artefact, the decision rule, the scaffold, and the protocol under which the system was measured, taken together and hashed. The criterion then asks one question of that object: is the deployment the configuration that was audited? The answer has to come from a comparison of two descriptions rather than from an examination of the running system, because the running system is the thing in question and it cannot be its own evidence.
 
 \section{The phenomenon: the same weights, a different system}
 
@@ -15,19 +15,19 @@ Four fields is a short list, and it is short on purpose: the implementation is a
 
 \section{The evidence: the law already describes the model this way}
 
-The documentation duty in Article 53(1)(a) of Regulation (EU) 2024/1689 already describes the object as the arrangement\idx{Arrangement}. The provider must draw up and keep up-to-date the technical documentation of the model, ``including its training and testing process and the results of its evaluation''. The training summary required by Article 53(1)(d) is the same move in a different register: a description of the content used for training, made public on a template supplied by the AI Office. In both instruments the object under the duty is not the parameter and not the interface. It is the arrangement that turns a parameter into a system that answers questions.
+The object of this criterion is a configuration, and the law describes the model in the same terms. The documentation duty in Article 53(1)(a) of Regulation (EU) 2024/1689 already describes the object as the arrangement\idx{Arrangement}: the provider must draw up and keep up-to-date the technical documentation of the model, ``including its training and testing process and the results of its evaluation''. The training summary required by Article 53(1)(d) is the same move in a different register: a description of the content used for training, made public on a template supplied by the AI Office. In both instruments the object under the duty is not the parameter and not the interface. It is the arrangement that turns a parameter into a system that answers questions.
 
-The risk-management framework of the National Institute of Standards and Technology is built on the same structure, with measurement and documentation as its load-bearing functions (10.6028/NIST.AI.100-1).
+The risk-management framework of the National Institute of Standards and Technology is built on the same structure: measurement and documentation are its load-bearing functions (10.6028/NIST.AI.100-1).
 
 The exception to the documentation duty is instructive. The obligations in Article 53(1)(a) and (b) do not apply to models released under a free and open-source licence that allows access, usage, modification and distribution, and the exception is voided for models classified as carrying systemic risk. That classification turns on capability, evaluated by technical tools and benchmarks, and not on the form of distribution. So the law already divides the world by what can be measured in one place and by what is disclosed in another, and the gap between those two divisions is the subject of Chapter~\ref{ch:34}.
 
-And the physics of measurement says the same thing in a stronger form, which Chapter~\ref{ch:11} works through: there is no property of a system that holds independently of the arrangement in which it is measured. The context in which a machine-learning model is measured is the configuration it runs in. If the property is a property of the arrangement, then the arrangement is the object, and an audit that examines the model but not the configuration has examined the wrong thing.
+And the physics of measurement says the same thing in a stronger form, which Chapter~\ref{ch:11} works through: there is no property of a system that holds independently of the arrangement in which it is measured. The context in which a machine-learning model is measured is the configuration it runs in, and if the property is a property of the arrangement then the arrangement is the object: an audit that examines the model but not the configuration has examined the wrong thing.
 
 \section{The criterion}
 
 Let $c$ be a configuration, and let $h$ be the digest function, computed over a canonical serialisation so that two configurations differing in nothing but the order of their fields have the same digest. The criterion is a comparison of two digests together with a separate check that the artefact itself matches:
 \[ h(c_\text{audited}) = h(c_\text{deployed}). \]
-The equation says that the deployment is the audited configuration exactly when the two descriptions agree, and it says nothing else. The comparison is between descriptions of the system; the descriptions are what the audit is given.
+The equation says that the deployment is the audited configuration exactly when the two descriptions agree, and it says nothing else. The comparison is between descriptions of the system; the descriptions are what the audit is given, and the running system is not.
 
 The deciding function has an early return, and the early return carries most of the argument.
 

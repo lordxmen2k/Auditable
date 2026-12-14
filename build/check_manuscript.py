@@ -25,9 +25,13 @@ PART_STARTS = {1: "The Question", 7: "The Physics of Measurement",
                26: "The Access Regime", 33: "The Rules",
                39: "The Discipline"}
 
+# The house opens a quotation with two grave accents and closes it
+# with two apostrophes. The closing token used to carry a grave accent as
+# well, which is a pattern the manuscript never contains, so the check
+# below never fired on anything.
 TICK = chr(96)
 LTQ = TICK + TICK
-RTQ = TICK + chr(39) + chr(39)
+RTQ = chr(39) + chr(39)
 
 results = []
 
@@ -45,6 +49,10 @@ def norm(text):
     text = text.replace("\u2019", "'").replace("\u201c", chr(34))
     text = text.replace("\u201d", chr(34))
     text = re.sub(r"\s+", " ", text)
+    # A LaTeX command standing next to a piece of punctuation leaves a
+    # space in front of it that the source does not have. Both sides of
+    # the comparison are compared without it.
+    text = re.sub(r" ([,.;:!?])", r"\1", text)
     return text.strip()
 
 
@@ -265,6 +273,68 @@ def main():
                 bad_open.append("%s:%s %d/%d" % (key, env, n_open, n_close))
     check("every environment is closed", not bad_open, "; ".join(bad_open))
 
+    # ---- damaged LaTeX --------------------------------------------------
+    #
+    # A command that has lost its backslash is the commonest way a text
+    # file is damaged, and it compiles into nonsense rather than into an
+    # error. The check is that no LaTeX command appears without one, and
+    # that the braces balance in every file.
+    COMMANDS = ("begin", "end", "item", "textbf", "emph", "input", "label",
+                "ref", "idx", "section", "subsection", "chapter", "part",
+                "caption", "frac", "text", "boxed", "hfill", "vspace")
+    BARE = re.compile(r"(?<![\\\\A-Za-z])(" + "|".join(COMMANDS) + r")\{")
+    damaged = []
+    for key, text in list(texts.items()) + list(orientations.items()):
+        for number, line in enumerate(text.split("\n"), 1):
+            if line.lstrip().startswith("%"):
+                continue
+            m = BARE.search(line)
+            if m:
+                damaged.append("%s:%d %s" % (key, number, m.group(0)))
+        if text.count("{") != text.count("}"):
+            damaged.append("%s: braces do not balance" % key)
+    check("no damaged LaTeX", not damaged, "; ".join(damaged[:8]))
+
+    # ---- the plain-language notes ---------------------------------------
+    #
+    # A reader who has never opened any of the papers must be able to
+    # follow the argument. The check is that every paper the book cites
+    # for the first time is explained in plain words within a short
+    # distance of that first use.
+    PAPERS = [
+        "1905.02175", "2608.27954", "2610.37656", "1706.04599",
+        "2210.15097", "2101.11020", "2111.09388", "2608.25055",
+        "1904.09751", "2602.10209", "2305.13673", "2309.14402",
+        "2404.05405", "2003.12206", "2203.11171", "2209.10652",
+        "2508.17456", "2402.02675", "1706.03762",
+    ]
+    NOTE = "\\begin{seamnote}{In plain terms}"
+    order = []
+    for key in sorted(texts):
+        order.append((key, texts[key]))
+    if not want:
+        unexplained = []
+        for paper in PAPERS:
+            where = None
+            for key, text in order:
+                at = text.find("arXiv:" + paper)
+                if at >= 0:
+                    where = (key, text, at)
+                    break
+            if where is None:
+                unexplained.append("arXiv:%s is cited nowhere" % paper)
+                continue
+            key, text, at = where
+            note = text.find(NOTE, at)
+            limit = text.find("\n\n", at)
+            if note < 0 or (limit >= 0 and note > limit + 40):
+                unexplained.append("arXiv:%s at %s has no note" % (paper, key))
+        check("every paper cited is explained in plain terms at its first use",
+              not unexplained, "; ".join(unexplained[:8]))
+        n_notes = sum(t.count(NOTE) for t in texts.values())
+        check("no paper is explained twice", n_notes == len(PAPERS),
+              "%d notes for %d papers" % (n_notes, len(PAPERS)))
+
     # ---- the part orientations -----------------------------------------
     #
     # Each part opens with a plain account of what the part is for and
@@ -444,6 +514,7 @@ def main():
 
     # ---- the forbidden ----------------------------------------------
     forbidden = ["obviously", "clearly", "it is easy to see",
+                 "of course", "simply", "just note that",
                  "TO BE WRITTEN", "NOT YET WRITTEN",
                  "has not been written yet", "10^{26}", "1e26"]
     hits = []

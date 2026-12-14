@@ -204,8 +204,19 @@
   {\normalfont\sffamily\bfseries\raggedright\color{txt}\vspace*{1.15in}\gridlayer\thispagestyle{opener}}
   {\ttfamily\fontsize{9.5}{11}\selectfont\color{accent}\MakeUppercase{Part \thepart}}
   {9pt}{\fontsize{\szTitle}{20}\selectfont\color{txt}}
-  [\vspace{14pt}\textcolor{accent}{\rule{\textwidth}{1.6pt}}]
+  [\vspace{14pt}\textcolor{accent}{\rule{\textwidth}{1.6pt}}\printpartaccount]
 \titlespacing*{\part}{0pt}{0pt}{30pt}
+
+% ---- The account of a part ----------------------------------------------
+% Every part opens with a short account of what the part is for. It is
+% set on the part page, under the rule, so that a reader who opens the
+% book at a part knows where they are before the first chapter begins.
+\newcommand{\partaccounttext}{}
+\newcommand{\setpartaccount}[1]{\gdef\partaccounttext{#1}}
+\newcommand{\printpartaccount}{%
+  \par\vspace{17pt}%
+  \normalfont\mdseries\normalsize\color{txt}%
+  \partaccounttext}
 
 \titleformat{\chapter}[display]
   {\normalfont\sffamily\bfseries\raggedright\color{txt}\gridlayer\thispagestyle{opener}}

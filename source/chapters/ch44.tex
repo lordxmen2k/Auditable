@@ -11,9 +11,9 @@ The two axes are different questions, and the reason the book takes the second i
 
 The claim is not that a released model is safer, and it is not that a hosted model is more dangerous. Both of those would be claims about models, and this book makes none. The claim is about what can be checked and what the check costs. The difference between the two regimes is not a difference in the standard and not a difference in what a determined auditor can reach; it is a difference in the cost of the audit and in who bears it. A released model can be audited by anybody who downloads it, at the cost of one download. A hosted model can be audited by an accredited auditor under an arrangement\idx{Arrangement} that protects both sides, at a cost that has to be named and paid for. Neither regime is auditable for free. Both are auditable.
 
-\section{The five criteria}
+\section{What the duty says}
 
-The criteria are the same in both regimes, and there are five of them. Each is a principle made into a test with a number in it, and the numbers come from the arrangement rather than from the model.
+The criteria are the same in both regimes, and there are five of them. Each is a principle made into a test with a number in it, and the numbers come from the arrangement rather than from the model. A duty written against them says five things, and it says them in the same words in either regime.
 
 Frame-independence. Enumerate the redundancies in the description of an input and require the observable to be blind to them. The test applies every member of the group to every document of the evaluation split and compares the outputs with the canonical run; in the reference implementation the group has thirty-two members. The criterion is behavioural, which is why it is the one criterion that a closed deployment can satisfy: it needs nothing but the ability to send a request and compare the two answers.
 
@@ -44,7 +44,7 @@ Three things follow for the rule rather than for the model. The duty should be w
 
 The audit of this kind cannot establish that a model is safe, and nothing in this book says that it does. It cannot show that the model performs its intended function, or that it is fair across populations, or that it holds no memorised material. What it can show is narrower and, for the purpose of a rule, better: whether the claims made about the model can be checked by somebody else, and what that check costs.
 
-Its limits are structural and they have been set out in Chapter~\ref{ch:42}. The enumeration of redundancies is a choice, so a pass is a verdict about an enumerated group. The behavioural test sees a decision and a confidence, which is enough for one criterion and for nothing else. The thresholds of the interference criterion are the author's choices. The incident record replays exactly because the decision rule is deterministic, which is a fact about the reference implementation and not about most served models. The population is part of the arrangement, and a claim of frame-independence that does not carry it is a claim about a model and not about a measurement.
+Its limits are structural and they have been set out in Chapter~\ref{ch:42}. Three of them bear on the rule itself. The enumeration of redundancies is a choice, so a pass is a verdict about an enumerated group, and a duty that says nothing about the group says nothing about the pass. The behavioural test sees a decision and a confidence, which is enough for one criterion and for nothing else, and that is why the closed regime produces one pass and four criteria that could not be exercised. The thresholds of the interference criterion are the author's choices. The incident record replays exactly because the decision rule is deterministic, which is a fact about the reference implementation and not about most served models. And the population is part of the arrangement, so a claim of frame-independence that does not carry it is a claim about a model and not about a measurement.
 
 \section{How an outside party uses the standard}
 
@@ -62,7 +62,7 @@ The position would change if any of the following turned out to be true. If the 
 
 \section{What is left}
 
-A claim about a model is worth what the arrangement under which somebody else could have refused it is worth. That is the whole of the standard this book defends, and the standard has the merit of being checkable: a reader can ask what was made available, who checked it, what it cost, and what happened when it failed.
+A claim about a model is worth what the arrangement under which somebody else could have refused it is worth. That is the whole of the standard this book defends, and the standard has the merit of being checkable: a reader can ask what was made available, who checked it, what it cost, and what happened when it failed. Those are the questions the standard is built to answer, and they are the questions a law would have to put into a duty if it wrote the rule this book argues for.
 
 Auditing does not make a model safe. It makes a claim checkable, and it says what that costs, and it leaves the two of those alone.
 
