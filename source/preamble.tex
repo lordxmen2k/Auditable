@@ -295,7 +295,15 @@
 \DeclareCaptionType{listing}
 \captionsetup[listing]{font=footnotesize,labelfont={tt,bf,color=accent},
   textfont={color=txtdim},labelsep=period,width=0.96\textwidth,
-  justification=justified,singlelinecheck=false,skip=6pt}
+  justification=justified,singlelinecheck=false,skip=6pt,hypcap=false}
+% The caption of a listing is set in a box of its own, because the caption
+% package requires a caption outside a float to be inside one, and the
+% listing itself has to stay in the flow of the text so that a long one
+% can break across a page.
+\newcommand{\listingcaption}[1]{%
+  \par\noindent
+  \vbox{\hsize=\textwidth\captionof{listing}{#1}}%
+  \par\nobreak}
 \renewcommand{\thelisting}{\thechapter.\arabic{listing}}
 \makeatletter
 \@addtoreset{listing}{chapter}

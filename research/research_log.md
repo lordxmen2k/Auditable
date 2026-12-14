@@ -140,6 +140,66 @@ hosts that refuse automated access.
 
 ---
 
+## 15 December 2026
+
+**The book was read by somebody who does not read preprints, and it was
+found to be a pile of references.** The complaint was that it looks like
+mumbo jumbo, that the citations are to arxiv articles nobody will ever
+open, and that the book has lost its north. Two decisions were taken
+about it and are written down in research/CLARITY_BRIEF.md.
+
+**A listing stands at every gate.** Seventeen listings now appear in the
+text: the function that decides each of the five criteria, the five
+generators of the redundancy group, the enumeration of the group, the
+training function, the choice of features to examine, the protocol and
+the deployment configuration, the deployed configuration, the whole
+audit path, the closed deployment, the three regimes, and the way an
+object is pinned. The listings are not typed into the manuscript. They
+are generated from code/audit_lab.py by build/listings.py and written in
+by build/insert_listings.py, and the gate checks that every one of them
+is an ordered run of lines of the implementation, so a listing cannot
+drift away from the code it claims to be. The gate counts prose only: a
+listing is not running text and does not lengthen a chapter.
+
+**Every part opens with a plain account of what it is for.** Seven
+orientations of 170 to 220 words, held in source/orientations/ and set
+on the part page under the rule, so that a reader who opens the book at
+a part knows where they are before the first chapter begins.
+
+**Every paper the book cites is explained in plain words at its first
+use.** Nineteen notes, one for each of the nineteen preprints, each in
+a box headed In plain terms, each saying what the paper did and what
+the book takes from it. Four citations were added where a paper is the
+provenance for a claim the book already makes, so that the bibliography
+carries nothing that the text does not use.
+
+**The claims were taken back from the citations.** The rule of the
+revision is that the claim is stated in the book's own words first and
+the citation is attached afterwards as the record of where the
+observation was reported. Every quotation and every number was kept.
+
+**Two defects in the gate were found while the revision was being
+checked, and one of them mattered.** The quotation check had never
+fired: its closing token was a grave accent followed by two apostrophes,
+and the manuscript closes a quotation with two apostrophes. The check
+now runs, and it verifies all 109 quotations against the held
+documents, and it passes. The forbidden-phrase list was short by three
+phrases the house style forbids; it is now complete. The gate gained
+three more checks: for damaged LaTeX, for a note at the first use of
+every paper, and for the listings and the orientations. It can also be
+run on a subset of the chapters, which is how the six writers of the
+revision worked without colliding.
+
+**Three defects in the manuscript were found and fixed.** A corrupted
+cross-reference in chapter 43, which would have printed as Part~ef
+{ch:26}, was in the committed book and had never been caught. A merged
+paragraph at the end of a listing in chapter 22 broke the environment.
+Three quotations in chapter 30 carried a period inside the closing
+quotes, which made them not verbatim. And the limits section of
+chapter 21 said four limits and gave five.
+
+---
+
 ## Still open
 
 The book builds and it is verified, and it is not published. The DOI

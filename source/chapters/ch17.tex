@@ -37,7 +37,7 @@ The verdict combines the three numbers. The criterion fails if the interference 
 
 The three measurements are made by one function, and the first of them is below. It chooses the features to examine rather than accepting an arbitrary word, and it asks the model a probe question about each of them, so that the geometry is checked against the behaviour it is supposed to explain.
 
-\captionof{listing}{The first of the three measurements. The pairs to examine are taken from the model's own strongest beliefs and from a list of contrast pairs fixed in advance; for each pair the audit computes the cosine between the two weight rows and asks the model a probe question about each word.}
+\listingcaption{The first of the three measurements. The pairs to examine are taken from the model's own strongest beliefs and from a list of contrast pairs fixed in advance; for each pair the audit computes the cosine between the two weight rows and asks the model a probe question about each word.}
 % LISTING:c4a
 \begin{codeblock}
 def audit_interference(pipeline, docs):
@@ -93,7 +93,7 @@ def audit_interference(pipeline, docs):
 
 The second and third measurements follow: the distance from the decision boundary for each evaluation document, and the smallest edit that flips a prediction.
 
-\captionof{listing}{The second and third measurements. The distance to the decision boundary is the gap between the two best logits divided by the length of the difference of their weight rows; the flip search adds or removes one token at a time over the whole vocabulary and records the first edit that changes the answer.}
+\listingcaption{The second and third measurements. The distance to the decision boundary is the gap between the two best logits divided by the length of the difference of their weight rows; the flip search adds or removes one token at a time over the whole vocabulary and records the first edit that changes the answer.}
 % LISTING:c4b
 \begin{codeblock}
     # (b) distance to the decision boundary, in feature space

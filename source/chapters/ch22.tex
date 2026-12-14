@@ -15,7 +15,7 @@ The pairs are chosen, and the choice matters. The audit takes the feature the mo
 
 The choice of features is made by a short function, and the probe question for each word is another.
 
-\captionof{listing}{How the audit chooses the features to examine, and the probe it asks about each of them. The function words are excluded, because a model's strongest belief is sometimes an artefact of the corpus, and the character-length feature is excluded because it is not a word.}
+\listingcaption{How the audit chooses the features to examine, and the probe it asks about each of them. The function words are excluded, because a model's strongest belief is sometimes an artefact of the corpus, and the character-length feature is excluded because it is not a word.}
 % LISTING:features
 \begin{codeblock}
 def probe_for(word, preferred_class=None):

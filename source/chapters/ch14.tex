@@ -43,7 +43,7 @@ The criterion is therefore stated in terms of two quantities rather than one, an
 
 The function that computes this is the deciding function for the criterion, and it is short enough to read in full. The two clauses of the condition appear in the order in which they were derived, the tolerance first and the margin second, and the second is the one that does the work.
 
-\captionof{listing}{The deciding function for the frame-independence\idx{Frame-independence} criterion. Every member of the group is applied to every document, and a comparison fails on a change of the decision or on a change of the confidence that is material either in absolute terms or against the model's own margin.}
+\listingcaption{The deciding function for the frame-independence\idx{Frame-independence} criterion. Every member of the group is applied to every document, and a comparison fails on a change of the decision or on a change of the confidence that is material either in absolute terms or against the model's own margin.}
 % LISTING:c1
 \begin{codeblock}
 def audit_frame_independence(predict_fn, docs, tolerance=DRIFT_TOLERANCE):

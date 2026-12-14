@@ -44,7 +44,7 @@ Neither change is sufficient on its own, and the reference implementation was ru
 
 The remediated pipeline is produced by a training function whose three flags are the whole of the difference between the three pipelines.
 
-\captionof{listing}{The training function of the reference implementation. The three pipelines differ only in the three flags: whether the training set is replicated over the augmentation set, whether the tokeniser canonicalises the synonyms, and whether the extractor carries the character-length feature.}
+\listingcaption{The training function of the reference implementation. The three pipelines differ only in the three flags: whether the training set is replicated over the augmentation set, whether the tokeniser canonicalises the synonyms, and whether the extractor carries the character-length feature.}
 % LISTING:train
 \begin{codeblock}
 def train_pipeline(train_docs, augmented, canonicalises, use_chars,

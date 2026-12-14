@@ -17,7 +17,7 @@ The five compose. Each generator may be applied or not, so the group has $2^5 = 
 
 The group is therefore a set of ordered compositions rather than a set of independent switches, and an enumeration has to fix the order of application and declare it. The reference implementation applies the generators of a member in the order in which they are listed, and the resulting list is the audit's declaration of what it holds to be the same document.
 
-\captionof{listing}{The five generators of the reference implementation's redundancy group. Each takes a document and returns the same document described in another way; none of them changes what the document says.}
+\listingcaption{The five generators of the reference implementation's redundancy group. Each takes a document and returns the same document described in another way; none of them changes what the document says.}
 % LISTING:generators
 \begin{codeblock}
 def t_case(text):

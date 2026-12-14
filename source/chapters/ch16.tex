@@ -41,7 +41,7 @@ Two branches matter. When the protocol is unavailable the criterion returns UNVE
 
 The deciding function is short, and the branch that returns UNVERIFIABLE is the first thing in it.
 
-\captionof{listing}{The deciding function for the protocol-attachment criterion. A number whose protocol was not published is unverifiable; a number another party reproduced from the artefact and the protocol is compared against the reported value.}
+\listingcaption{The deciding function for the protocol-attachment criterion. A number whose protocol was not published is unverifiable; a number another party reproduced from the artefact and the protocol is compared against the reported value.}
 % LISTING:c3
 \begin{codeblock}
 def audit_protocol_attachment(reported, reproduced, protocol_hash, protocol_available):
