@@ -277,6 +277,19 @@
   textfont={color=txtdim},labelsep=period,width=0.96\textwidth,
   justification=justified,singlelinecheck=false,skip=7pt}
 
+% ---- Listings -----------------------------------------------------------
+% A listing is numbered and captioned the way a figure is, so that a
+% reader can be sent to the code that decides a criterion. The code itself
+% is generated from the reference implementation and checked against it.
+\DeclareCaptionType{listing}
+\captionsetup[listing]{font=footnotesize,labelfont={tt,bf,color=accent},
+  textfont={color=txtdim},labelsep=period,width=0.96\textwidth,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\renewcommand{\thelisting}{\thechapter.\arabic{listing}}
+\makeatletter
+\@addtoreset{listing}{chapter}
+\makeatother
+
 % ---- Epigraph (the book class does not supply one) ----------------------
 \providecommand{\epigraphname}{Epigraph}
 \newenvironment{epigraph}{\begin{quotation}\small\itshape}{\end{quotation}}

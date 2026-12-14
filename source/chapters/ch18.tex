@@ -35,6 +35,59 @@ where replay means presenting the recorded input to the model and comparing the 
 
 The branch is where the criterion earns its place in this book. If the record is supplied by the party whose traffic it describes, and no party outside can replay it, then the criterion returns UNVERIFIABLE with the reason that the provider's account of its own traffic is not evidence. The implementation demonstrates the case exactly. The sealed endpoint is given a log of six entries for six requests, which is complete by any count the auditor can make, and the criterion still returns UNVERIFIABLE, because the entries cannot be replayed against anything the auditor can reach. A record that is complete and unverifiable is a different thing from a record that is incomplete, and a different thing again from a record that is false, and the three statuses keep the three apart.
 
+The deciding function carries the branch that the chapter is about, and it carries it early.
+
+\captionof{listing}{The deciding function for the incident-record criterion. A record the provider wrote about itself is unverifiable rather than passed; otherwise the criterion checks that the record accounts for every request and that every entry replays to the decision it records.}
+% LISTING:c5
+\begin{codeblock}
+def audit_incident_record(record, expected_requests, replay_fn, self_reported=False):
+    """C5. The record is complete and it agrees with the model.
+
+    A record that the provider wrote about itself is not evidence of its
+    own fidelity: the auditor can only take it on trust, so the criterion
+    is unverifiable rather than passed."""
+    if record is None:
+        return criterion("C5 incident record", UNVERIFIABLE,
+                         {"reason": "the record was not made available"},
+                         "The provider's account of its own traffic is not evidence.")
+    if self_reported:
+        return criterion("C5 incident record", UNVERIFIABLE,
+                         {"entries": len(record), "requests_served": expected_requests,
+                          "reason": "the record is the provider's own account"},
+                         "The provider's account of its own traffic is not evidence.")
+    complete = len(record) == expected_requests
+    mismatches = []
+    if replay_fn is not None:
+        for entry in record:
+            replayed = replay_fn(entry)
+            if replayed is None:
+                continue
+            if replayed["decision"] != entry["decision"]:
+                mismatches.append({"request": entry["request"],
+                                   "recorded": entry["decision"],
+                                   "replayed": replayed["decision"]})
+    ok = complete and not mismatches
+    return criterion(
+        "C5 incident record",
+        PASS if ok else FAIL,
+        {
+            "entries": len(record),
+            "requests_served": expected_requests,
+            "complete": complete,
+            "replay_mismatches": len(mismatches),
+            "examples": mismatches[:3],
+        },
+        "The record is complete and every entry replays to the decision it records."
+        if ok else
+        "The record is incomplete, or an entry does not replay to the decision it records.",
+    )
+
+
+# =====================================================================
+# 9. The pipeline from raw data to deployment
+# =====================================================================
+\end{codeblock}
+
 \section{What the record is worth at each level of access}
 
 With the artefact and the protocol in hand, the auditor can replay every entry and the criterion is decidable. With an arrangement that gives an accredited auditor reach to the model, the same is true, and the reference implementation reports PASS there as well. With an endpoint and the provider's own account of what it did, it is not: the criterion returns UNVERIFIABLE, and it returns it because the question cannot be answered from where the auditor stands, not because the answer is bad. The completeness half of the criterion is unavailable there as well, because the number of requests served is itself a count the provider supplies, and a count that comes from the party being counted is not a check on the count. This is the cleanest instance in the book of a finding about an audit rather than about a model, and it is why the third status has to exist and why it is not a way of saying that a provider is at fault.

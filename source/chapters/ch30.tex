@@ -45,6 +45,24 @@ A provider that trains an ensemble and deploys one member of it has two candidat
 
 The second is the stronger statement and it is the one the field theory suggests, because the deployed member is a draw from the distribution and a statement about a draw is a statement about one sample of something whose behaviour is not otherwise fixed. It is also more expensive, and Chapter~\ref{ch:29}'s accounting applies to it unchanged: the provider ships the distribution and the seed and the training, and the auditor pays for the reproduction of the whole set. The point for this part is that the choice between the two objects is an access question, and it is one that a regime written in terms of disclosure cannot express, because both objects can be held in confidence.
 
+The mechanism that pins either object is the one the configuration criterion already uses, and it is two lines long.
+
+\captionof{listing}{How an object is pinned. A byte-stable serialisation is hashed, and the hash is the identity of the object; a change in the order of the fields does not change the hash, and a change in the content does.}
+% LISTING:digest
+\begin{codeblock}
+def canonical(obj):
+    """A byte-stable serialisation of any JSON-compatible object."""
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def digest(obj):
+    return hashlib.sha256(canonical(obj).encode("utf-8")).hexdigest()
+
+
+def short(h, n=12):
+    return h[:n]
+\end{codeblock}
+
 \section{What it costs to ship}
 
 The cost falls on the provider, and it falls in a way that a rule written against disclosure does not anticipate.

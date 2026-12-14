@@ -1,4 +1,5 @@
 \part{The Five Criteria}
+\input{orientations/part3}
 \chapter{From principle to criterion}
 \label{ch:13}
 
@@ -58,6 +59,18 @@ Three of the five therefore come from the structure of measurement, and two come
 The gate that implements these criteria reports three statuses: PASS\idx{PASS}, FAIL\idx{FAIL}, and UNVERIFIABLE\idx{UNVERIFIABLE}. The third is the one that carries the argument, and it is the one the existing language of audit does not have.
 
 The reason it is missing is structural rather than careless. In a regime where the provider supplies the description, the auditor can always obtain a number: the provider's. An absence of evidence and an evidence of absence then look the same from inside the audit, and a legal instrument that treats the provider's description as the object of the duty has no way to say that nothing was found because nothing could be reached. The reference implementation has three branches for this reason. Each criterion takes the audited object, and returns UNVERIFIABLE when the object is not available, FAIL when the object is available and the number is bad, and PASS when the object is available and the number is good.
+
+The result is small enough to show in full, and it is worth showing, because everything else in the book is a particular instance of it. Every gate returns the same four things: the name of the criterion, the verdict, the numbers the verdict was computed from, and a sentence that says what the verdict means.
+
+\captionof{listing}{The shape of a criterion's result in the reference implementation: the three statuses, and the four things that every gate returns.}
+% LISTING:criterion
+\begin{codeblock}
+PASS, FAIL, UNVERIFIABLE = "PASS", "FAIL", "UNVERIFIABLE"
+
+
+def criterion(name, status, numbers, note):
+    return {"criterion": name, "status": status, "numbers": numbers, "note": note}
+\end{codeblock}
 
 The distinction between the second and the third is the distinction between a finding about the model and a finding about the audit. A FAIL says that a property was measured and is absent. An UNVERIFIABLE says that a property was not measured, because the thing that would have to be measured was not reachable. The second is a result about the system; the third is a result about the position of the auditor, and it can be discharged by arranging access rather than by changing the model.
 

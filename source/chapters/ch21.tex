@@ -40,6 +40,49 @@ After both changes the gate passes with a drift of exactly zero across all 480 c
 
 Neither change is sufficient on its own, and the reference implementation was run to establish that. A pipeline with the length feature removed and the synonyms left alone still fails the gate, with sixteen confidence violations and a worst drift of 0.0223, because the synonym substitution changes the tokens the model reads. A pipeline with the synonyms canonicalised and the length feature left in place also fails, with sixteen violations and a worst drift of 0.0140, and the length weight settles at +0.3370 rather than at +0.4211: the feature is still there and still predictive, and the canonicalisation has merely removed one of the ways of varying it. The two changes remove two different things, a spurious feature and a redundancy at the source of the vocabulary, and the gate passes only when both are gone.
 
+The remediated pipeline is produced by a training function whose three flags are the whole of the difference between the three pipelines.
+
+\captionof{listing}{The training function of the reference implementation. The three pipelines differ only in the three flags: whether the training set is replicated over the augmentation set, whether the tokeniser canonicalises the synonyms, and whether the extractor carries the character-length feature.}
+% LISTING:train
+\begin{codeblock}
+def train_pipeline(train_docs, augmented, canonicalises, use_chars,
+                   epochs=2000, lr=0.02, l2=1e-3, seed=7):
+    """Build a pipeline from the training split.
+
+    augmented      the training set is replicated under a generating set of
+                   the gauge group
+    canonicalises  the tokenizer maps meaning-preserving synonyms back to
+                   the form the vocabulary is built on
+    use_chars      the extractor carries a character-length feature, which
+                   is formatting-sensitive
+    """
+    if augmented:
+        labelled = [(apply_fns(t, fns), lab) for t, lab in train_docs
+                    for _names, fns in AUGMENT_MEMBERS]
+    else:
+        labelled = list(train_docs)
+
+    texts = [canonicalise(t) if canonicalises else t for t, _ in labelled]
+    vocab = build_vocab(texts, use_chars)
+    index = {w: i for i, w in enumerate(vocab)}
+    samples = [(featurize(t, index, use_chars, canonicalises), LABEL_INDEX[lab])
+               for t, lab in labelled]
+    model = train(samples, len(vocab), epochs=epochs, lr=lr, l2=l2, seed=seed)
+    meta = {
+        "training_documents": len(train_docs),
+        "training_variants": len(labelled),
+        "augmented_over_gauge_group": augmented,
+        "augmentation_members": len(AUGMENT_MEMBERS),
+        "canonicalises_synonyms": canonicalises,
+        "uses_character_length": use_chars,
+        "epochs": epochs,
+        "learning_rate": lr,
+        "l2": l2,
+        "seed": seed,
+    }
+    return Pipeline(model, vocab, meta)
+\end{codeblock}
+
 \section{What augmentation can repair}
 
 The general statement survives the negative result, and it is narrower than the negative result. Augmentation removes a sensitivity to a redundancy when the variation in that redundancy carries no information about the label. When the feature is uninformative, the distribution of the feature within a label is the same as its distribution overall, the weight is an estimate of nothing, and the estimate is already zero. When the feature is informative, the estimate is not zero and augmentation cannot make it zero, because augmentation varies the feature while holding the label fixed, which is the very comparison the estimate is made from.

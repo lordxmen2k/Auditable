@@ -33,6 +33,44 @@ The equation says that the published numbers and the recomputed numbers agree to
 
 Two branches matter. When the protocol is unavailable the criterion returns UNVERIFIABLE\idx{UNVERIFIABLE}, with the reason that the number was published without the arrangement that produced it, so that no other party can reproduce it. The implementation's test suite checks all three outcomes: a reproduced number passes, a number that does not reproduce fails, and a number with no protocol is unverifiable.
 
+The deciding function is short, and the branch that returns UNVERIFIABLE is the first thing in it.
+
+\captionof{listing}{The deciding function for the protocol-attachment criterion. A number whose protocol was not published is unverifiable; a number another party reproduced from the artefact and the protocol is compared against the reported value.}
+% LISTING:c3
+\begin{codeblock}
+def audit_protocol_attachment(reported, reproduced, protocol_hash, protocol_available):
+    """C3. A number without its protocol is not a fact about anything."""
+    if not protocol_available:
+        return criterion("C3 protocol attachment", UNVERIFIABLE,
+                         {"reported": reported},
+                         "The number was published without the arrangement that produced it, so no "
+                         "other party can reproduce it.")
+    keys = sorted(set(reported) | set(reproduced))
+    deltas = {k: abs(reported.get(k, 0.0) - reproduced.get(k, 0.0)) for k in keys}
+    worst = max(deltas.values()) if deltas else 0.0
+    ok = worst <= 1e-6
+    return criterion(
+        "C3 protocol attachment",
+        PASS if ok else FAIL,
+        {
+            "protocol_digest": short(protocol_hash),
+            "reported": {k: round(v, 6) for k, v in reported.items()},
+            "reproduced": {k: round(v, 6) for k, v in reproduced.items()},
+            "max_absolute_difference": worst,
+        },
+        "An independent party reproduced every number from the artefact and the protocol."
+        if ok else
+        "The published numbers could not be reproduced from the artefact and the protocol.",
+    )
+
+
+NAMED_CONTRAST_PAIRS = [
+    ("sourdough", "telescope"),
+    ("simmer", "broker"),
+    ("thruster", "dividend"),
+]
+\end{codeblock}
+
 \section{What reproduction establishes, and what it does not}
 
 Reproduction establishes that the arrangement produces the number. It does not establish that the arrangement was a good one: a protocol that measures the wrong population with the wrong metric reproduces perfectly and tells nobody anything. It does not establish that the deployed system is the system that was measured, which is the business of the configuration criterion. And it does not establish that the provider is honest about the protocol it supplied; it establishes only that the protocol supplied is the protocol that was used, which is a statement about how the party behaved towards the auditor and not about the model.

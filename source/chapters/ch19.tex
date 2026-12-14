@@ -1,4 +1,5 @@
 \part{The Audit in Practice}
+\input{orientations/part4}
 \chapter{The gauge group of a pipeline}
 \label{ch:19}
 
@@ -15,6 +16,43 @@ The reference implementation that accompanies this book carries five generators,
 The five compose. Each generator may be applied or not, so the group has $2^5 = 32$ members, and a member is named by the subset it contains. Two of the generators do not commute, and the enumeration is what makes that visible. Folding the case first destroys the synonym substitution: the substitution matches lower-case words, and a folded text has none of them, so case followed by synonym is a different transformation from synonym followed by case. Stripping the punctuation first destroys the clause order, because the separator that defines the two halves of the clause is itself punctuation. An auditor who assumes the members commute will report a group of thirty-two transformations that is not the group of thirty-two transformations the system performs.
 
 The group is therefore a set of ordered compositions rather than a set of independent switches, and an enumeration has to fix the order of application and declare it. The reference implementation applies the generators of a member in the order in which they are listed, and the resulting list is the audit's declaration of what it holds to be the same document.
+
+The five generators are five short functions, and there is nothing else in them.
+
+\captionof{listing}{The five generators of the reference implementation's redundancy group. Each takes a document and returns the same document described in another way; none of them changes what the document says.}
+% LISTING:generators
+\begin{codeblock}
+def t_case(text):
+    """Case is already quotiented by the tokenizer; kept to show it."""
+    return text.upper()
+
+
+def t_space(text):
+    """Insert redundant whitespace after commas."""
+    return text.replace(",", ",  ")
+
+
+def t_punct(text):
+    """Strip punctuation."""
+    return PUNCT_RE.sub("", text)
+
+
+def t_syn(text):
+    """Apply the meaning-preserving substitutions."""
+    out = text
+    for a, b in SYNONYMS.items():
+        out = re.sub(r"\b" + a + r"\b", b, out)
+    return out
+
+
+def t_order(text):
+    """Swap the two halves of a semicolon clause. The clauses are
+    independent, so the meaning is unchanged."""
+    if "; " not in text:
+        return text
+    head, _, tail = text.partition("; ")
+    return tail.rstrip(".,") + "; " + head
+\end{codeblock}
 
 A redundancy is not the same thing as an arbitrary edit. An arbitrary edit changes a document in some way that may or may not preserve its meaning, and a change in the model's answer after such an edit is not evidence of anything. A redundancy is an edit with a fixed claim attached: the two descriptions mean the same thing. The group is the list of edits for which that claim holds, which is why it is a statement about the data and not a list of perturbations, and why a transformation that preserved nothing would not belong in it. The reference implementation keeps one generator that a downstream stage has already removed: the tokeniser folds case, so the model is blind to the case freedom before any test is run, and the generator stays in the enumeration to show the freedom being removed rather than to catch a defect.
 

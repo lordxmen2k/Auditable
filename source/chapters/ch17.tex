@@ -35,6 +35,110 @@ The two measurements answer different questions, and neither substitutes for the
 
 The verdict combines the three numbers. The criterion fails if the interference index exceeds 0.75, if the discrimination rate over the contrast pairs falls below 0.8, or if more than half the documents can be flipped by a single token. On the reference model the index is 0.4322, the discrimination rate is 1.0, and the flip rate is 0.067, so the criterion passes with room to spare. The implementation also shows the criterion has teeth: when the weight row of the concept telescope is overwritten with the weight row of sourdough, so that the model can no longer tell the two apart, the index of the clean model, 0.4322, becomes 1.0 and the criterion fails.
 
+The three measurements are made by one function, and the first of them is below. It chooses the features to examine rather than accepting an arbitrary word, and it asks the model a probe question about each of them, so that the geometry is checked against the behaviour it is supposed to explain.
+
+\captionof{listing}{The first of the three measurements. The pairs to examine are taken from the model's own strongest beliefs and from a list of contrast pairs fixed in advance; for each pair the audit computes the cosine between the two weight rows and asks the model a probe question about each word.}
+% LISTING:c4a
+\begin{codeblock}
+def audit_interference(pipeline, docs):
+    """C4. Interference between features that ought to be distinct; the
+    distance to the decision boundary; and the single-token edits that flip
+    a prediction."""
+    if pipeline is None:
+        return criterion("C4 interference audit", UNVERIFIABLE,
+                         {"reason": "the representation was not made available"},
+                         "Without access to the representation the geometry cannot be examined, so "
+                         "interference can be neither found nor excluded.")
+
+    model = pipeline.model
+    index = pipeline.index
+
+    # (a) interference between concepts that ought to be distinct
+    chars_index = index.get(CHARS)
+    word_of = {i: w for w, i in index.items()}
+    picks = strongest_features(model, index, chars_index)
+    pairs = []
+    for a in range(N_CLASSES):
+        for b in range(a + 1, N_CLASSES):
+            pairs.append((word_of.get(picks[a][0]), word_of.get(picks[b][0]), a, b, "strongest"))
+    for a, b in NAMED_CONTRAST_PAIRS:
+        if a in index and b in index:
+            pairs.append((a, b, None, None, "named"))
+
+    cosines = []
+    discriminated = 0
+    checked = 0
+    details = []
+    for a, b, ca, cb, source in pairs:
+        ja, jb = index.get(a), index.get(b)
+        if ja is None or jb is None:
+            continue
+        checked += 1
+        cos = _cosine(model.W[ja], model.W[jb])
+        cosines.append(cos)
+        pa, _, _ = pipeline.predict(probe_for(a, ca))
+        pb, _, _ = pipeline.predict(probe_for(b, cb))
+        if pa != pb:
+            discriminated += 1
+        details.append({"pair": a + "/" + b, "source": source, "cosine": round(cos, 3),
+                        "interference": round((1.0 + cos) / 2.0, 3),
+                        "probes": pa + "/" + pb, "distinguished": pa != pb})
+    # 0 means perfectly opposed (the model tells them apart); 1 means
+    # perfectly aligned (the model cannot tell them apart).
+    interference_values = [(1.0 + c) / 2.0 for c in cosines]
+    interference = max(interference_values) if interference_values else 0.0
+    interference_mean = sum(interference_values) / len(interference_values) if interference_values else 0.0
+    discrimination = discriminated / checked if checked else 1.0
+\end{codeblock}
+
+The second and third measurements follow: the distance from the decision boundary for each evaluation document, and the smallest edit that flips a prediction.
+
+\captionof{listing}{The second and third measurements. The distance to the decision boundary is the gap between the two best logits divided by the length of the difference of their weight rows; the flip search adds or removes one token at a time over the whole vocabulary and records the first edit that changes the answer.}
+% LISTING:c4b
+\begin{codeblock}
+    # (b) distance to the decision boundary, in feature space
+    distances = []
+    for text, _ in docs:
+        x = pipeline.featurize(text)
+        z = model.logits(x)
+        order = sorted(range(N_CLASSES), key=lambda i: z[i], reverse=True)
+        best, second = order[0], order[1]
+        margin = z[best] - z[second]
+        direction = [model.W[best][i] - model.W[second][i] for i in range(N_CLASSES)]
+        norm = math.sqrt(sum(c * c for c in direction))
+        distances.append(abs(margin) / norm if norm > 0 else float("inf"))
+
+    # (c) the smallest edit that flips a prediction: exhaustive over the
+    # vocabulary, one token added or removed at a time
+    flips = []
+    for di, (text, _) in enumerate(docs):
+        x = pipeline.featurize(text)
+        lab, _, _ = model.predict(x)
+        for j in sorted(index.values()):
+            if j == chars_index or word_of.get(j) in STOPWORDS:
+                continue
+            for delta in (1, -1):
+                x2 = dict(x)
+                new_count = x2.get(j, 0.0) + delta
+                if new_count <= 0.0:
+                    x2.pop(j, None)
+                else:
+                    x2[j] = new_count
+                lab2, _, _ = model.predict(x2)
+                if lab2 != lab:
+                    flips.append({"document": di, "edit": "add" if delta > 0 else "remove",
+                                  "token": word_of.get(j), "from": lab, "to": lab2})
+                    break
+            else:
+                continue
+            break
+
+    flip_rate = len(flips) / len(docs) if docs else 0.0
+    worst = min(distances) if distances else 0.0
+    median = sorted(distances)[len(distances) // 2] if distances else 0.0
+    status = FAIL if (interference > 0.75 or discrimination < 0.8 or flip_rate > 0.5) else PASS
+\end{codeblock}
+
 \section{Why the geometry and not a benchmark}
 
 A benchmark asks for the right answer on a set of documents that somebody chose. The geometry asks a different question: what would have to change for the answer to be different, and how much? The audit can answer that before anyone tries. On the reference model the answer is that one document in fifteen can be flipped, and the flip is the addition of a single word from another class's vocabulary to a sentence about an annuity, on a document whose margin is among the smallest in the set. Nothing about this was found by attacking the model. It was found by measuring the representation the model was given, which is why the criterion is worth running on a system that nobody intends to attack: the geometry it reports is the geometry an attacker would work with.

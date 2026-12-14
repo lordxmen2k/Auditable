@@ -32,6 +32,33 @@ This is why the audit enumerates the group and the training set does not. The tw
 
 Which makes the list of generators part of the published scope of the audit rather than part of its method. A rule that required a model to be blind to the description of its input would have to say whose description of the input, and a provider who could satisfy any list of its own choosing would satisfy the rule in a way the rule was not for. The enumeration belongs to the party with no interest in the answer, which is the party the access regime\idx{Access regime} has to define.
 
+The enumeration is a loop over the subsets of the generator list, and it is worth seeing because the size of the group is a consequence of the list rather than a number anybody chose.
+
+\captionof{listing}{The enumeration of the group. Every subset of the five generators is a member, which is why the group has thirty-two members, and the augmentation set is seven of them, chosen in advance.}
+% LISTING:group
+\begin{codeblock}
+TRANSFORMS = [
+    ("case", t_case),
+    ("space", t_space),
+    ("punct", t_punct),
+    ("synonym", t_syn),
+    ("order", t_order),
+]
+
+GAUGE_MEMBERS = []
+for _mask in range(1 << len(TRANSFORMS)):
+    _names = tuple(TRANSFORMS[i][0] for i in range(len(TRANSFORMS)) if _mask & (1 << i))
+    _fns = tuple(TRANSFORMS[i][1] for i in range(len(TRANSFORMS)) if _mask & (1 << i))
+    GAUGE_MEMBERS.append((_names, _fns))
+
+# A generating set. Augmenting over these does not make the model blind to
+# the whole group, because a non-equivariant model need not be; the audit
+# enumerates the whole group regardless.
+AUGMENT_NAMES = {(), ("space",), ("punct",), ("order",), ("space", "punct"),
+                 ("punct", "order"), ("space", "order"), ("punct", "punct", "order")}
+AUGMENT_MEMBERS = [m for m in GAUGE_MEMBERS if m[0] in AUGMENT_NAMES]
+\end{codeblock}
+
 \section{What the three pipelines do}
 
 The three pipelines differ in three respects and in no others. They are built from one corpus, one split and one seed; they differ in whether the training set is replicated under the augmentation set, whether the tokeniser canonicalises the synonyms, and whether the extractor carries the character-length feature.

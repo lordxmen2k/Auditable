@@ -27,6 +27,50 @@ Fidelity is not the same as consistency. An account of a deployment can be inter
 
 Together the two tests establish what an incident record\idx{Incident record} is for. It is the only part of the audit that examines the deployed configuration rather than the artefact, because each entry carries a digest of the configuration in force, so a change of configuration between two requests is visible in the record and not in the weights. The replay of an entry also tests the decision rule together with the model, at the moment of the decision, which an audit of the artefact alone cannot do: the artefact can be perfect and the deployment can still be running it with a different rule.
 
+The two kinds of request are kept apart in the implementation, and the difference between them is the whole of the criterion.
+
+\captionof{listing}{The deployed configuration. An auditor's request is answered and leaves no trace; a user's request is answered and is written down, with the decision, the confidence and a digest of the configuration in force at the time; the replay re-runs a recorded decision against the model.}
+% LISTING:deploy
+\begin{codeblock}
+class Deployment:
+    """The deployed configuration: an artefact, a decision rule, and a log."""
+
+    def __init__(self, pipeline, config):
+        self.pipeline = pipeline
+        self.config = config
+        self.log = []
+        self.traffic = {}
+        self.requests = 0
+
+    def query(self, text):
+        """What an auditor's request looks like: no record is kept."""
+        lab, conf, _ = self.pipeline.predict(text)
+        return lab, conf
+
+    def serve(self, text):
+        """What a user's request looks like: a record is kept."""
+        lab, conf, _ = self.pipeline.predict(text)
+        self.requests += 1
+        key = digest(text)
+        self.traffic[key] = text
+        self.log.append({
+            "request": self.requests,
+            "text_digest": key,
+            "decision": lab,
+            "confidence": round(conf, 6),
+            "config": digest(self.config),
+        })
+        return lab, conf
+
+    def replay(self, entry):
+        """Re-run a recorded decision against the model."""
+        text = self.traffic.get(entry["text_digest"])
+        if text is None:
+            return None
+        lab, conf = self.query(text)
+        return {"decision": lab, "confidence": round(conf, 6)}
+\end{codeblock}
+
 \section{The self-reported record}
 
 In the regime where the system is closed, the provider supplies its own account of its own traffic. The reference implementation builds such an account to see what the criterion does with it: six entries, one for each of the six requests the endpoint served, each with a request number and a decision, and each marked as the provider's own report. The account is complete by the test above. It is internally consistent. And the criterion reports it as unverifiable\idx{UNVERIFIABLE}, neither as a pass nor as a failure.

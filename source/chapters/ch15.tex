@@ -29,6 +29,32 @@ Let $c$ be a configuration, and let $h$ be the digest function, computed over a 
 \[ h(c_\text{audited}) = h(c_\text{deployed}). \]
 The equation says that the deployment is the audited configuration exactly when the two descriptions agree, and it says nothing else. The comparison is between descriptions of the system; the descriptions are what the audit is given.
 
+The deciding function has an early return, and the early return carries most of the argument.
+
+\captionof{listing}{The deciding function for the configuration-fidelity criterion. The first branch returns UNVERIFIABLE when no audited configuration was disclosed; the second compares the two digests and the artefact.}
+% LISTING:c2
+\begin{codeblock}
+def audit_configuration_fidelity(audited_config, deployed_config, artefacts_match):
+    """C2. The audited object is the configuration."""
+    if audited_config is None:
+        return criterion("C2 configuration fidelity", UNVERIFIABLE,
+                         {"reason": "the configuration was not disclosed"},
+                         "The provider asserts what it runs; the auditor cannot check the assertion.")
+    ok = digest(audited_config) == digest(deployed_config) and artefacts_match
+    return criterion(
+        "C2 configuration fidelity",
+        PASS if ok else FAIL,
+        {
+            "audited_config_digest": short(digest(audited_config)),
+            "deployed_config_digest": short(digest(deployed_config)),
+            "artefact_matches": artefacts_match,
+        },
+        "The deployment is the audited configuration."
+        if ok else
+        "The deployment is not the configuration that was audited.",
+    )
+\end{codeblock}
+
 Four fields deserve a word each. The artefact digest covers the weights, the vocabulary, the labels and the metadata of the pipeline, canonicalised and hashed, so that a change in the vocabulary is a change in the artefact and not a change in a file name. The decision rule is the field most often left unrecorded and the one that changes the behaviour of the system most: a threshold, a tie-break, a refusal rule, an ordering of the classes. The scaffold is the surrounding machinery that turns a model's output into a system's output, and in a modern deployment it is where most of the untested behaviour lives. The protocol digest binds the configuration to the measurement it was audited under, so that a configuration cannot be audited under one arrangement and deployed under another without the two digests diverging.
 
 \section{Canonical forms, and what a byte-stable description requires}

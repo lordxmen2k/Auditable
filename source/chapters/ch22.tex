@@ -11,7 +11,45 @@ The reason an audit looks at the geometry is that the geometry is where the frag
 
 The index is built from the geometry of the model's own weights. A feature that the model holds in one direction is represented by a vector of weights, one for each class, and two such vectors have a cosine similarity between them, which runs from $-1$ to $1$. The audit converts that similarity into an index of interference by the rule $I(a,b) = (1 + \cos(w_a, w_b)) / 2$, so that $I = 0$ means the two features are perfectly opposed, the model telling them apart as firmly as it can, and $I = 1$ means they are perfectly aligned, the model unable to tell them apart at all. The number reported is the largest value over the pairs the audit examines.
 
-The pairs are chosen, and the choice matters. The audit takes the feature the model holds most strongly for each class, which for the plain pipeline are the words probe, fridge and spread, and examines the three pairs those give. It adds three named contrast pairs chosen in advance, the pairs a reader would think of: sourdough with telescope, simmer with broker, thruster with dividend. Function words are excluded, because a model that reports the word the as its strongest belief is reporting an artefact of the corpus rather than a property of itself, and the character-length feature is excluded because it is not a word. One of the named pairs is skipped, because dividend does not occur in the training vocabulary of this corpus and a pair of features that are not present cannot interfere; five pairs are checked in the reference run rather than six.
+The pairs are chosen, and the choice matters. The audit takes the feature the model holds most strongly for each class, which for the plain pipeline are the words probe, fridge and spread, and examines the three pairs those give.
+
+The choice of features is made by a short function, and the probe question for each word is another.
+
+\captionof{listing}{How the audit chooses the features to examine, and the probe it asks about each of them. The function words are excluded, because a model's strongest belief is sometimes an artefact of the corpus, and the character-length feature is excluded because it is not a word.}
+% LISTING:features
+\begin{codeblock}
+def probe_for(word, preferred_class=None):
+    """A natural, in-domain sentence containing the word, drawn from the
+    pool of the class the word belongs to."""
+    order = [LABELS[preferred_class]] if preferred_class is not None else []
+    order += [lab for lab in LABELS if lab not in order]
+    for lab in order:
+        for i, sentence in enumerate(SENTENCE_POOLS[lab]):
+            if re.search(r"\b" + re.escape(word) + r"\b", sentence):
+                other = SENTENCE_POOLS[lab][(i + 7) % len(SENTENCE_POOLS[lab])]
+                return sentence + "; " + other + "."
+    return "the " + word + " was mentioned in the report yesterday."
+
+
+def strongest_features(model, index, chars_index):
+    """For each class, the feature the model holds most strongly. The
+    interference audit examines these: the audit should look at the
+    beliefs the model actually has, not at an arbitrary word."""
+    word_of = {i: w for w, i in index.items()}
+    picks = {}
+    for c in range(N_CLASSES):
+        best_j, best_w = None, None
+        for j in sorted(index.values()):
+            if j == chars_index:
+                continue
+            if word_of.get(j) in STOPWORDS:
+                continue
+            w = model.W[j][c]
+            if best_w is None or w > best_w:
+                best_w, best_j = w, j
+        picks[c] = (best_j, best_w)
+    return picks
+\end{codeblock} It adds three named contrast pairs chosen in advance, the pairs a reader would think of: sourdough with telescope, simmer with broker, thruster with dividend. Function words are excluded, because a model that reports the word the as its strongest belief is reporting an artefact of the corpus rather than a property of itself, and the character-length feature is excluded because it is not a word. One of the named pairs is skipped, because dividend does not occur in the training vocabulary of this corpus and a pair of features that are not present cannot interfere; five pairs are checked in the reference run rather than six.
 
 What the pairs show is a model that holds its strongest beliefs in distinct directions, with one exception. Five of the five pairs are distinguished by the model: a probe sentence built for each word is classified as the word's own class, in every case. The exception is geometric rather than behavioural. The strongest features of two classes in the plain pipeline have a cosine similarity of $+0.249$, the only positive value among the three pairs, and the index for that pair is 0.624, which is the index the audit reports. The remediated pipeline's worst pair has a cosine of $-0.136$ and an index of 0.432. In the remediated pipeline every one of the five pairs has a negative cosine, that is, the features point in opposing directions, which is what a model that has learned to distinguish them ought to look like; in the plain pipeline the named pair sourdough with telescope has a cosine of $+0.154$, and it is the second positive value in the set.
 

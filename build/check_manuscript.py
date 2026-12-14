@@ -50,14 +50,19 @@ def norm(text):
 
 def strip_tex(text):
     """
-    Remove what is not prose: comments, figure and table environments,
-    display mathematics, and every LaTeX command with its argument.
+    Remove what is not prose: comments, figure, table and code
+    environments, display mathematics, and every LaTeX command with its
+    argument.
     What is left is the running text, which is what the word count is of.
     """
     text = re.sub(r"(?<!\\)%.*", "", text)
     text = re.sub(r"\\begin\{figure\*?\}.*?\\end\{figure\*?\}",
                   " ", text, flags=re.S)
     text = re.sub(r"\\begin\{table\*?\}.*?\\end\{table\*?\}",
+                  " ", text, flags=re.S)
+    # A listing of code is not running text. The word count is the count
+    # of the prose, so a listing does not lengthen a chapter.
+    text = re.sub(r"\\begin\{codeblock\*?\}.*?\\end\{codeblock\*?\}",
                   " ", text, flags=re.S)
     text = re.sub(r"\\begin\{(?:equation|align|gather|multline)\*?\}"
                   r".*?\\end\{(?:equation|align|gather|multline)\*?\}",
@@ -74,6 +79,23 @@ def strip_tex(text):
 
 def words(text):
     return len([w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-]*", text)])
+
+
+def not_in_order(body, impl):
+    """The first line of a listing that is not an ordered run of lines
+    from the implementation, or None if the whole listing is. A listing
+    has to be the code and not a paraphrase of the code."""
+    pos = 0
+    for line in body:
+        found = -1
+        for j in range(pos, len(impl)):
+            if impl[j].rstrip() == line.rstrip():
+                found = j
+                break
+        if found < 0:
+            return line
+        pos = found + 1
+    return None
 
 
 def corpus_fragments():
@@ -153,11 +175,32 @@ def math_defects(key, text):
 
 
 
+def selected(argv):
+    """The chapters to check, from --chapters=1,4-9. None means all."""
+    for i, arg in enumerate(argv):
+        if arg.startswith("--chapters"):
+            spec = arg.split("=", 1)[1] if "=" in arg else argv[i + 1]
+            out = set()
+            for part in spec.split(","):
+                if "-" in part:
+                    a, b = part.split("-")
+                    out.update(range(int(a), int(b) + 1))
+                else:
+                    out.add(int(part))
+            return out
+    return None
+
+
 def main():
+    want = selected(sys.argv)
     files = sorted(CH.glob("ch*.tex"))
-    check("44 chapter files present", len(files) == 44,
-          "%d found" % len(files))
-    if len(files) != 44 and "--partial" not in sys.argv:
+    if want:
+        files = [p for p in files if int(p.stem[2:]) in want]
+        print("checking chapters: %s" % ", ".join(p.stem for p in files))
+    else:
+        check("44 chapter files present", len(files) == 44,
+              "%d found" % len(files))
+    if len(files) != 44 and "--partial" not in sys.argv and not want:
         print("run again with --partial to check the chapters that exist")
         return 1
 
@@ -165,12 +208,28 @@ def main():
     for path in files:
         texts[path.stem] = path.read_text(encoding="utf-8")
 
+    # Every chapter, whether or not it is being checked. The labels and
+    # the references are properties of the book, so a subset of the
+    # chapters still resolves them against the whole.
+    all_texts = {}
+    for path in sorted(CH.glob("ch*.tex")):
+        all_texts[path.stem] = path.read_text(encoding="utf-8")
+
+    # The part orientations live outside the chapters: they are set on the
+    # part page and are not the running text of any chapter. They are still
+    # prose, so they are held to the same rules about quotations,
+    # identifiers, mathematics and forbidden words.
+    ORI = ROOT / "source" / "orientations"
+    orientations = {}
+    if ORI.is_dir():
+        for path in sorted(ORI.glob("*.tex")):
+            orientations[path.stem] = path.read_text(encoding="utf-8")
+
     # ---- the shape of the book -------------------------------------
     bad_labels = []
-    for i in range(1, 45):
-        key = "ch%02d" % i
-        text = texts.get(key, "")
-        if not re.search(r"\\label\{ch:%02d\}" % i, text):
+    for key in sorted(texts):
+        i = int(key[2:])
+        if not re.search(r"\\label\{ch:%02d\}" % i, texts[key]):
             bad_labels.append(key)
     check("every chapter carries its label", not bad_labels,
           ", ".join(bad_labels))
@@ -180,9 +239,10 @@ def main():
         for m in re.finditer(r"\\part\{([^}]*)\}", text):
             parts.append((key, m.group(1)))
     expected = [("ch%02d" % n, t) for n, t in sorted(PART_STARTS.items())]
-    check("seven parts, each at the head of its own part",
-          parts == expected,
-          "; ".join("%s=%s" % p for p in parts))
+    if not want:
+        check("seven parts, each at the head of its own part",
+              parts == expected,
+              "; ".join("%s=%s" % p for p in parts))
 
     bad_end = []
     for key, text in texts.items():
@@ -199,16 +259,60 @@ def main():
                     "description", "takeaway", "mythbox", "deeper",
                     "seamnote", "notice", "theorem", "proof", "table",
                     "figure", "tabularx", "codeblock"):
-            n_open = len(re.findall(r"\\begin\{%s\}" % env, text))
-            n_close = len(re.findall(r"\\end\{%s\}" % env, text))
+            n_open = len(re.findall(r"\\begin\{%s\}(?![a-zA-Z])" % env, text))
+            n_close = len(re.findall(r"\\end\{%s\}(?![a-zA-Z])" % env, text))
             if n_open != n_close:
                 bad_open.append("%s:%s %d/%d" % (key, env, n_open, n_close))
     check("every environment is closed", not bad_open, "; ".join(bad_open))
 
+    # ---- the part orientations -----------------------------------------
+    #
+    # Each part opens with a plain account of what the part is for and
+    # what it will establish. It is short, it is in running text, and it
+    # is not the running text of any chapter, so it is counted on its own.
+    check("seven part orientations", len(orientations) == 7,
+          "%d found" % len(orientations))
+    bad_ori = []
+    for key in sorted(orientations):
+        w = words(strip_tex(orientations[key]))
+        if not (110 <= w <= 300):
+            bad_ori.append("%s(%d)" % (key, w))
+    check("each orientation is a short plain account of its part",
+          not bad_ori, ", ".join(bad_ori))
+
+    # ---- the listings ---------------------------------------------------
+    #
+    # A listing in the book is code from the reference implementation and
+    # nothing else. The check is mechanical: the lines of every listing
+    # must be an ordered run of lines of the implementation, so a listing
+    # cannot be a paraphrase of the code or a fragment that the code does
+    # not contain.
+    impl = (ROOT / "code" / "audit_lab.py").read_text(
+        encoding="utf-8").split("\n")
+    bad_listing = []
+    n_listings = 0
+    for key, text in texts.items():
+        for m in re.finditer(r"\\begin\{codeblock\}(.*?)\\end\{codeblock\}",
+                             text, flags=re.S):
+            n_listings += 1
+            body = m.group(1).split("\n")
+            if body and not body[0].strip():
+                body = body[1:]
+            if body and not body[-1].strip():
+                body = body[:-1]
+            defect = not_in_order(body, impl)
+            if defect is not None:
+                bad_listing.append("%s: %s" % (key, defect[:60]))
+    check("every listing is code from the reference implementation, in order",
+          not bad_listing, " | ".join(bad_listing[:6]))
+    if not want:
+        check("a listing stands at every gate", n_listings >= 15,
+              "%d listings" % n_listings)
+
     # ---- references and figures ------------------------------------
     all_labels = set()
     dupes = []
-    for key, text in texts.items():
+    for key, text in all_texts.items():
         for m in re.finditer(r"\\label\{([^}]*)\}", text):
             if m.group(1) in all_labels:
                 dupes.append(m.group(1))
@@ -277,11 +381,17 @@ def main():
     docs = corpus_fragments()
     corpus = norm(" \n ".join(d for _, d in docs))
     quotes = []
-    for key, text in texts.items():
-        for m in re.finditer(LTQ + r"(.+?)" + RTQ, text, flags=re.S):
+    scan = dict(texts)
+    scan.update(orientations)
+    for key, text in scan.items():
+        # A listing of code is not prose, and a string literal inside one
+        # is not a quotation from a source.
+        prose = re.sub(r"\\begin\{codeblock\}.*?\\end\{codeblock\}",
+                       " ", text, flags=re.S)
+        for m in re.finditer(LTQ + r"(.+?)" + RTQ, prose, flags=re.S):
             quotes.append((key, m.group(1)))
         for m in re.finditer(chr(34) + r"([^" + chr(34) + r"\\n]{12,})"
-                             + chr(34), text):
+                             + chr(34), prose):
             quotes.append((key, m.group(1)))
     unverified = []
     for key, raw in quotes:
@@ -316,7 +426,7 @@ def main():
         (r"\b\d+ F\.3d \d+\b", "case citation"),
     ]
     bad_ids = []
-    for key, text in texts.items():
+    for key, text in scan.items():
         for pat, kind in patterns:
             for m in re.finditer(pat, text):
                 token = m.group(0).rstrip(".,;")
@@ -327,7 +437,7 @@ def main():
 
     # ---- mathematics ------------------------------------------------
     defects = []
-    for key, text in texts.items():
+    for key, text in scan.items():
         defects.extend(math_defects(key, text))
     check("mathematics is in math mode", not defects,
           " | ".join(defects[:10]))
@@ -337,7 +447,7 @@ def main():
                  "TO BE WRITTEN", "NOT YET WRITTEN",
                  "has not been written yet", "10^{26}", "1e26"]
     hits = []
-    for key, text in texts.items():
+    for key, text in scan.items():
         low = text.lower()
         for phrase in forbidden:
             if phrase.lower() in low:

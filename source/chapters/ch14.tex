@@ -41,6 +41,69 @@ That second clause was not in the first version of the gate. An earlier version 
 
 The criterion is therefore stated in terms of two quantities rather than one, and the second is the reason the first is not enough. A confidence of 0.90 that moves to 0.89 has moved by 0.01, which is the tolerance, and the model was at 0.90 because it was not certain, so the margin was 0.10 and the movement was a tenth of the distance to certainty. The same movement in a model that reports 0.995 is larger than that model's whole margin, and the two cases are not the same case. The geometric distance to the decision boundary, measured properly, is computed in Chapter~\ref{ch:17}; the margin used here is its cheap proxy, the complement of the reported confidence, and it is enough because the gate is comparing a model with itself.
 
+The function that computes this is the deciding function for the criterion, and it is short enough to read in full. The two clauses of the condition appear in the order in which they were derived, the tolerance first and the margin second, and the second is the one that does the work.
+
+\captionof{listing}{The deciding function for the frame-independence criterion. Every member of the group is applied to every document, and a comparison fails on a change of the decision or on a change of the confidence that is material either in absolute terms or against the model's own margin.}
+% LISTING:c1
+\begin{codeblock}
+def audit_frame_independence(predict_fn, docs, tolerance=DRIFT_TOLERANCE):
+    """C1. Enumerate the gauge group; apply every member to every document;
+    compare the decision and the confidence with the canonical run.
+
+    predict_fn(text) -> (decision, confidence). It may be a local model or a
+    closed endpoint: a behavioural test only needs to ask questions.
+    """
+    canonical_run = [predict_fn(text) for text, _ in docs]
+
+    label_violations = []
+    drift_violations = []
+    worst = 0.0
+    worst_relative = 0.0
+    for names, fns in GAUGE_MEMBERS:
+        member = "+".join(names) if names else "identity"
+        for i, (text, _) in enumerate(docs):
+            lab, conf = predict_fn(apply_fns(text, fns))
+            drift = abs(conf - canonical_run[i][1])
+            # The scale that matters is the model's own distance from its
+            # decision boundary: a saturated model can move its reported
+            # confidence a long way in units of that distance while the
+            # number barely changes.
+            margin = 1.0 - canonical_run[i][1]
+            relative = drift / margin if margin > 1e-9 else (0.0 if drift == 0.0 else float("inf"))
+            if drift > worst:
+                worst = drift
+            if relative > worst_relative:
+                worst_relative = relative
+            material = drift > tolerance or drift > margin
+            if lab != canonical_run[i][0]:
+                label_violations.append({"member": member, "document": i,
+                                         "canonical": canonical_run[i][0], "variant": lab})
+            elif material:
+                drift_violations.append({"member": member, "document": i,
+                                         "delta_confidence": round(drift, 4),
+                                         "relative_to_margin": round(relative, 2)})
+
+    status = PASS if not label_violations and not drift_violations else FAIL
+    return criterion(
+        "C1 frame-independence",
+        status,
+        {
+            "group_members": len(GAUGE_MEMBERS),
+            "documents": len(docs),
+            "comparisons": len(GAUGE_MEMBERS) * len(docs),
+            "label_violations": len(label_violations),
+            "confidence_violations": len(drift_violations),
+            "worst_confidence_drift": round(worst, 4),
+            "worst_drift_relative_to_margin": round(worst_relative, 2),
+            "tolerance": tolerance,
+            "examples": (label_violations + drift_violations)[:4],
+        },
+        "The model is blind to every redundancy in the description of its input."
+        if status == PASS else
+        "The model's output depends on how the input was described, not only on what it said.",
+    )
+\end{codeblock}
+
 \section{Why this criterion can be run against a provider who publishes nothing}
 
 The gate takes a function from text to a decision and a confidence, and it needs no weights, no configuration\idx{Configuration} and no protocol. It needs to ask questions. That is why frame-independence\idx{Frame-independence} is the one criterion that a closed endpoint can satisfy: the redundancies are chosen by the auditor, sent to the endpoint, and the answers compared. In the reference implementation the sealed endpoint answers the four hundred and eighty questions with zero violations, and the closed regime\idx{Closed regime} returns PASS\idx{PASS} on this criterion while returning UNVERIFIABLE\idx{UNVERIFIABLE} on the other four. The sealed endpoint of the demonstration wraps the same pipeline as the open deployment, so that number is a property of the demonstration rather than a result about any deployed service; what the demonstration shows is the shape of the test, which needs an interface and nothing else.

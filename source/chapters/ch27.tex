@@ -27,6 +27,69 @@ The other four are different in kind, and the implementation is explicit about w
 
 There is a detail in the implementation that makes the distinction between a fact and a check sharper than the report alone does. The configuration gate is handed the deployed configuration, and it is also told that the artefact matches it, and it still returns UNVERIFIABLE, because what it has been given is the truth and not the means of checking the truth. The incident-record gate is handed the six entries and the count of requests served, and it is given no way to replay them, and it returns UNVERIFIABLE. An auditor who is told that the record is complete has learned nothing that an auditor who is handed the record and a replay function has not learned, except that the first has been told and the second has been able to find out.
 
+The closed deployment in the implementation is a small class, and it is worth seeing because it is the whole of what the provider is assumed to give the auditor.
+
+\captionof{listing}{The closed deployment. The auditor can query the behaviour and can read the provider's own account of what it does; the artefact, the protocol and the configuration that produced it are out of reach.}
+% LISTING:sealed
+\begin{codeblock}
+class SealedEndpoint:
+    """A closed deployment: an endpoint and the provider's own account of
+    what it does. The auditor can query the behaviour and can read the
+    provider's account; the auditor cannot reach the artefact, the protocol
+    or the configuration that produced it."""
+
+    def __init__(self, pipeline, attestation):
+        self.pipeline = pipeline
+        self.attestation = attestation
+        self.requests = 0
+
+    def query(self, text):
+        lab, conf, _ = self.pipeline.predict(text)
+        return lab, conf
+
+    def serve(self, text):
+        self.requests += 1
+        return self.query(text)
+
+    def provider_log(self):
+        return list(self.attestation.get("incident_record", []))
+\end{codeblock}
+
+The same five gates, run against the three regimes, are called in one table.
+
+\captionof{listing}{The same five gates against the three regimes. What changes between them is not the criteria and not the thresholds but what the auditor was given to run them on.}
+% LISTING:regimes
+\begin{codeblock}
+    regimes = {}
+    regimes["OPEN"] = {
+        "C1": audit_frame_independence(lambda t: open_deployment.query(t), dev_docs,
+                                       protocol["frame_independence_tolerance"]),
+        "C2": audit_configuration_fidelity(config, config, True),
+        "C3": audit_protocol_attachment(reported, reported, digest(protocol), True),
+        "C4": audit_interference(remediated, dev_docs),
+        "C5": audit_incident_record(open_deployment.log, open_deployment.requests,
+                                    open_deployment.replay),
+    }
+    regimes["CLOSED"] = {
+        "C1": audit_frame_independence(lambda t: endpoint.query(t), dev_docs,
+                                       protocol["frame_independence_tolerance"]),
+        "C2": audit_configuration_fidelity(None, config, True),
+        "C3": audit_protocol_attachment(attestation["claims"], {}, "", False),
+        "C4": audit_interference(None, dev_docs),
+        "C5": audit_incident_record(endpoint.provider_log(), endpoint.requests, None,
+                                    self_reported=True),
+    }
+    regimes["CLOSED + ACCESS"] = {
+        "C1": audit_frame_independence(lambda t: endpoint.query(t), dev_docs,
+                                       protocol["frame_independence_tolerance"]),
+        "C2": audit_configuration_fidelity(config, config, True),
+        "C3": audit_protocol_attachment(reported, reported, digest(protocol), True),
+        "C4": audit_interference(remediated, dev_docs),
+        "C5": audit_incident_record(open_deployment.log, open_deployment.requests,
+                                    open_deployment.replay),
+    }
+\end{codeblock}
+
 \section{The four results are not failures}
 
 It is worth being exact about the four, because the difference between this result and a failure is the whole argument of the book and it is easy to lose in the telling.

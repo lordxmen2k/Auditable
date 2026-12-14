@@ -15,6 +15,26 @@ The frame-independence\idx{Frame-independence} gate applies all thirty-two membe
 
 Applied to the remediated pipeline, the five gates report: 480 comparisons with no violation of either kind and a drift\idx{Drift} of exactly 0.0; configuration digests that agree and an artefact that matches; a largest absolute difference between published and recomputed numbers of 0.0; an interference index\idx{Interference index} of 0.4322 and a mean of 0.2363, a discrimination rate of 1.0 over five pairs, a smallest distance to the boundary of 0.9006 and a median of 5.529, and a single-token flip in one document of fifteen; and a record of four entries for four requests with no replay mismatch. The report carries all of it, together with the digest of the corpus, the digest of the split, the protocol and its digest, the digest of the artefact and the digest of the configuration, and it carries a digest of itself.
 
+The five gates are called in one place, and the order of the calls is the order of the audit.
+
+\captionof{listing}{The audit path. The five gates are called against one deployment, one configuration, one protocol and one set of documents, and each of them returns the same four things.}
+% LISTING:auditpath
+\begin{codeblock}
+    results = {}
+    results["C1"] = audit_frame_independence(lambda t: deployment.query(t), dev_docs,
+                                              protocol["frame_independence_tolerance"])
+    results["C2"] = audit_configuration_fidelity(config, config, True)
+    results["C3"] = audit_protocol_attachment(reported, reported, digest(protocol), True)
+    results["C4"] = audit_interference(remediated, dev_docs)
+    results["C5"] = audit_incident_record(deployment.log, deployment.requests, deployment.replay)
+    for key in ("C1", "C2", "C3", "C4", "C5"):
+        r = results[key]
+        keys = ("label_violations", "confidence_violations", "worst_confidence_drift",
+                "interference_index", "single_edit_flips", "max_absolute_difference")
+        shown = {k: v for k, v in r["numbers"].items() if k in keys}
+        say(f"  {r['criterion']:<28} {r['status']:<12} {shown}")
+\end{codeblock}
+
 The selftest that accompanies the program runs twenty-three checks, and each of them shows that a gate catches the defect the gate exists for. The plain pipeline is caught. Augmentation alone does not repair it. The remediated pipeline passes. A changed decision rule is caught by the configuration gate. A number that does not reproduce is caught by the protocol gate. A conflated pair of features is caught by the interference gate, which is demonstrated by copying one feature's weights over another's, so that the cosine for that pair becomes exactly 1 and the index the gate reports becomes 1.0, against the clean model's 0.4322. A tampered record is caught by the incident-record gate. An undisclosed configuration, a number with no protocol, a model whose representation is out of reach and a record that is the provider's own account are each reported as unverifiable\idx{UNVERIFIABLE}. This is the standard the ledger sets for the code: every gate has a test that shows it catches the defect it exists for.
 
 \section{What it demonstrates}

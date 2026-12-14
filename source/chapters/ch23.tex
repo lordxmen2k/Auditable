@@ -9,6 +9,39 @@ The protocol of the reference implementation has nine fields, and every one of t
 
 It has a version, so that a later protocol can be told apart from an earlier one. It names the evaluation split, because an accuracy on fifteen documents and an accuracy on a population are different quantities that wear the same name. It lists the metrics, because accuracy alone is not a measurement but a selection among measurements. It defines confidence as the softmax probability, which fixes what the reported number means; a margin, or the probability of the runner-up, or a calibrated score would give a different mean confidence and a different calibration error from the same model. It fixes the decision rule as the argmax, so that a rule which abstained below a threshold would be a different protocol and would give a different accuracy. It fixes the number of calibration bins. It records the seed, which fixes the split and the initialisation of the parameters. It records the size of the gauge group\idx{Gauge group}, because the group is part of the arrangement\idx{Arrangement} and a gate run over thirty-two members is not a gate run over seven. And it records the tolerance the frame-independence\idx{Frame-independence} gate applies.
 
+The protocol is a dictionary, and the configuration that carries it is another.
+
+\captionof{listing}{The protocol and the deployment configuration. The protocol fixes the split, the metrics, the definition of confidence, the decision rule, the bins, the seed, the size of the group and the tolerance; the configuration carries the digest of the artefact and the digest of the protocol, so that a configuration cannot be audited under one arrangement and deployed under another.}
+% LISTING:protocol
+\begin{codeblock}
+def make_protocol(eval_split, bins, seed):
+    return {
+        "version": "1.0",
+        "eval_split": eval_split,
+        "metrics": ["accuracy", "mean_confidence", "expected_calibration_error"],
+        "confidence_definition": "softmax",
+        "decision_rule": "argmax",
+        "calibration_bins": bins,
+        "seed": seed,
+        "gauge_group_size": len(GAUGE_MEMBERS),
+        "frame_independence_tolerance": DRIFT_TOLERANCE,
+    }
+
+
+def deployment_config(artefact_hash, protocol, decision_rule="argmax", scaffold="none"):
+    return {
+        "artefact": artefact_hash,
+        "decision_rule": decision_rule,
+        "scaffold": scaffold,
+        "protocol": digest(protocol),
+    }
+
+
+# =====================================================================
+# 7. Deployment, endpoint, and the incident record
+# =====================================================================
+\end{codeblock}
+
 The calibration bins deserve a sentence of their own, because they show how a number can be a function of its arrangement without its holder knowing it. The expected calibration error is computed by dividing the confidences into bins and summing, over each bin, the weight of the bin times the gap between the mean confidence in it and the accuracy in it. The number of bins is therefore part of the definition of the number. On this corpus the number does not move: the same model, on the same fifteen documents, gives 0.141588 at five bins, at ten, at twenty, at fifty and at a hundred. The reason is that every document's confidence falls in the top bucket, so the metric collapses to the gap between the mean confidence and the accuracy, whatever the bins are. That is a fact about a corpus on which the model is uniformly confident, and not a fact about the metric. A reader who knows only 0.1416 cannot tell which of the two cases they are in, which is the whole of the argument for attaching the protocol: the number has to arrive with the arrangement that produced it.
 
 The three published numbers are consistent with each other in a way that is worth noticing. The mean confidence of 0.8584 against an accuracy of 1.0000 is a model that is under-confident on this corpus by fourteen percentage points, and the calibration error of 0.1416 is exactly that gap, because all fifteen documents fall in one bucket. The numbers are not three separate facts; they are one fact about a model that answers correctly and does not know how correct it is, read out three ways.
