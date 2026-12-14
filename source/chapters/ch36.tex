@@ -1,0 +1,60 @@
+\chapter{Writing a duty that can be enforced}
+\label{ch:36}
+
+The purpose of a duty is to be applied to a case. It is applied to a provider who would rather not be audited, to an authority with a budget and a queue, and to an auditor who needs to know what she may do, on what terms, and at whose expense. A duty of auditability has to survive all three. This chapter sets out the drafting moves that make such a duty enforceable, what each move costs, and where the drafting has to leave a choice open rather than close it.
+
+\section{Testability}
+
+The law already knows how to tell a check by the obliged party from a check by somebody else. Under Article 43(1) a provider that applies harmonised standards may opt for internal control, while a provider that applies none, applies them only in part, or applies a restricted version must submit to the assessment of the quality management system and the technical documentation with the involvement of a notified body. For the systems in points 2 to 8 of Annex III, the provider follows ``the conformity assessment procedure based on internal control as referred to in Annex VI, which does not provide for the involvement of a notified body''. The distinction is administrative, and it is settled.
+
+What the Act does not do is attach that distinction to the verifiability of a claim about a general-purpose model. The difference is one of object. Conformity assessment asks whether the provider's management system and documentation meet a set of requirements; an audit asks whether a number survives a second run by somebody else. The first is decidable by reading. The second is decidable only by doing.
+
+Three conditions make the second decidable, and each of them can fail on its own. There must be an act that a third party can perform: the audit is a procedure with a beginning, an end and an output, not an opinion about the organisation's maturity. There must be an observable outcome: a status that is written down, comparable with the outcome of another audit of the same claim, and attached to a named configuration\idx{Configuration} and a named protocol. And there must be a legal consequence attached to the outcome. Without the first the duty is a self-assessment with an auditor's name on it. Without the second the audit produces a verdict that cannot be compared with any other verdict or appealed on the facts. Without the third the duty is a report, and a report is what the existing law already has.
+
+The audit also has to be answerable to somebody. The notified bodies the Act relies on are answerable to the market surveillance authority that designated them, and a duty of auditability needs the same arrangement\idx{Arrangement} at the level of the individual audit: a finding that is contested on the facts has to be capable of being contested, which means the protocol, the configuration identifier, and the evidence of what was run all have to be on the table. The output of an audit cannot be a verdict and nothing else. It has to be an artefact that a second auditor could read, and, where the parties disagree about what it shows, that an authority could read as well.
+
+\section{The burden of proof}
+
+Under the Act the provider's account is the evidence. Article 53(1)(a) requires the technical documentation to be maintained ``for the purpose of providing it, upon request, to the AI Office and the national competent authorities''. The authority's power is to ask; the burden of disbelieving what it is given falls on the authority, and the instrument for disbelieving it is a further document.
+
+A duty of auditability moves that burden, and it is worth being exact about what the move does and does not do. Let $C$ be the set of claims a provider publishes about its models, and let $A$ be the subset of those claims that an independent party has reproduced under the published protocol. Write $r$ for the rate of reproduction\idx{Reproduction} among the audited claims, and $\rho$ for the rate among the rest. Then
+
+\[
+\\Prob[\text{a published claim is reproducible}]
+\  = \; r\,\frac{|A|}{|C|} \;+\; \rho\left(1-\frac{|A|}{|C|}\right).
+\]
+
+Under a regime of self-report\idx{Self-report}, $\rho$ is never measured. It is the reproduction rate of the claims nobody checked, and the reliability of the published set as a whole is therefore a number that nobody can state. A duty that permits a claim to be published as a fact only after an independent reproduction does two things at once. It removes from the published set the claims on which the second term is unknown, and it makes the first term a quantity an outsider can compute from the published record. The duty does not make the claims better. It makes the set of claims asserted smaller, and its reliability a number with an owner.
+
+The equation also says where the drafting has to be careful. It assumes that the audited subset is chosen independently of the outcome. If the provider selects which claims are audited, then $r$ is estimated on a set chosen for its ease, and the first term inherits that selection. A duty that says only that audits will happen has written a loophole with a schedule attached. The duty has to say who selects the audited subset, and the selection has to be visible to the parties who rely on the claims.
+
+Nothing here excludes the provider's own report. A provider that has kept its evaluations reproducible, that has an arrangement in place for an outside party to run them, and that publishes both has done more than the Act requires, and a duty that penalised it for doing the work itself would discourage the work. The point of the burden is different. It is that a claim must not be published as a fact unless somebody other than the publisher has checked it, and that where nobody has checked it the claim is published as what it is, which is an assertion.
+
+\section{Proportionality}
+
+Article 17(2) requires that the implementation of the quality management system ``be proportionate to the size of the provider's organisation''. Proportionality in the Act is keyed to the size of the obliged party, and the principle is the right one to carry across. A duty of auditability has a second dimension to it, because the cost of the check falls on the party with the least power to refuse it.
+
+In the open regime\idx{Open regime} the cost of the audit is a download and the reader's own compute. In the closed regime\idx{Closed regime} the cost is an arrangement: an engineer on site, an enclave to certify, an accredited third party to pay, a document review to commission, a reproduction run to fund, and the loss of whatever the auditor learns while looking. None of these is prohibitive, and the difference between them is the difference between a duty that a small provider can satisfy and a duty that only the largest can. A duty that does not allocate the cost will be complied with by a handful of organisations and ignored by the rest, and the record of what the ignoring produces is a set of published claims that nobody has checked.
+
+The cost is not only money. An access arrangement takes engineering time, and that time comes from the teams that build models. This is a real cost, it is paid by the provider, and it is not the same for every provider: an organisation that already keeps its evaluations reproducible pays less for the duty than one that has never had to.
+
+The Act already contains the tiering such a duty would need. Article 51 classifies general-purpose models with systemic risk by capability, and Article 53(2) makes the documentation duties fall hardest on the models in that class. A duty of verifiability could be tiered on the same axis without inventing a new one, and it would be defensible in a way that a tiering drawn by distribution form would not be, because the axis would be the one the law already uses to decide what the risk is.
+
+Who should pay is a separate question from how much it costs, and the drafters have three allocations to choose from. The provider pays, which is simplest and hardest, because it makes the price of verifiability fall on the party that can least afford it and can least refuse it. The party that relies on the claim pays, which puts the price of the answer where the demand for it is, and makes the cost of a verified claim vary with the buyer's resources. The authority pays, which turns the audit into a public good and removes the incentive to buy the cheapest audit rather than the correct one. The choice decides who ends up with an audit and who ends up with a status, and Chapter~\ref{ch:38} takes it up again for that reason.
+
+\section{What happens when the check fails}
+
+The third status has to carry a consequence, or it is a category without a price. The two failures are not alike in what they ask of anybody. A failure is a finding with an engineering remedy: the model does something it should not, and the remedy is a change to the model or to the arrangement around it. An unverifiability is a finding with a different remedy: nobody has shown that the model does anything wrong, and what is missing is an arrangement that would let somebody try.
+
+A duty must say what each of them does, and the options are distinct. A claim that has failed may not be published as a verified claim, which is a labelling rule and costs the provider nothing but honesty. A model whose claims are unverifiable\idx{UNVERIFIABLE} may not be deployed in the contexts the law regulates, which is a stronger rule with a political cost that belongs to a different chapter. Or the provider may not be permitted to rely on its own report where the law requires an independent one, which leaves the deployment free and the claim marked. The book does not choose among these, and a legislature should not choose them by accident. What the argument requires is that the choice be made explicitly, because a status without a consequence is a status without a price, and without a price nobody buys the arrangement that would remove it.
+
+\section{What this chapter does not establish}
+
+It does not establish that a testable duty will be affordable. Testability is necessary and it is not sufficient: a duty can be perfectly decidable by an outsider and still be beyond the reach of the providers it binds, and then the effect is a compliance market in which the audit is bought by the organisations that can afford it and the rest are left with a status they cannot change. Sufficiency is a question about who pays and what they get for it, and the two chapters that follow take the question up in the form of what the duty must not say and what it would cost the parties it binds.
+
+\begin{keytakeaways}
+\item A duty of auditability is enforceable only when an outsider can perform an act, observe an outcome, and see a legal consequence attached to that outcome.
+\item Inverting the burden of proof does not make the claims better; it removes from the published set the claims on which nothing was checked and makes the rest measurable.
+\item The audited subset has to be selected by somebody other than the audited party, or the measured rate of reproduction is a rate measured on whatever was easiest to audit.
+\item Proportionality for an audit duty has a second dimension, because the cost of the check falls on the party with the least power to refuse it, and the law already supplies a tiering by capability.
+\end{keytakeaways}

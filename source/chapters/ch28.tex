@@ -1,0 +1,66 @@
+\chapter{Audit access without disclosure}
+\label{ch:28}
+
+There is a claim that a provider of a hosted model makes all the time, and it has a form the auditor can check in principle and cannot check in practice. The provider says that its model achieves a stated performance on a stated set of inputs under a stated protocol. To check the claim the auditor needs the model, the inputs and the protocol, and in the closed regime\idx{Closed regime} at least two of the three are withheld. This chapter is about the arrangements that make the claim checkable without the thing being checked being disclosed, and about the fact that the verifier in such an arrangement\idx{Arrangement} is itself a system that has to be probed.
+
+\section{The claim and the arrangement}
+
+An arrangement is not one thing. It has at least two coordinates, and they can be varied independently.
+
+The first is the access class: what the auditor is permitted to touch. The second is the attestation mechanism: how a result is carried from the thing that computed it to the party that has to judge it. An arrangement is a pair of these, and each pair makes a different set of claims checkable.
+
+The literature the book has verified contains a construction of the second kind that is unusually explicit about the first. A paper on verifiable evaluations of machine learning models using zkSNARKs (arXiv:2402.02675) sets out the problem in the terms a reader of this part will recognise: ``In a world of increasing closed-source commercial machine learning models, model evaluations from developers must be taken at face value.'' The construction it offers makes the evaluation attestable: ``The resulting zero-knowledge computational proofs of model outputs over datasets can be packaged into verifiable evaluation attestations showing that models with fixed private weights achieve stated performance or fairness metrics over public inputs.''
+
+Two features of that sentence carry weight. The attestations bind the weights, so the attested statement is about a fixed artefact and not about a model in general, which is what the criterion of configuration\idx{Configuration} fidelity requires of an audit. And the inputs are public, so the disclosure boundary in this arrangement is drawn around the weights and the data while leaving the inputs and the outputs in the open. A proof over public inputs is a weaker statement than a proof over the training set, and it is a statement a third party can check without anybody's permission.
+
+It is worth being precise about what is withheld, because the phrase without disclosure is loose and the looseness has been the cause of much confused writing on the subject. What is withheld is the object being checked: the weights, and in most constructions the training data as well. What is released is the proof, the inputs, and the outputs that the proof attests to. No arrangement releases nothing, and the question is never whether something comes out. The question is whether the thing that comes out is the thing the audit is about. An attestation that says what a fixed artefact does on a stated set of inputs is the thing the audit is about; a summary of the provider's own account of its own performance is not, however complete the summary.
+
+\section{Access classes as a design variable}
+
+The second paper is the more consequential for the argument of this part, because it treats the access class as something to be selected rather than something to be suffered. It presents a privacy-preserving audit framework built on zk-SNARKs whose probes are designed in the spirit of adversarial examples and whose purpose is to amplify the difference in behaviour between an approved model and a modified deployment (arXiv:2608.27954). Its access models are given in three grades.
+
+``Token-based probes operate in a black-box setting and require only the input interface, tokenizer, and vocabulary.'' ``Embedding-based probes require gray-box access to the embedding interface.'' The third family ``Stress probes rely on additional interface capabilities but do not require full white-box access to model weights or architecture.''
+
+Three grades, and the paper is explicit about what the grades are for: ``This range allows probe selection to balance sensitivity, access requirements, and deployment cost.''
+
+It is worth noticing what the black-box grade is made of, because it bears on the first chapter's claim. It is not empty. It requires the input interface, the tokenizer and the vocabulary, and the tokenizer is a piece of the configuration: it fixes how a string becomes a sequence of tokens, and it is therefore part of what the criterion of configuration fidelity asks to be identified. The arrangement that discloses the least is the one that discloses the least about the model and something about the pipeline, and the something is enough to make a behavioural test meaningful. What has been conceded is not the artefact but a piece of the description of how the artefact is used.
+
+\section{What the access class buys}
+
+The result that makes this more than a taxonomy is the sensitivity result. The paper's experimental results demonstrate that token-based probes consistently deliver the strongest mean sensitivity across models and GPU platforms, although operating in a black-box setting.
+
+This is the chapter's claim in the form the evidence supports. The most restricted arrangement is not the least informative one. An auditor with only an input interface, a tokenizer and a vocabulary can construct probes that detect a modified deployment more reliably than an auditor with deeper access. The reach of an arrangement is a property of the arrangement, and it is not a monotone function of the depth of access the arrangement grants.
+
+The same paper also says what the arrangement costs. ``Our Groth16 zk-SNARK workflow remains practical as the probe set scales from 1 to 50, where proving time increases from 1.02 to 1.78 seconds, verification remains near 0.84 seconds, and proof size remains constant.''
+
+Three things follow. Proving is not free, and it scales with the size of the audit: an arrangement that buys a more sensitive audit pays for it in proving time. Verification is close to constant, so the party that verifies does not pay more when the audit is harder. And proof size does not grow, so the artefact that carries the attestation does not get harder to move around. The arrangement has a price and the price has a shape, and Chapter~\ref{ch:29} puts both of them in the account.
+
+\section{Which claims an arrangement can carry}
+
+An arrangement does not make every claim checkable, and a regime that treats it as if it did will produce an audit of the wrong thing. The attestation quoted above speaks about performance or fairness metrics over public inputs. It does not speak about the geometry of the representation, and it does not speak about the sequence of decisions the system took in traffic. Those two are the concern of the interference criterion and of the incident-record criterion, and neither of them is a statement about an aggregate over a dataset.
+
+This is a limit on what a cryptographic arrangement can do, and it is the reason the access regime of Chapter~\ref{ch:32} cannot be a single provision about proofs. An arrangement that carries a claim about a metric is not an arrangement that lets a third party replay a record or compute a distance to a decision boundary. Those require the representation and the record, and the arrangement has to say so separately. The claim of this chapter is accordingly limited to what it claims: there are arrangements that make a claim checkable without disclosing the thing being checked, they do not cover every claim the criteria ask for, and the set they cover must be stated.
+
+\section{The verifier is a system}
+
+An arrangement that produces a verdict produces a machine that produces verdicts, and such a machine has failure modes of its own. A verifier that accepts everything is worse than no verifier, because it converts an unverified claim into a verified one and removes the distinction between the two. The probe paper is a demonstration of the point: post-deployment changes to large language models can alter behaviour while leaving routine outputs largely unchanged, so an audit that asks only ordinary questions will not notice an altered deployment.
+
+The response is that the audit has to be adversarial in construction, and that the arrangement has to make room for that. A regime that permits a third party to check the provider's claims must also permit that third party to attack the check itself. The access class is where that permission is written down, because the probe families are defined by it, and the families differ in what they can reach and in what an attacker must be able to do to defeat them.
+
+There is a further consequence for the regime as a whole. If the arrangement is what makes the claim checkable, then the arrangement is the thing that can be attacked, and a duty of auditability that specifies an arrangement without specifying how the arrangement is to be tested has a hole in the same place as the duty it was meant to fill. The verifier is part of the audited configuration, and if the criterion of configuration fidelity is to mean anything, the verifier is part of the thing that has to be hashed.
+
+\section{What this chapter does not establish}
+
+It does not establish that these arrangements are in use, or that an auditor working under one of them would find it adequate. The verified record used here is two papers, and the book's ledger lists the industrial literature on confidential computing, on attestation services and on model extraction as not yet verified, so this chapter does not survey what providers actually offer and does not pretend to know how many of them offer anything.
+
+It does not establish that verification is cheap. The timings quoted are for one proving system and one probe family; the cost of an arrangement is set by the amount of auditing the regime requires of it, and a regime that requires more auditing pays more.
+
+It does not establish that a proof says anything about the quality of the data. A proof attests that a computation was carried out over a stated input set under a stated protocol. Whether that input set is the right one is a question the proof does not touch and cannot touch, and it is the question that the technical documentation and the published training-content summary exist to answer.
+
+The limit of the chapter is therefore the limit of the construction: it makes a claim checkable without disclosing the thing checked, and the check is only as good as the arrangement that carries it, which is why the arrangement has to be probed in its turn and priced in its turn, and why the next chapter prices it.
+\begin{keytakeaways}
+\item An access arrangement has two coordinates, the access class and the attestation mechanism, and a claim can be made checkable by choosing the second without conceding the first.
+\item What an arrangement withholds is the object being checked, and what it releases is the proof and the inputs, so the question is never whether something comes out.
+\item The most restricted access class is not the least informative one, since black-box token probes delivered the strongest mean sensitivity across models and GPU platforms.
+\item The verifier is itself a system, so an arrangement that makes a claim checkable must also make the check attackable, and the verifier belongs to the audited configuration.
+\end{keytakeaways}

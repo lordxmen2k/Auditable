@@ -1,0 +1,68 @@
+\part{The Physics of Measurement}
+
+\chapter{State and preparation}
+
+\label{ch:07}
+
+\section{An experiment with two ends}
+
+An experiment in quantum mechanics has two ends and a number in the middle. At one end a system is prepared: it is put into a condition, by an apparatus, at a time. At the other end a measurement is made: an apparatus is coupled to the system and an outcome is recorded. The number in the middle is the probability that the preparation, followed by the measurement, produces that outcome. The number is a relation among the three, and it belongs to none of them alone.
+
+Take away the preparation and there is no state to speak of, because a state in this theory is the description of a condition that has been prepared, not the description of a thing. Take away the measurement and the probability loses its meaning, because a probability is always the probability of an outcome under a measurement, and outcomes are what measurements have. What the theory adds is the rule that connects the two ends, and that rule became the object of the theory in Born's paper of 1926 (10.1007/BF01397477): the probability of an outcome is the squared size of the amplitude for that outcome, where the amplitude is a function of the prepared state and of the measurement being made. The same state, measured by a different apparatus, gives a different number.
+
+A model has the same two ends. A reported behaviour is a statement about a checkpoint, a harness, a decoding setting, a scaffold and a population, applied to one another in one particular way. Take away the harness and the number describes something that was never run. Take away the population and it describes a claim about documents nobody saw. Take away the decoding setting and, for a system that samples, it describes one draw from a distribution that was never reported.
+
+The asymmetry between the two ends is the reason a single accuracy figure is a poor summary of a system. A model's decisions may be fixed by the harness while its reported confidence is fixed by the decoding setting, so two evaluations of one checkpoint can agree on every label and disagree about how sure the system was. The protocol of a measurement is what tells a reader which of the two numbers is in front of them, and a number that names neither cannot be checked against either.
+
+\section{The number that travels}
+
+A published accuracy is a small object, and it is ordinarily passed around stripped of the apparatus that produced it. The reproducibility programme at the 2019 conference treated this as a matter of routine rather than of scandal: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206). The programme had three parts, a code submission policy, a challenge, and a checklist attached to every submission, and the complaint was never that the numbers were invented. It was that the arrangement\idx{Arrangement} behind them was not fixed well enough for a second party to repeat them, and that a reader had no way to tell a number that had survived repetition from one that had not.
+
+The reporting literature reached the same place from the other direction. The model card (10.1145/3287560.3287596) and the datasheet (10.1145/3458723) exist because a score is not self-describing. The datasheet asks for the motivation of a dataset, its composition, the way it was collected, and the uses it is fit for; the card asks for the intended use of a model, the factors it depends on, the conditions of evaluation, and the caveats that travel with the number. Both are forms of one demand: state the arrangement, or the number cannot be interpreted.
+
+A number that travels without its arrangement acquires a second life. It is quoted in a comparison, used as a baseline, and set against another number produced under different conditions, and at that point the comparison has no content, because the two sides were never measured on the same scale. The checklist of the reproducibility programme is a device for stopping that drift\idx{Drift}: each of its items is a field of the arrangement, and an item left blank becomes a field that is missing from every later use of the number.
+
+\section{How the law describes a model}
+
+The Union's general-purpose obligations already describe a model this way. The provider must ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation'' (Regulation (EU) 2024/1689, Article 53(1)(a)), and must ``draw up and make publicly available a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office'' (Article 53(1)(d)). Neither duty asks for a weight file. Both ask for the preparation and for the evaluation that were carried out, which is to say that the law already treats a model as known through its process rather than through its parameters.
+
+The same arrangement is built into the standards written outside the Union. The risk-management framework of the National Institute of Standards and Technology (10.6028/NIST.AI.100-1) is organised around measurement and documentation, and its companion on adversarial machine learning (10.6028/NIST.AI.100-2e2023) treats the attack surface of a model as an engineering matter to be measured rather than as a property to be asserted. The book adds nothing to the idea of a protocol. It adds the claim that a protocol without a reproduction\idx{Reproduction} is a description of a measurement rather than a measurement, and that this difference is where an audit lives or dies.
+
+\section{The two ends are not interchangeable}
+
+The two ends of an experiment are not symmetrical in what they cost to disclose. The protocol is a description, and a description can be handed to a second party with nothing of the system revealed: the split, the seeds, the decision rule, the number of bins, the decoding parameters. The preparation is the system, and the system is what the provider may be unwilling to part with. A provider that publishes its protocol and keeps its weights has made its numbers checkable in principle and uncheckable in practice, and the second half of that sentence is where the difficult cases live.
+
+This asymmetry sets the order of the criteria that follow. Frame-independence asks whether the description of the input matters, and it can be answered by behaviour alone, with no access to either end. Configuration fidelity asks whether the thing that runs is the thing that was audited, and it needs the artefact. Protocol attachment asks whether the number can be reproduced, and it needs the artefact and the protocol together. Interference asks what the representation does, and it needs the weights. The incident record\idx{Incident record} asks what happened, and it needs the traffic.
+
+The criteria are therefore not one test applied five times. They are ordered by how much each of them asks of the provider, and that order is the order of the regimes in which they can be satisfied. It is also the reason the book can say the same thing about a released model and a hosted one: the criteria do not vary with the regime, only what an outside party can reach in it.
+
+\section{The preparation, hashed}
+
+The reference implementation takes the claim far enough to make it mechanical. Two objects are hashed separately. The artefact is the weights, the vocabulary, the labels and the description of the pipeline that produced them. The protocol records the evaluation split, the metrics being reported, the definition of confidence, the decision rule, the number of calibration bins, the seed, the size of the redundancy group and the tolerance applied to drift. The deployment configuration\idx{Configuration} then names both objects by digest and adds the decision rule and the scaffold in force at the time.
+
+\[ S = (W,\ H,\ D,\ C,\ P) \]
+
+Here $W$ is the weights, $H$ the harness, $D$ the decoding setting, $C$ the scaffold and $P$ the population. A reported behaviour is a function of the tuple and of nothing shorter, and the implementation treats the tuple as the object to be audited: it hashes the artefact and the protocol apart, carries both digests into the deployment configuration, and compares the configuration it was given with the configuration in force.
+
+Two consequences follow at once, and they are the seeds of the rest of the book. The first is that the audited object is not the checkpoint. A checkpoint is one component of a preparation, and a provider who releases one has released a fifth of the object. The second is that the comparison is cheap. Two configurations are the same configuration when their digests agree, so the test of configuration fidelity reduces to the comparison of a dozen hexadecimal characters.
+
+The reference run shows the separation. The audit of the remediated pipeline reports configuration fidelity as PASS\idx{PASS}, with the audited configuration digest and the deployed configuration digest both beginning $11854a47e81d$, and it reports protocol attachment\idx{Protocol attachment} separately, with the artefact digest and the protocol digest named in their own right. The two are different objects and they are checked in different places, because a deployment can run the audited artefact under a decision rule that was never audited, and a protocol can be attached to a number that was never produced under it.
+
+\section{What the claim does not establish}
+
+Three things are not established by any of this. The first is that the arrangement is always disclosable. A provider may hold a configuration it cannot produce to an outsider, and the cost of producing it, of proving it, and of protecting what it reveals is the subject of Part V of this book. The second is that a fully prepared model is thereby safe. Preparation is a condition of meaning, not a certificate of merit, and this chapter says nothing about fitness for any purpose. The third is that a prepared quantum state is a prepared model. It is not, and the claim does not require it to be. What the analogy carries is the structure of a probability statement: two ends, both stated, and a number that belongs to the pair rather than to the object alone.
+
+What the chapter does establish is a consequence that can be wrong. If a number that names its arrangement can be reproduced by an independent party, and a number that does not name it cannot, then the reproduction is the test, and an auditor who cannot reproduce a number has reason to withhold it rather than a reason to distrust the model. Chapter~\ref{ch:08} takes up that consequence, and the reference implementation tries to refute it on every run.
+
+\begin{keytakeaways}
+
+\item An experiment is a preparation, a measurement and a probability, and the probability belongs to the pair rather than to the system alone.
+
+\item A reported model behaviour is a function of the weights, the harness, the decoding setting, the scaffold and the population, and of nothing shorter.
+
+\item The protocol is a description that can be handed over and the preparation is the system, so the criteria are ordered by how much each asks of the provider.
+
+\item Disclosure of a checkpoint is disclosure of one component of the object, and a number that names no arrangement is a promise rather than a fact.
+
+\end{keytakeaways}
+

@@ -1,0 +1,58 @@
+\part{The Rules}
+\chapter{What a duty of verifiability looks like in law}
+\label{ch:33}
+
+A law that governs a machine-learning model does not describe the model; it tells somebody what to do. The instrument is a duty, and a duty has a shape: a person who owes it, an act that is owed, a standard the act is measured against, and a consequence when it falls short. The Union's law is written in this shape throughout. Article 53(1)(a) of Regulation (EU) 2024/1689 requires providers of general-purpose AI models to ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation''. Article 53(3) requires them to ``cooperate as necessary with the Commission and the national competent authorities in the exercise of their competences and powers pursuant to this Regulation''. The duty-holder is the provider, the act is the drawing up and the keeping up to date, the standard is the content of Annex XI, and the consequence is the conformity-assessment machinery that Article 43 sets out.
+
+\section{What is different about a duty of auditability}
+
+A documentation duty can be discharged by the party that owes it. The provider draws up the document, the provider keeps it up to date, and the authority examines what the provider has drawn up. Every step of that process lies inside the provider's control, and the evidence the authority works from is evidence the provider produced.
+
+A duty of auditability differs in one respect: it is an obligation whose compliance cannot be demonstrated by the obliged party alone. What is owed is not a document but a possibility, namely that somebody with no stake in the result could have made the check and could have found otherwise. The distinction sounds like a drafting nicety and is not. It decides who the law is addressed to. A documentation duty is written to the provider. A duty of auditability is written to the provider and to somebody else, and the drafting has to say who that somebody else is, what they may reach, what the check costs, and what happens to the thing they have examined.
+
+The Act already knows how to tell the two apart. Article 43(2) provides that for the high-risk systems in points 2 to 8 of Annex III the provider follows the conformity assessment procedure based on internal control ``which does not provide for the involvement of a notified body''. Where harmonised standards referred to in Article 40 do not exist, or are applied only in part, or have been published with a restriction, Article 43(1) requires the procedure that involves a notified body. The administrative distinction between a check performed by the obliged party and a check performed by a third party is already in the law. What the Act does not do is attach that distinction to the question of whether the claims made about a general-purpose model can be checked at all.
+
+\section{Five questions}
+
+The instrument has to answer five questions, and the order matters because each one constrains the ones that follow. The first is what must be checkable. In this book's terms the object that has to be checked is a configuration\idx{Configuration}: the weights, the harness, the decoding parameters, the scaffold, and the population the numbers were measured on. A duty that says ``the model'' has named a checkpoint, and the checkpoint is the smallest part of what has to be checked. A duty that names the configuration has said what the auditor is auditing.
+
+Naming the configuration also settles a dispute that otherwise has to be settled by whoever is more persistent. Two parties can agree on every number a provider publishes and still disagree about which system produced them, because the numbers were produced under a decoding setting, a prompt template, and a population that one of the parties has described and the other has not. A duty that requires the configuration to be identified does not require anybody to agree about the configuration. It requires them to be able to say whether they are looking at the same thing, which is the precondition for everything that follows.
+
+The second is who does the checking. The candidates are the provider, a deployer further down the chain, an accredited third party, and the authority itself. Each of them is a different arrangement\idx{Arrangement} with a different cost and a different protection for the thing examined. The field scan of the algorithmic auditing ecosystem found that the question of who audits the auditors is unresolved, and the consequence for drafting is direct: ``A duty of auditability that does not say who may audit, under what arrangement, at whose cost, and with what protection for the thing audited is not a duty''.
+
+The third is what the checker is given. This is the question that separates a duty of auditability from a duty of disclosure, and it has an answer that is not disclosure. The checker may be given an arrangement inside the provider's perimeter, an enclave, a cryptographic attestation, or a black-box interface and nothing else. Each of these makes the same thing possible, namely that a party who did not build the model can reach a finding, and each of them costs the provider something different. The choice is not between opening the model and refusing the audit; it is between several prices for the same purchase.
+
+The fourth is what the check costs, and the fifth is what happens when it fails. The fifth question has two answers rather than one, because a check can fail and a check can be impossible, and Chapter~\ref{ch:36} takes up what follows from each.
+
+The point of asking the questions in this way is that a duty which answers only the first is a request for documents. ``A duty that answers only the first is a recommendation''. A duty that answers the first and the third but not the second has produced the situation the field scan found: an audit market with no settled question about who is inside it.
+
+\section{Why the five questions are the right ones}
+
+The questions are not drawn from any statute, and it is worth saying where they come from, because a duty drafted against them would be a duty drafted against a particular view of what a measurement is.
+
+They come from the structure of measurement rather than from the structure of law. A reported number is a statement about an arrangement: a preparation, a measurement, and a population, without which the number has no referent. That is the proposition the whole book rests on, and it has a consequence for drafting that is easy to state. If a number without its arrangement is not a fact about the thing but a fact about the arrangement, then the thing a law can usefully require to be checkable is the arrangement. That is the first question. It also explains why the second question exists. An arrangement that only the provider can enter is an arrangement that only the provider can check, and a duty that relies on it is a duty that relies on the provider's account of what it did. And it explains why the third question asks what the checker is given rather than what the public is given: what matters is not the content of the disclosure but whether a check is reachable.
+
+The claim this chapter makes is modest and it is falsifiable. A duty that names no arrangement produces a document rather than a check. If a duty that specified no arrangement nonetheless produced independent checks, because the authority always re-performed the measurement, or because the market always supplied an accredited auditor at the auditor's own cost, the claim would be false. It is offered here because the existing instruments fail it in a predictable way: the Act's documentation duties name a document and a content, and they leave the arrangement to the provider.
+
+\section{What the law does not have}
+
+Three things that the five questions require are absent from the instruments examined here.
+
+The first is a third status. Law has two outcomes for a compliance question: conformity and non-conformity, and the machinery in Article 43 is built on that pair. A check of a model can have three outcomes, and the third is the one that a hosted model will usually produce: the check could not be performed. That outcome is not a finding of non-conformity, and the law has no place to put it. A duty that cannot record it will record it as one of the other two, and every provider with a model in the closed regime\idx{Closed regime} will have a reason to prefer the softer one.
+
+The reason this is more than a matter of administrative vocabulary is that the three outcomes carry different remedies. A model that fails a check has a defect, and a defect can be repaired. A model that cannot be checked has no defect that anybody has demonstrated; what it lacks is an arrangement, and an arrangement can be supplied at a price. A vocabulary with two outcomes cannot tell the second case from the first, and a provider is then never under any reason to prefer the arrangement that would make the check possible.
+
+The second is the standing of the checker. Nothing in the duties examined here gives an auditor a right to anything: not the configuration, not the protocol, not the log of what the system did, not a protected copy of anything. The right is the substance of the duty, and an instrument that creates a right of audit without the arrangement to exercise it creates a claim that cannot be pressed.
+
+The third is a consequence. A duty that says a claim must be checkable and says nothing about what follows for a claim that is not checkable has asked for a piece of paper.
+
+\section{What this chapter does not establish}
+
+It does not establish that a legislature will adopt a duty of this shape, and nothing in the evidence assembled in this book speaks to that. It does not establish that the five questions are the only ones a duty of auditability needs, and a reader who thinks a sixth is required should be able to add it without disturbing the argument. What it establishes is the shape of the instrument: that a duty of auditability is a distinct kind of obligation, that it has an identifiable structure, and that the structure can be stated in five questions before any content is proposed. The content follows in the chapters that come after, beginning with Chapter~\ref{ch:34}, which reads the law that already exists.
+
+\begin{keytakeaways}
+\item A duty of auditability is an obligation whose compliance cannot be demonstrated by the obliged party alone, which is what separates it from a documentation duty.
+\item Five questions decide whether such a duty is an instrument or a request for documents: what must be checkable, who checks it, what they are given, what it costs, and what happens when the check fails.
+\item A duty that names no arrangement produces a document rather than a check, and the claim could be refuted by a duty that produces independent checks without naming one.
+\item The law's own vocabulary for compliance has two outcomes where an audit of a closed model needs three, because the third is not a finding of non-conformity.
+\end{keytakeaways}

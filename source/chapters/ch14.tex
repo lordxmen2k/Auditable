@@ -1,0 +1,63 @@
+\chapter{C1, frame-independence}
+\label{ch:14}
+
+The first criterion asks a question about the description of an input rather than about its content. It says that a model must be blind to the ways in which the same question can be written down, and it says how to find out whether it is.
+
+\section{The phenomenon: the same question, described twice}
+
+The reference implementation opens with a corpus of seventy-two short documents on three topics, split into fifty-seven for training and fifteen for development. The audit then asks the model each of the fifteen development documents in five ways that ought not to matter.
+
+The five are the generators of a redundancy group. Upper-case the text. Insert a second space after every comma. Strip the punctuation. Replace a content word with a word that means the same thing, so that spacecraft becomes ship, portfolio becomes holdings, dividend becomes payout, and rocket becomes booster. And swap the two halves of a semicolon clause, which are independent of one another and may be presented in either order. Five generators compose into thirty-two members, and every member is applied to every document: four hundred and eighty comparisons, each of them a question put twice.
+
+On a model that carries the character length of the document as a feature, the answers are not stable. The decision never changed; there were no label violations among the four hundred and eighty comparisons. The reported confidence moved on fifty-three of them, and the largest movement was 0.0177 on a scale where the tolerance is 0.01. The first violation is instructive in its smallness: the whitespace generator on the fourth document moved the confidence by 0.0109, which is nine percent of that document's own margin. On the model from which the length feature has been removed and in which the synonyms have been canonicalised, the worst movement over all four hundred and eighty comparisons is exactly zero.
+
+The phenomenon, then, is not that the model gives different answers to the same question. It is that it gives answers of different quality to the same question, and that the difference is caused by nothing at all except the description.
+
+The two kinds of failure are worth separating. A label violation is the extreme case: the model puts the document in a different class because of how the document was written, and no reading of the two answers is compatible. A confidence violation is the common case: the class is the same and the certainty is different, which is what a user experiences as an answer that is better or worse for reasons that have nothing to do with the question. On the failing model there were no label violations among the four hundred and eighty comparisons and fifty-three confidence violations, which is the usual shape. The fragility shows up first in the number and only later in the class, and a criterion that watched only for the class would have reported that the model was stable.
+
+\section{Why the group is the right object}
+
+The structure of this test is the structure of a gauge theory, and the treatment of attention as a lattice gauge theory states the principle in its own terms: ``In the pure-gauge sector, relations that share no cycle cannot interact at all'' (arXiv:2610.37656). A gauge freedom is a way of describing the same thing twice; the physical quantities are the ones that do not change between the two descriptions. In that work the invariants are the closed loops, and everything that shares no cycle is redundancy.
+
+The engineering translation of the discipline is older than the machine-learning literature and has a literature of its own. Metamorphic testing tests relations among inputs and outputs rather than the correctness of each output (10.1109/TSE.2018.2876433), and the National Institute of Standards and Technology has published the technique for machine learning as well (\url{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920197}). A metamorphic\idx{Metamorphic relation} relation is what the redundancy group is: a relation the answer must satisfy whatever the description.
+
+The claim this generates could be false, and the evidence refuses it when it should. The claim is that some systems behave differently according to how their input was described, and that a test over a group of such descriptions finds them. The reference implementation finds exactly that. A model with a weight of +0.4211 on the character-length feature fails the gate. A model without that feature passes it with a drift\idx{Drift} of zero, and a model trained on the augmented corpus without the feature also passes. A system that were blind to every redundancy would pass, and the test can say which systems are not.
+
+\section{The whole group, and not a generating set}
+
+Two decisions about the group have to be made, and both of them change the verdict.
+
+The first is whether to test the generators or the whole group. The reference implementation trains one of its pipelines on a training set replicated under seven of the thirty-two members, the seven that the spaces, the punctuation and the clause orders generate between them, and that set leaves the other two generators, upper case and the meaning-preserving synonyms, outside it. Augmenting over part of the group does not make a model blind to the group, because a model that is not equivariant need not be: it is enough for the model to have seen one form of a description in training for it to have learned to rely on whatever that form held constant. The audit therefore enumerates all thirty-two members regardless of what the training set contained, and applies every one of them to every document.
+
+The second decision is which redundancies to admit at all. That is where the group has to come from the system rather than from the imagination of the auditor, because a redundancy that nobody thought of will not be in the list however carefully the list was drawn. Chapter~\ref{ch:19} takes up where the redundancies of a real pipeline come from, and Chapter~\ref{ch:21} takes up what happens when the group is known and the model still fails.
+
+\section{The criterion as a test}
+
+Let the group of redundancies be $G$, let $x$ be a document, and let $c_g(x)$ be the confidence the model reports when $x$ is written in the form $g$. Let $c_0(x)$ be the confidence for the canonical form, and let $m(x) = 1 - c_0(x)$ be the margin: the distance the model has left before it is certain, which is the scale on which a change of confidence matters. The drift is $\Delta(x, g) = |c_g(x) - c_0(x)|$, and a comparison counts as a violation whenever the decision changes or the drift is material:
+\[ \text{violation}(x, g) \quad \text{if and only if} \quad \Delta(x, g) > \tau \quad \text{or} \quad \Delta(x, g) > m(x). \]
+The equation is the gate. It says that a description which moves the reported confidence by more than the tolerance $\tau$, or by more than the model's own margin, has changed the answer; and it says that the second clause is the one that carries the weight, because a saturated model can move its reported confidence a long way in units of its margin while the number moves very little.
+
+That second clause was not in the first version of the gate. An earlier version used the absolute tolerance alone, and it passed a model carrying a weight of 0.42 on a formatting feature, because the reported confidence of a saturated model barely moves while its internal geometry moves a great deal. The sharpened gate reports the drift relative to the margin as well as in absolute terms, and on the failing model the worst relative drift is 0.69.
+
+The criterion is therefore stated in terms of two quantities rather than one, and the second is the reason the first is not enough. A confidence of 0.90 that moves to 0.89 has moved by 0.01, which is the tolerance, and the model was at 0.90 because it was not certain, so the margin was 0.10 and the movement was a tenth of the distance to certainty. The same movement in a model that reports 0.995 is larger than that model's whole margin, and the two cases are not the same case. The geometric distance to the decision boundary, measured properly, is computed in Chapter~\ref{ch:17}; the margin used here is its cheap proxy, the complement of the reported confidence, and it is enough because the gate is comparing a model with itself.
+
+\section{Why this criterion can be run against a provider who publishes nothing}
+
+The gate takes a function from text to a decision and a confidence, and it needs no weights, no configuration\idx{Configuration} and no protocol. It needs to ask questions. That is why frame-independence\idx{Frame-independence} is the one criterion that a closed endpoint can satisfy: the redundancies are chosen by the auditor, sent to the endpoint, and the answers compared. In the reference implementation the sealed endpoint answers the four hundred and eighty questions with zero violations, and the closed regime\idx{Closed regime} returns PASS\idx{PASS} on this criterion while returning UNVERIFIABLE\idx{UNVERIFIABLE} on the other four. The sealed endpoint of the demonstration wraps the same pipeline as the open deployment, so that number is a property of the demonstration rather than a result about any deployed service; what the demonstration shows is the shape of the test, which needs an interface and nothing else.
+
+The reason is worth stating precisely, because it is the reason the book's argument does not reduce to a complaint about disclosure. A behavioural test needs only the interface that the provider must provide in order to be a provider. It does not need the weights, and it does not need permission. The cost of this audit is the cost of sending four hundred and eighty questions and comparing the answers, which is the lowest cost of any criterion in the book.
+
+\section{The limit of the criterion}
+
+The criterion tests the redundancies that the auditor enumerated. A formatting convention nobody thought of, a particular locale's date format, an idiosyncratic tokenisation artefact, a change in the way an interface treats a trailing newline, is not tested, and no care in the enumeration guarantees that the list is complete. The group is a model of the auditor's understanding of what may be described differently, and where that understanding is wrong the audit is silent. Chapter~\ref{ch:19} treats the enumeration itself as an audit target for that reason.
+
+Two further limits belong in the same voice as the claim. The criterion says nothing about whether the model's answers are right; it says only that they do not depend on the description, and a model can be consistently wrong in every frame. And a failure of this criterion cannot be repaired by training, which is the most consequential fact about it: the offending feature was predictive as well as description-sensitive, it carried real signal about the label, and a real signal cannot be averaged away by seeing the feature vary. Chapter~\ref{ch:21} works through that result, and the reason the criterion is worth running is that it finds a defect which no amount of additional data will remove.
+
+The tolerance is a convention as well, set at 0.01 in the reference protocol, and a criterion whose threshold is a convention has to say so. What keeps it from being arbitrary is the second clause of the condition, which compares the drift against the model's own margin and so measures the drift in the units in which the model would experience it. A system that reports 0.995 for everything is failed by a movement of 0.01, which a system reporting 0.60 passes without comment.
+
+\begin{keytakeaways}
+\item Frame-independence requires a model to be blind to the redundancies in the description of its input; the test enumerates them as a group and applies every member to every document.
+\item On the reference model the plain pipeline fails with fifty-three confidence violations out of four hundred and eighty comparisons, and the remediated pipeline drifts by exactly zero.
+\item Because the test is behavioural, frame-independence is the one criterion a closed endpoint can satisfy, and it is satisfied with no disclosure at all.
+\item The criterion can only test the redundancies the auditor enumerated, and a failure of it cannot be repaired by training.
+\end{keytakeaways}

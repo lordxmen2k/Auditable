@@ -1,0 +1,65 @@
+\chapter{What an audit is for}
+\label{ch:04}
+
+\section{What an audit is for}
+
+An audit can serve several purposes at once, and the purposes pull in different directions.
+
+The first is disclosure: producing a description of a system that did not exist before. The second is assurance: an independent party saying that the description is accurate. The third is accountability: attaching a failure to a decision, and to the people who took the decision. The fourth is deterrence: changing what a party does because somebody will look. The fifth is information: telling buyers what they are buying.
+
+Two of these are the book's business, and they are the second and the fourth. Disclosure is a by-product of an audit rather than its purpose, because a description the provider wrote for itself is available without the provider being audited at all. Accountability is a real need, but it is a legal function rather than an epistemic one, and it is served by the record and by the courts rather than by the check. Information is served by the report too, but the report is not what makes an audit worth running, and a report that is written to inform buyers is a different document from one that is written to be checked.
+
+What an audit is for can be put in one sentence. It is for making a claim about a system checkable by somebody other than the party that benefits from the claim being believed. Everything else the audit does is downstream of that. The reason the sentence names the beneficiary is that the check is worth nothing if the checker has a stake in the claim, and this is why independence is a structural requirement of the audit rather than a courtesy extended to the auditor.
+
+\section{What an audit produces}
+
+An audit does not produce a verdict on the thing audited. This is where the analogy to accounting earns its place, because accounting is a field that has had a long time to think about the form of the thing. A financial audit does not certify that a firm is well run, that its business is sound, or that its directors are honest. It certifies that the statements can be reconciled to the records under a stated arrangement\idx{Arrangement}, by a party who has access to the records and no stake in the result. What it delivers is a statement about the relation between a number and the evidence behind it.
+
+The last property is what makes an audit an audit rather than an assurance exercise. An audit that cannot fail is not an audit. The reference implementation is written on that principle: its self-test runs twenty-three checks, and each one injects the defect that a particular gate exists for, so that every gate is shown to catch the defect it was written against. The self-test tampers with a record and checks that the record gate catches the tampering; it perturbs a number and checks that the protocol gate catches the non-reproduction\idx{Reproduction}; it changes a deployment configuration\idx{Configuration} and checks that the configuration gate catches the mismatch; and it presents a self-reported traffic record and checks that the criterion comes back unverifiable\idx{UNVERIFIABLE} rather than as a pass.
+
+So the product of an audit is a statement with four parts: what was checked, by whom, with what access, against what arrangement, and with what result. Each part is load-bearing. Without the who there is a description. Without the access there is the provider's account of itself. Without the arrangement there is a number with nothing behind it. Without the result there is a programme. The parts are also what makes the report transferable: a reader who was not there can act on the report only if the report says what was checked and how, because otherwise the reader has to trust the auditor rather than the evidence.
+
+The order of the four parts is not arbitrary. The access comes before the result, because the result is uninterpretable without it. A fail reached with access is a finding, a fail reached without it is a guess, a pass reached with access is evidence, and a pass reached without it is a promise.
+
+\section{Who the audit is owed to}
+
+An audit has two audiences and they are not the same one.
+
+The first is the party whose claims were checked, and what that party is owed is a statement it can act on. This is why the report must record the reasons and not only the statuses, and why the reference implementation attaches a reason to every criterion it cannot settle: a configuration that was not disclosed, a number published without its protocol, a representation that was not made available, a record that is the provider's own account. A report that says only that something is unverified tells the provider that it has failed, which is a thing it can do nothing about, and a report that says what is missing tells it what to do next.
+
+The auditor owes something to the reader as well, and it is not a certificate. The reader cannot redo the work, so what the reader is owed is the arrangement and the method in enough detail to repeat the check or to commission somebody who can. This is the same demand the book makes of a published number, and it is the reason the protocol belongs in the report rather than in the auditor's desk.
+
+The second audience is the party that did not commission the audit and cannot do the checking itself. This is the public, and it is the reason the report has to be publishable and the reason the audit has to be independent of the audited party. A claim that only the provider's own auditor can check has not been checked in the relevant sense; it has been asserted twice. The verifiable-evaluation construction is aimed squarely at this audience, since its object is an attestation that a third party can check without access to the thing being checked (arXiv:2402.02675).
+
+Between the two audiences sits the party that pays. The access regime\idx{Access regime} in Part V is the set of arrangements in which the audit happens, and it is where the price is named, because the price is not incidental to the audit: an arrangement that is too expensive will not be used, and a duty that depends on an arrangement nobody can afford is a duty that is not complied with.
+
+\section{What an audit leaves behind}
+
+There is a fifth thing, and it is the one the book's fifth criterion is about.
+
+A measurement in physics leaves a record: irreversible, ordered, and made of the outcomes rather than of the intentions. An audit of a running system should leave the same thing, and whether it does can be checked. The claim is that a system which is audited can say what it did, in order, and can replay it. That claim can be false, and the reference implementation shows what falsifying it looks like. It keeps the sequence of decisions together with the input that produced each one, the confidence attached to it, and the configuration under which it was taken; it replays every entry against the model; and it counts the entries that do not come back the way they were recorded. On the reference deployment every entry replays to the decision it records, with no mismatches.
+
+The record matters for a reason that has nothing to do with blame. A claim that cannot be replayed cannot be compared with the claim that follows it, and a system whose decisions cannot be replayed cannot be said to have changed, or not to have changed, when somebody updates it. A provider that keeps a record has made its model comparable with its own future self, and a provider that does not has made every update an assertion.
+
+\section{What an audit is not}
+
+Three negations, stated as findings rather than as caveats.
+
+An audit is not a certification of safety. It does not establish that a model is safe, and the book never claims that it does. Chapter~\ref{ch:42} sets out what an audit cannot show, and the honest end of the claim is a limit on what the standard reaches rather than a guarantee.
+
+An audit is not an inquiry into the provider's honesty. The scan of the audit ecosystem found that the question of who audits the auditors is unresolved (10.1145/3531146.3533213), and the accountability literature had already made the related point that closing an accountability gap takes more than auditing (10.1145/3351095.3372873). The book takes the unresolved question as the reason to treat the access regime as the substance of any duty of auditability rather than as an annex to it, which is where Part V goes.
+
+An audit is not an evaluation of the model by other means. It tests claims. A model can fail an audit and behave well, and a model can pass an audit and behave badly, and neither fact is a contradiction, because the audit was never about the behaviour except where somebody made a claim about it. This is also why the standard the book defends is a standard about claims rather than about models: a model is not auditable or unauditable, a claim is.
+
+\section{The limit}
+
+An audit is a procedure with a result, and the result is about a particular set of claims, made under a particular arrangement, against a particular configuration. What it establishes is which claims were checked and what the check found. What it does not establish is anything about claims that were not made, or about arrangements that were not used, or about the model outside the configuration that was deployed. The standards say the same thing in a different register: the risk-management framework of the National Institute of Standards and Technology is built on measurement and documentation (10.6028/NIST.AI.100-1), and a measurement is always a measurement of something, in some arrangement, with a stated method. An audit report that reads as though it were a property of the system rather than of the system under the arrangement has overreached, and the overreach is the most common failure of the genre.
+
+The audit is also of a snapshot. A model can be updated between the audit and the report, and the configuration criterion is the one that catches that, because it compares the configuration that was deployed against the configuration that was audited rather than against the provider's account of either.
+
+\begin{keytakeaways}
+\item An audit exists to make a claim checkable by somebody other than the party that benefits from the claim being believed, and the disclosure it produces is a by-product.
+\item The product of an audit is a statement about what was checked, by whom, with what access, against what arrangement, and with what result, and an audit that cannot fail is not an audit.
+\item A measurement leaves a record, and the claim that an audited system can say what it did in order and replay it is checkable, and is checked.
+\item An audit tests claims rather than the system, and it establishes nothing about claims that were not made or arrangements that were not used.
+\end{keytakeaways}

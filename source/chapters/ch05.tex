@@ -1,0 +1,73 @@
+\chapter{The claim}
+\label{ch:05}
+
+\section{The claim}
+
+The rules that govern a machine-learning model should be written against whether the model can be audited at all.
+
+The second half of the claim concerns cost. The criteria that apply to a model do not depend on how the model is distributed, and the difference between a released model and a hosted one is the price of the audit rather than its content. A released model can be audited by anybody who downloads it, at the cost of one download. A hosted model can be audited by an accredited auditor working inside an arrangement\idx{Arrangement} that protects both sides, at a cost that has to be named and paid for. Both are auditable. Neither is auditable for free.
+
+The third half is the standard that follows. A claim that a model is safe is worth exactly as much as the arrangement under which somebody else could have refused it is worth.
+
+\section{What the claim consists in}
+
+Five criteria, derived from the structure of measurement and applied identically in every regime: frame-independence, so that the observable behaviour of the model does not depend on a redundancy in the description of its input; configuration fidelity, so that the thing audited is the thing deployed; protocol attachment, so that a published number travels with the arrangement that produced it; interference, so that the geometry in which the model's features overlap is examined rather than assumed; and the incident record, so that the system can say what it did, in order, and replay it. Part III derives them (Chapter~\ref{ch:13}) and Part IV measures them (Chapter~\ref{ch:19}).
+
+The five criteria are all about the relation between a claim and the arrangement that produced it, and none of them is about the model's quality. That is the design of the list and not a limitation of it. A criterion about quality would have to name a threshold, and the threshold would be arbitrary and contestable, and the contest would be about the threshold rather than about the model. A criterion about the relation has a form that a third party can evaluate without knowing anything about the model in advance.
+
+The claim has three consequences for the drafting of a rule.
+
+The first is that the obligations do not vary with the regime. A model that is blind to the redundancies in the description of its input is blind to them wherever it is served, and the test for that blindness is a behavioural test that can be run against an endpoint by anybody who can send it a request. This is the criterion that the closed regime\idx{Closed regime} passes, and the reason it passes is structural rather than lucky: it needs a question and an answer, and nothing else.
+
+The second is that a duty of auditability has to answer five questions: what must be checkable; who is to check it; what the checker is given; what the check costs; and what happens when the check fails. A duty that answers only the first is a recommendation. A duty that answers the first and the third and not the second has produced the situation the scan of the audit ecosystem found, in which the question of who audits the auditors is unresolved (10.1145/3531146.3533213). Part V is about the second question and Part VI about the instrument.
+
+The third is that a provider can improve its position on the axis the rule is written on by doing something real. Publishing the protocol behind a number, disclosing the configuration\idx{Configuration} that is deployed, keeping a record of the decisions taken, and admitting an auditor under an arrangement are acts. Each of them moves the provider from unverifiable\idx{UNVERIFIABLE} to verifiable on a specific criterion, and each of them is measured by a gate with a number in it. This is the property the distribution frame does not have, and it is the reason a rule written on the second axis can be complied with while a rule written on the first can only be classified.
+
+\section{Who the claim is for}
+
+A claim of this kind has an audience, and the audience is wider than the regulator who might write the rule.
+
+The regulator comes first, because a rule written against the second axis is adminstrable: it produces a report with statuses in it, and a status can be contested, recorded and enforced. The buyer comes second, because a party that relies on a model has no way of making its claims checkable on its own and depends entirely on somebody else having done it; a duty of auditability is a duty that makes the relying party's position defensible. The provider comes third, and for the provider the claim is a statement about where the effort goes: what is rewarded is the arrangement and the record, not the gesture of release.
+
+The public comes last and it comes in two ways. The first is the claim made in public discourse about a model, which the standard of this book measures: a claim that a model is safe is worth what the arrangement under which somebody else could have refused it is worth. The second is the effect of the whole apparatus on what gets built, since a rule that pays for evidence of evaluation pays for it in the design of the system and not only in the paperwork around it.
+
+\section{What the law already asks}
+
+The claim is a sharpening of duties that already exist, and it is worth saying so before the drafting in Part VI, because a duty that can be adopted is a different proposition from one that has to be invented.
+
+The law already asks for the protocol. Article 53(1)(a) of Regulation (EU) 2024/1689 requires the provider of a general-purpose AI model to draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation. Article 53(1)(d) requires a sufficiently detailed summary of the content used for training to be made publicly available on a template provided by the AI Office. Article 53(3) requires cooperation with the Commission and the national competent authorities. Outside the Union, the risk-management framework of the National Institute of Standards and Technology is built on measurement and documentation (10.6028/NIST.AI.100-1), and the OECD principles are the intergovernmental statement of the same requirements (https://www.oecd.org/en/topics/ai-principles.html).
+
+A second observation. The Union's law already asks the provider to cooperate with the authorities in the exercise of their competences, and cooperation is the vocabulary of an access arrangement rather than of a disclosure requirement. The book does not need to invent an access regime\idx{Access regime} from nothing; it needs to say what the cooperation is for.
+
+What the existing law does not do is attach a reproduction\idx{Reproduction} to the protocol, or say who may check it, or say what the check costs. Those three omissions are the book's contribution, and they are omissions of procedure rather than of content: the documents the law asks for are the documents an auditor needs, and the question is what makes them usable by somebody who is not the provider.
+
+Applied to the exception in Article 53(2), the claim has a consequence that is worth stating at the start. If the obligation were written against verifiability rather than against the licence, then the training-content summary and the evaluation results would be required of a released model as well as of a hosted one, because those two documents are the arrangement, and the arrangement is what the claim is about. The released model would owe the same evidence of its own evaluation that the hosted model owes, and the difference between them would move from the existence of the documents to the cost of producing them. That is a drafting proposal and Part VI develops it; it is not made here.
+
+\section{What would refute it}
+
+A claim of this kind should be able to lose, and it can lose in four ways.
+
+If a hosted model could be audited on all five criteria at a cost comparable to a released one, with no disclosure of the weights, then the cost half of the claim would be weakened, because the second axis would turn out to be nearly free in the regime that is supposed to be the expensive one.
+
+If a provider's own account of its own system could satisfy a criterion, then the third status would be decoration, and the closed regime would be auditable in the sense that matters, which is the one the claim denies. The strongest version of that refutation deserves to be stated plainly, because it is the way the book's position would be lost: if a party can take the arrangement, check the claims, and reach the conclusion that the provider's account was accurate, then the provider's account has been vindicated by somebody else, and the third status was unnecessary for that criterion. The position survives this only if the arrangement is not free and the verification is not the provider's to perform, which is why Part V is about who may reach what and at whose cost.
+
+If augmenting the training set over the group of ways an input can be described twice repaired a model whose behaviour depended on that description, then the negative result would not generalise, and the remedy for a redundant feature would be simpler than the book says. It does not repair it, and Chapter~\ref{ch:21} is the chapter in which that is shown.
+
+If a model whose weights were released could not be audited at all, because no protocol travelled with it and no record was kept, then the open category would be empty and the distribution frame would have been right after all.
+
+\section{What the claim does not say}
+
+The claim is about auditability and not about safety, and it does not say that a released model is safe or that a hosted model is dangerous. Those are claims about different objects, and the evidence this book gathers does not bear on them.
+
+It does not say that any particular model passes. It says what would have to be checked, and it says that a pass is worth what the check cost.
+
+It does not say that auditing is cheap. Part V prices the access, and the price includes the extraction risk that a person with access carries, which is a cost to the provider and a cost to the auditor at the same time.
+
+And it does not say that the five criteria are complete. They are the five that the structure of measurement supplies, and Part VII audits that list along with every other analogy the book uses.
+
+\begin{keytakeaways}
+\item The rules that govern a model should be written against whether it can be audited at all, and what the distribution form changes is the cost of the audit rather than its content.
+\item The five criteria are the same in every regime, and a duty of auditability has to answer five questions of which the second, who may check, is the one the existing language leaves open.
+\item The claim can be refuted four ways, and one of those ways is the negative result the book reports: augmentation over the redundancy group does not repair a gauge-variant predictive feature.
+\item The claim is about auditability and not about safety, and it establishes what would have to be checked rather than that any model passes.
+\end{keytakeaways}

@@ -1,0 +1,59 @@
+\chapter{The epistemology of analogy}
+\label{ch:41}
+
+An analogy earns its place by carrying a conclusion about one thing from another thing without any identity between them. The identity is not available in most cases and is not needed: what is needed is that the structure the conclusion depends on survives the move, and that the conclusion, once arrived at, is a statement about the target and not about the source. This chapter states the conditions the book has been using informally, shows them at work on the book's own cases, and marks the one part of the argument the book has not been able to verify.
+
+\section{Three conditions}
+
+The first condition is that the mapping preserves the structure the conclusion depends on, and nothing more is required. The gauge analogy does not require the model to be a lattice gauge theory. It requires that the redundancy group of the description of an input play the role the group plays in the source: a set of transformations under which the observable is invariant, and under which elements that share no cycle do not interact. That is a role, and a role can be filled by something that is not the thing that fills it elsewhere.
+
+The second condition is that the conclusion is a statement about the target. This one is easy to state and easy to violate, because a conclusion phrased about the source can be carried across and then spoken as if it were about the target. The conclusion the book wants from the gauge analogy is this: there are systems whose observable behaviour changes when the description of their input changes without changing its meaning, and such systems can be found by enumerating a group of meaning-preserving transformations and applying every member of it. Every clause of that sentence is about a machine-learning model and not about a field theory.
+
+The third condition is that the conclusion can be checked against evidence about the target alone, with no appeal to the source. This is the condition that does the work, and it is the one that decides whether an analogy is doing anything. If the only way to settle the conclusion is to ask whether the target really is the sort of thing the source describes, then the conclusion has not been carried anywhere: the reader is back where they started, with a description and no evidence.
+
+\section{The conditions at work}
+
+Consider the gauge case in full. The conclusion is behavioural, and it is therefore checkable by anyone who can send a request to a system: apply the transformations of a group to an input, send both forms, and compare the answers. No access to the representation is needed, no access to the configuration\idx{Configuration}, and no view of the source theory. The check is a comparison between two answers from the target itself.
+
+The engineering literature has been doing this for a long time without any physics in it. The discipline of testing relations among inputs and outputs, rather than the correctness of each output, is metamorphic\idx{Metamorphic relation} testing, and it has a standard of its own (10.1109/TSE.2018.2876433). The significance for this book is worth stating plainly, because it bears on the second chapter of this part: the conclusion the gauge analogy carries was already available, in the engineering literature, as a discipline with no borrowed vocabulary at all. What the physics adds is a notation and a reason to expect that the group is small and can be enumerated. It does not add the conclusion.
+
+Now the failed case, because it is the informative one. The quantum vocabulary in machine learning satisfied the first condition, plausibly, for a while: a circuit does prepare states and measure them. It satisfied the second condition badly, since the conclusions drawn from it were about quantum advantage rather than about circuits. And it failed the third condition outright. No observation had been specified that would distinguish a model whose quantum apparatus was carrying its performance from one whose performance came from somewhere else. The reduction that ended the episode supplied the missing observation, and it was devastating: the classical substitute was never worse (arXiv:2101.11020). The failure was not that the analogy was loose. It was that nobody had written down what would have been observed if the analogy had been false.
+
+\section{What the book has not verified}
+
+There is a part of this argument the book cannot make, and it should be said in the chapter rather than in a footnote.
+
+The accounts of positive and negative analogy in the philosophy of science, the primary statements of the contextuality argument on which the arrangement\idx{Arrangement} principle rests, and the primary statement of the measurement chain itself are all references the research behind this book has identified and has not yet confirmed. They are listed as open, with the reason each is wanted, and an open item in this book is a question rather than a premise. The consequence is a limit on what this chapter can claim: it states the conditions the book has been applying, and it argues them from the book's own materials, which are the ledger's findings and the experiments in the reference implementation. It does not cite the philosophical literature, because the book has not read it, and a reference that has not been checked is not evidence.
+
+That is the same discipline the book applies to a bare number. A probability without its protocol cannot be reproduced, and a reference without its record cannot be confirmed; in both cases the honest response is to mark the status rather than to assert the content. The chapter therefore carries a gap, and says what would fill it: the philosophical account of how an analogy may support a conclusion without an identity, and the primary sources for the two principles the book derives its second and fifth criteria from.
+
+\section{A derivation is not an analogy}
+
+One distinction has to be made before the conditions can be applied to this book, and it is the distinction between a derivation and an analogy.
+
+A derivation carries a conclusion by necessity. The book's principles are stated in the language of measurement: a number is a claim about an arrangement; the arrangement is part of what is measured; a measurement leaves a record. From those, the criteria follow by a rule the book states once and applies five times, which is that a criterion is a principle made into a test with a number in it. The test of a derivation is whether the conclusion follows, and the answer is a matter of logic: a reader who rejects the derivation must reject the principle, and the criteria go down with it.
+
+An analogy carries a conclusion by suggestion, and it can be wrong while remaining useful. The move from the gauge structure of a field theory to the redundancies of the description of an input is an analogy, because the two are not shown to be the same kind of thing. It generates the claim that a model's answer may depend on how the input was described, and that claim is then checked against models rather than against the source theory.
+
+The two kinds of move need different tests, and mixing them is the commonest way a book of this kind fails. A derivation is not strengthened by a good analogy, and an analogy is not made sound by a derivation. The conditions stated in this chapter apply to the second kind and not to the first. What the conditions do is decide whether the suggestions the book took from measurement survived the trip, and the answer is that three of them did, as Chapter~\ref{ch:39} records, and that the general quantum vocabulary did not.
+
+\section{What the conditions do not settle}
+
+The conditions are necessary and they are not sufficient, and two further requirements are worth stating because they are the ones that actually decide the practice.
+
+The first is that the analogy must be stated so that its failure is visible. A conclusion that is carried in the passive voice, or in a vocabulary the reader cannot check, cannot fail in any visible way; it can only be abandoned, which is a different and quieter event. This is why each of the book's analogies is paired, in the chapter that uses it, with the sentence that states the claim it generates. The claim is written in the flatest language available, and it is written about the target.
+
+The second is that the claim carried must be the strongest claim the analogy supports, and not the weakest one that survives. A weaker claim is safe in the sense that nothing can refute it, and it is worthless in the same sense. The gauge analogy in its weakest form says that models may be sensitive to description; in its strongest form it says that the sensitivity is computable by enumeration, and that the enumeration is finite for a given pipeline. The book uses the second, because the second is the one that can fail.
+
+\section{The limit}
+
+The conditions decide how to check an analogy that has already been used. They do not decide which analogies to use, and a book that claimed otherwise would be claiming that the philosophy of science supplies a method of discovery, which it does not.
+
+Two limits remain for this chapter in particular. The first is that the book audits only its own analogies. The statutes and the standards it cites arrive with their own metaphors, and the book borrows their duties without testing their imagery, which is a piece of laziness the book is not going to hide: the rule of Chapter~\ref{ch:39} applies to the book's arguments and not to the arguments of its sources. The second is that satisfying the conditions leaves an analogy unproven. An analogy that meets the three conditions and whose generated claim turns out to be false has told the reader something useful about the world and something misleading about the theory it borrowed from, and only the first of those is a result the book can report.
+
+\begin{keytakeaways}
+\item An analogy carries a conclusion without identity when the structure survives the move and the conclusion is about the target.
+\item The conclusion must be checkable against evidence about the target alone, with no appeal to the source.
+\item The philosophical literature on analogy is an open item in this book, and the chapter says so instead of leaning on it.
+\item Meeting the conditions does not make an analogy true, and it does not settle which analogies to use.
+\end{keytakeaways}

@@ -1,0 +1,73 @@
+\chapter{The Born rule}
+
+\label{ch:08}
+
+\section{The number and the two ends}
+
+The rule that connects the two ends of an experiment is short. For a prepared state and a specified measurement, the probability of an outcome is the squared size of the amplitude for that outcome.
+
+\[ p(a \mid s, M) = \lvert \psi_{s,M}(a) \rvert^2 \]
+
+Three things are packed into that line. The state $s$ is the preparation. The apparatus $M$ is the measurement. And the amplitude $\psi_{s,M}$ is a function of both: there is no amplitude of the state alone, because the amplitude of an outcome is defined by the operator that measures it. The number on the left is therefore not a property of the system. It is a property of the pair.
+
+This is the part of the quantum rule that an audit can use, and it is worth being exact about which part it is. The rule does not say that the number is unimportant. It says that the number is about a pair, and that the pair is not optional. A probability that has lost its measurement is a fraction of a percent with nothing to be a percent of. A probability that has lost its preparation is a number in search of a system.
+
+The number is also not a forecast. Nothing in the rule says which outcome a given preparation will produce, and nothing in it says that the preparation was a good idea. It says what the frequency of an outcome is over preparations that resemble this one, and that is the whole of its content. An audit that wants to know what the system will do on Thursday has to ask a different question, and the answer to that question is not in the probability.
+
+
+\section{The number that moves under the arrangement}
+
+The machine-learning counterpart is a measurement problem with the same shape, and the clearest case is a model's own confidence. The calibration literature found two things about it: that ``modern neural networks, unlike those from a decade ago, are poorly calibrated'' (arXiv:1706.04599), and that the single-parameter fix which works best is a scaling of the logits before the softmax, since ``on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions'' (arXiv:1706.04599).
+
+Consider what that parameter does. Dividing the logits by a positive number leaves the ordering of the classes unchanged, so no decision changes; it moves every reported confidence, and it moves the calibration error that is computed from those confidences. The same weights, the same documents, the same labels, and a different published confidence, because the confidence definition was one of the arrangements and the arrangement\idx{Arrangement} was not written down. The number was never wrong. It was about a pair that the reader was not given.
+
+The same holds for the text a system generates, and here the evidence is sharper because the stakes are visible. The decoding strategies of a language model ``dramatically effect the quality of machine text, even when generated from exactly the same neural language model'' (arXiv:1904.09751): greedy decoding and beam search produce bland and repetitive text from a model whose likelihood is high, and sampling from a truncated distribution produces better text from the same weights. The random choice that a served system makes for the user is a design decision made by the provider, and the answer it gives is one draw from a distribution the provider chose and did not publish.
+
+The distribution is worth keeping. Sampling a diverse set of paths and returning the most consistent answer ``boosts the performance of chain-of-thought prompting with a striking margin on a range of popular arithmetic and commonsense reasoning benchmarks'' (arXiv:2203.11171), and the decision-theoretic version says the same thing from the other end: ``we question this assumption and show that model estimates and translation quality only vaguely correlate'' (arXiv:2111.09388), which is why minimum Bayes risk decoding selects the hypothesis of highest estimated quality rather than the hypothesis of highest model probability. In each case the improvement comes from the arrangement rather than from the artefact. An audit that samples once audits less than an audit that samples the distribution, and it cannot tell the difference without the protocol that says which was done.
+
+Each field of the protocol buys one kind of reproducibility, and the fields are not interchangeable. The split and the seed fix which documents were held out and which of them were drawn, so that a second party is looking at the same population in the same proportions. The decision rule fixes what a confidence is a confidence in, because a number produced by a rule that abstains below a threshold is not the number produced by a rule that never abstains. The bin count fixes the resolution at which a calibration error is measured. The tolerance fixes how much drift\idx{Drift} the auditor will accept before calling a system inconsistent with itself. None of these is a matter of taste once it is written down, and each of them is a place where a silent change would alter the number without altering the model.
+
+
+\section{The protocol is the arrangement}
+
+The reference implementation writes the arrangement down as an object and separates it from the artefact. The protocol records the evaluation split, the metrics being reported, the definition of confidence, the decision rule, the number of calibration bins, the seed, the size of the redundancy group and the tolerance that will be applied to drift. The artefact holds the weights, the vocabulary, the labels and the description of the pipeline that produced them. The two are hashed apart, and the deployment configuration\idx{Configuration} names both by digest.
+
+In the reference run the protocol digest is $61389cef84f2$, and the reported metrics are an accuracy of $1.0000$, an expected calibration error of $0.1416$ and a mean confidence of $0.8584$. Three numbers, and each of them is a function of the protocol that produced it: the accuracy of a split, the calibration error of a binning and a confidence definition, the mean confidence of a decision rule. Change the bin count and the calibration error is recomputed; change the decision rule and the confidence changes; change the seed and the split changes. Nothing in the three numbers belongs to the weights alone.
+
+The criterion that checks this compares the reported numbers with numbers an independent party reproduces from the artefact and the protocol, and its acceptance condition is exact rather than approximate.
+
+\[ \max_k \lvert r_k - \hat{r}_k \rvert \le 10^{-6} \]
+
+Here $r_k$ runs over the reported metrics and $\hat{r}_k$ over their reproductions. If the worst difference is larger than that, the criterion fails, because a number that cannot be reproduced to a tolerance of one part in a million has not been shown to be a number at all. In the reference run the worst difference is $0.0$, and the criterion passes.
+
+When the protocol is missing, the criterion does not fail. It is UNVERIFIABLE\idx{UNVERIFIABLE}, and the reason it gives is the whole argument of the chapter: the number was published without the arrangement that produced it, so no other party can reproduce\idx{Reproduction} it. The difference between the two statuses is the difference between a provider whose number was checked and found wanting, and a provider whose number nobody was in a position to check. Only the first is a finding about the model.
+
+\section{What the audit can refuse}
+
+The rule has an immediate consequence for what an audit is allowed to do with a published number. If the number carries no arrangement, the audit is not entitled to treat it as evidence, and the appropriate response is to withhold it rather than to discount it. This is a refusal with a narrow target: the audit does not refuse the model, and it does not refuse the provider's account of the model. It refuses the number, because the number is the only thing in front of it that is missing a half.
+
+That refusal is cheap to make and cheap to keep. It requires no access to the artefact, no access to the weights, and no access to the traffic, and it works against a hosted endpoint exactly as it works against a released checkpoint. It is also the one part of the argument that a provider can act on at once: publish the protocol, publish the seed, publish the split, and the number stops being a promise.
+
+\section{What the rule does not decide}
+
+The Born rule\idx{Born rule} settles nothing about which arrangement is the right one, and the book does not pretend otherwise. A protocol is a set of choices, and the choices are contestable: the population, the split, the number of bins, the decoding parameters. Some of these choices are technical and some are claims about the world, and the ones that are claims about the world can be wrong in ways no reproduction will detect. A number that reproduces exactly under a protocol that was drawn to flatter the model is still a number about the wrong population, and the audit that accepts it has been given a reproduction and no judgement.
+
+Three further limits are worth stating here. The rule makes a number meaningful; it does not make it good, and a perfectly reproducible accuracy says nothing about fitness for any purpose. It constrains the audit rather than the system: nothing in the probability interpretation makes a model safer, and the book's subject throughout is what can be checked and what it costs. And the analogy is structural rather than mathematical. Quantum mechanics supplies a rule about amplitudes and operators; an audit supplies a rule about protocols and reproductions, and the two agree about the shape of a claim and not about its content.
+
+The distinction that survives this is between the fields of the arrangement that an auditor can re-run and the fields that an auditor can only read. A seed, a bin count, a decision rule and a tolerance can be checked by repeating the measurement, and a disagreement is a finding. A population cannot be checked that way. The choice of which documents stand for the users of a system is a claim about the world, made by the provider, and no amount of reproduction establishes it. This is the point at which the quantum rule stops being a guide and the audit has to be a judgement, and it is why the criteria that follow are stated as tests where a test exists and as absences of evidence where it does not.
+
+
+What survives the analogy is a consequence that can be false. A number that names its arrangement should be reproducible by an independent party from the artefact and the protocol alone, and a number that does not name it should not be reproducible by anyone. The reference implementation tests both halves on every run, and the audit refuses the numbers it cannot reproduce.
+
+\begin{keytakeaways}
+
+\item A probability belongs to a preparation and a measurement together, and the auditable equivalent of the amplitude is the protocol that produced the number.
+
+\item A reported confidence can be changed by a scaling choice that leaves every decision unchanged, so the confidence number is a property of the arrangement.
+
+\item The acceptance condition for a published number is exact reproduction from the artefact and the protocol, and a number with no protocol is unverifiable rather than false.
+
+\item The audit refuses the number and not the model, which is the one remedy available to a party that can reach the behaviour and nothing else.
+
+\end{keytakeaways}
+

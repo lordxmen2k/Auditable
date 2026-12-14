@@ -1,0 +1,63 @@
+\chapter{The standards that already exist}
+\label{ch:35}
+
+Law is not the only instrument that has ever said what a measurement must look like. Frameworks, standards and professional practices have been making that kind of demand for a decade, and they have done it in a register the law borrows from. This chapter asks three things of them: what each asks of a measurement, what none of them asks, and what a duty of verifiability would have to add.
+
+\section{The risk-management framework}
+
+The Artificial Intelligence Risk Management Framework of the National Institute of Standards and Technology (10.6028/NIST.AI.100-1) is built on measurement and documentation. It organises the risks of an artificial intelligence system into functions that an organisation uses to govern what it builds, buys, and deploys, and its central discipline is that a risk claim has to be traceable to something that was measured rather than to something that was believed. Its companion on adversarial machine learning (10.6028/NIST.AI.100-2e2023) treats the attack surface of a deployed model as an engineering matter, with a defence that is designed, tested and documented like any other.
+
+Two features of both documents matter for the argument of this book. The first is that the subject is the organisation. A framework is addressed to the party that operates the system, and it asks that party to know its own risks, to document what it has done about them, and to be able to show the documentation to somebody who asks. The second is that the model's reported numbers enter as inputs to a risk process, not as claims whose truth is in question. A framework does not ask whether the accuracy figure was computed correctly under the conditions it was computed; it asks what the figure is being used for.
+
+A framework of this kind has real force. It turns a belief about a system's risk into a record: the risk is named, the measurement that bears on it is specified, the decision is taken against a stated threshold, and the organisation can show its work to a reviewer who asks. That is the discipline of a protocol, and it is the discipline the second part of this book has been describing. What such a framework does not do is move the threshold outside the organisation that benefits from having met it.
+
+\section{The intergovernmental statement}
+
+The OECD AI principles, adopted in 2019 and updated in 2024, are the intergovernmental statement of the same requirements (\url{https://www.oecd.org/en/topics/ai-principles.html}). They require transparency about what a system is and how it is used, robustness in the presence of foreseeable conditions, and accountability for the people who put it into service. As principles they are not an audit procedure and they do not say who checks anything. Their value for the argument here is that they show the requirement has been agreed at the level of governments, and that the agreement was reached in terms of transparency and robustness rather than in terms of the distribution form of the model. A principle that applies to every system regardless of how it is distributed is already the shape of the rule this book argues for.
+
+\section{The practices that became standards}
+
+Two practices did more to change what an engineering organisation does than any framework did. The model card (10.1145/3287560.3287596) attaches to a trained model a short document stating its intended use, its measured performance, and the conditions under which that performance was obtained. The datasheet for datasets (10.1145/3458723) does the same for the material a model was trained on, with a view to the model's downstream use. Both are addressed to the party that did the work, and both are read by a person who is deciding whether to use the artefact. Their contribution to the auditability of a model is real, and it is also limited in a precise way: they make the arrangement\idx{Arrangement} legible to a reader, and they do not make the number reproducible.
+
+The reader of a model card is usually deciding whether to use the model, and the question the reader brings is whether the measured performance will hold in the reader's own use, with the reader's own population and the reader's own configuration\idx{Configuration}. The card reports the arrangement the developer used. It does not enable the reader to repeat the measurement, and it was never written to.
+
+The reproducibility programme reported in arXiv:2003.12206 is the exception that shows what the other instruments leave out. Its standard is not a description but a repetition: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings.'' The programme measured how far published numbers drifted when the arrangement was not fixed, and the drift\idx{Drift} it reported was large enough to be a finding in its own right. What is significant for this chapter is the setting. The one instrument in the literature that asks for a second party to recompute a number is a research programme, run by a community that could not otherwise trust its own table of results. It has never been a compliance instrument, and it has never been written for a regulator.
+
+\section{What each of them asks of a measurement}
+
+Put the instruments together and a common structure appears. First, identify the intended use and the population the measurement is about. Second, document the arrangement: the data, the training, the testing, the evaluation procedure, the configuration. Third, report the number. Every one of the three steps is performed by the party that built the system, and every document produced by the process is produced by that party.
+
+The omission is the same in all of them. Nothing in this structure asks for the measurement to be repeated by somebody with no stake in the result. Nothing asks for a third party to be given the arrangement for the purpose of checking it. Nothing asks for a record of what the system did in use that another party could replay. The instruments ask for the description of a measurement, and the description is in the hands of the measured.
+
+This is where the five criteria stop being an invention. ``The five criteria are a sharpening of duties that already exist, not an invention.'' The consequence of this structure is that the burden of verification falls on the party with the least access to the evidence. The user of a hosted model is left with a figure and a description, and the only way to convert one into the other is to do the work again against an endpoint that the provider controls.
+
+What the criteria add is not a new kind of requirement but a discipline inside an existing one: the reported number must travel with the arrangement that produced it (C3), the arrangement must be the one that was audited (C2), the system must be blind to the redundancies in the description of its input (C1), the geometry in which its features interfere must be open to examination (C4), and the sequence of what it did must be kept (C5). Four of the five ask for something the standards already ask for in some form. The fifth asks for a record that the standards treat as a documentation element rather than as a sequence to be replayed.
+
+\section{The technique that survives the closed regime}
+
+One piece of good news belongs in this chapter rather than in the discussion of access. The first criterion, frame-independence\idx{Frame-independence}, does not need the model to be opened. It needs relations among inputs and outputs rather than a judgement about the correctness of any one output, which is what metamorphic\idx{Metamorphic relation} testing provides, and that discipline has a literature and a standard practice of its own (10.1109/TSE.2018.2876433, and the National Institute of Standards and Technology publication on metamorphic relations, \url{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920197}). The more recent work on adversarial probes for privacy-preserving verification makes the access requirement explicit: ``Token-based probes operate in a black-box setting and require only the input interface, tokenizer, and vocabulary.''
+
+The same is true of the probe work: a family of probes is a set of relations chosen by the auditor, and its value does not depend on the model being open. What it depends on is the interface being stable enough to interrogate and on the auditor being able to say what a failure of the relation means.
+
+The practical consequence is that the closed regime\idx{Closed regime} is not beyond the reach of the first criterion. An auditor needs an interface and a set of relations, not the weights. What the standards do not contain is any arrangement under which the auditor is entitled to that interface, which is a different kind of gap: institutional rather than technical.
+
+\section{What a duty would have to take from the standards}
+
+Two additions to the existing instruments would do most of the work. The first is the reproduction\idx{Reproduction} step: a second party recomputes a published number under the published protocol and reports agreement or disagreement. The second is the incident record\idx{Incident record}: a sequence of decisions, kept in a form that can be replayed, rather than a description of a capability. Both are cheap to describe and both are expensive to produce, and the reason is the same: they move work from the reader's imagination to the provider's schedule.
+
+The reproduction step changes the cost structure of the whole arrangement, and it is worth being concrete about what it involves. Somebody has to run the measurement again, under the published protocol, against the published configuration, and report the difference between what they got and what the provider reported. That is not a document review. It is an experiment, and it takes time, compute, and a person who knows how to do it. The cost falls on the party that wants the answer rather than on the party that published the number, and the question of who should pay it is one of the five set out at the head of this part.
+
+The natural home for drafting such a duty would be a management-system standard for artificial intelligence, of the kind that would let a provider demonstrate conformity by procedure. No such standard is relied on in this text, and the absence is recorded here as an open question about where the drafting should sit rather than as a claim that the question has been settled.
+
+\section{What this chapter does not establish}
+
+It does not establish that the instruments examined are complete in their own terms, and they are not claimed to be. They are cited here for what they ask of a measurement rather than for their text, and a framework that already contained a reproduction requirement would refute the claim made here that the omission is general. Nor does the chapter claim that a voluntary instrument has no force; the model card and the datasheet changed behaviour in a way no statute has yet achieved. The claim is narrower. The requirement of verifiability is already familiar in every standard-setting room, and the one thing missing from all of it is the party who is not the author.
+
+A duty of verifiability would therefore be a light instrument for the organisations that have adopted these practices and a heavy one for the organisations that have not. That asymmetry is worth stating plainly before Chapter~\ref{ch:36} turns to the drafting of a duty that can be enforced, and before the last chapter of this part turns to the question of who resists such a duty and who benefits from one.
+
+\begin{keytakeaways}
+\item Every instrument examined asks for a measurement to be documented, and none asks for it to be reproduced by a party with no stake in the result.
+\item The omission is structural rather than accidental, since the instruments are addressed to the organisation that performs the measurement and not to the party that relies on it.
+\item The first criterion does not require the model to be opened, because metamorphic relations and black-box probes reach it through an interface, so the gap in the standards is institutional rather than technical.
+\item A duty of verifiability would add two things to the existing practice, the reproduction and the replayable record, and both are expensive because they move work from the reader's imagination to the provider's schedule.
+\end{keytakeaways}

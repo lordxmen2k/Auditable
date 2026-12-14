@@ -1,0 +1,66 @@
+\chapter{Who audits the auditors}
+\label{ch:31}
+
+The audit ecosystem exists. There are firms that audit models, there are standards bodies that accredit them, there are regulators who commission them, and there is a body of published work on how to do it. A field scan of that ecosystem was carried out and published under a title that is itself the finding: ``Who Audits the Auditors? Recommendations from a field scan of the algorithmic auditing ecosystem'' (10.1145/3531146.3533213). A paper that puts a question in its title and answers it with recommendations is reporting that the question was open.
+
+The earlier literature had said as much from the other side of the same problem. Closing an accountability gap, in the argument of the paper that has that title, requires more than auditing (10.1145/3351095.3372873). Both findings point at the same place, and this chapter's claim is that the place is the access.
+
+\section{The question and its two halves}
+
+The question the scan leaves open has two halves, and they are routinely confused.
+
+The first half is about method: what should an auditor do, and what should count as a finding. This half has answers, and this book contains some of them. The five criteria give an audit something to do that is more specific than a benchmark and more falsifiable than an impression. A behavioural test enumerates a group of descriptions and asks whether the answer survives them. A fidelity test compares a hash. A protocol test asks another party to reproduce\idx{Reproduction} a number. An interference test computes a geometry. A record test replays a sequence of decisions. Each is a question with a verdict, and each is portable in the way that matters: it can be written down and handed to somebody who has never heard of the model.
+
+The second half is about standing: who may audit, what may they reach, at whose cost, and with what protection for the thing audited. This half has no settled answer, and the reason it has no settled answer is that it is a question about arrangements and incentives rather than about technique. An arrangement\idx{Arrangement} can be changed by negotiation between the parties to it, and the parties to it are the provider, the auditor, the regulator and the public, and each of them has a different answer.
+
+\section{Why the gap is at the access}
+
+The reason the gap sits where it sits is structural, and two observations establish it.
+
+Method is portable and standing is not. A criterion that can be stated in one sentence can be applied by any competent auditor anywhere, and the gates in the reference implementation are written in exactly that form: each takes a small number of arguments and returns one of three statuses. Nothing about the discovery of a better method improves the standing of an auditor by a millimetre, because standing comes from arrangements that have to be negotiated, funded and defended, and none of those three things happens when a paper improves. What improves with a better method is the content of an audit that has already been permitted.
+
+And the criterion that does the most work in this book is the criterion whose satisfaction is most directly blocked by an absence of access. The thing that is audited is a configuration\idx{Configuration}: the weights, the harness, the decoding parameters, the scaffold and the population. A third party cannot verify a configuration it cannot reach, and cannot examine a geometry it cannot see, and cannot reproduce a number without a protocol to reproduce it from. Those are three of the five criteria, and the absence that blocks them is exactly what the scan found unresolved.
+
+\section{Who controls the arrangement}
+
+There is a further reason why the question stays open, and it is about power rather than about method.
+
+The party that controls an access arrangement is the party that owns what the arrangement would expose. In the closed regime\idx{Closed regime} of the reference implementation this has a plain consequence: the auditor's only evidence about the configuration, the protocol, the representation and the traffic is the provider's own account, and the auditor's only way of testing the behaviour of the system is to send it questions. The provider therefore chooses the auditor, chooses the scope, chooses the questions the audit is allowed to ask, and supplies the evidence. Unless something outside the provider decides otherwise, the audit that exists is the audit the provider can afford, and its findings are the provider's findings with an outside signature on them.
+
+That is not an accusation of any particular provider, and the evidence assembled in this book does not support an accusation of any particular provider. It is a statement about what an arrangement produces when the arrangement is not regulated, and it is the same statement the field scan reached from the outside: the ecosystem had no settled rule about who audits the auditors, which means it had no settled rule about who audits the auditors' clients either.
+
+\section{The gap and the third status}
+
+The gap has a second face, and it is the face this book has spent three parts building the vocabulary for.
+
+Closing an accountability gap requires more than auditing, and the more is not a method. An obligation to be audited, with no arrangement by which anybody other than the obliged party can carry out the audit, is an accountability gap in the most literal sense available: there is a duty, and there is no means of discharging it, and the absence of a finding is then indistinguishable from the absence of a defect. The four UNVERIFIABLE\idx{UNVERIFIABLE} results in the closed regime are that gap rendered in numbers. Nothing was found and nothing was excluded, and the report is careful to say which.
+
+A third status makes the gap visible instead of hiding it. It says that the model has not been shown to be sound and has not been shown to be unsound, and that the reason is an arrangement that has not been supplied. It also says to whom the remedy is owed: an arrangement can be supplied at a price, and the party that owes the price is the party that controls the arrangement.
+
+\section{What the gap is not}
+
+It is worth saying what this chapter is not claiming, because the temptation in a chapter about a gap is to fill it.
+
+The scan does not show that auditing does not work. It shows that the question of who audits the auditors is not settled, and that the recommendations it offers are directed at that question rather than at the technique. And the finding is not that auditors are incompetent. The competence of an auditor is a function of the method and of the evidence, both of which are available; the gap is over the terms on which the work is done and over who is permitted to do it.
+
+The scan also does not show that the gap is a failure of regulation in general, or that the law as it stands is empty. The Union's general-purpose obligations already require technical documentation including the results of evaluation, a publicly available training-content summary, and cooperation with the authorities. What those duties do not do is say who may check, under what arrangement, at whose cost, and with what protection for the thing examined, and that silence is the gap the scan and this book have in common.
+
+\section{What this chapter does not establish}
+
+\section{What a settled answer would look like}
+
+What a settled answer would look like is not hard to describe, even though the evidence does not supply one. It would consist of a small set of arrangements, each with a named class of auditor, a named access class, a stated price paid by a stated party, a stated protection for the thing audited, and a stated consequence for a finding. The five criteria would be the content of the audit in every one of them. Nothing in this chapter requires that the settled answer be the one this book would prefer, and nothing in it says that such a scheme is easy to arrive at by agreement, because the arrangements are matters for negotiation and the negotiations are between parties with unequal resources.
+
+What the scan does establish is that the question is a live one, that it is asked by people who have looked at practice rather than only at principle, and that the answer has not been found. A book that wrote the provisions of the next chapter and then treated them as a solution to an ecosystem would be claiming more than the scan supports. It can claim that the provisions are the things that have to be settled, and that a regime which leaves them unsettled has left the audit ecosystem's central question where the scan found it. The gap is therefore not a gap in knowledge about how to audit. It is a gap in the arrangements by which auditing is permitted, paid for, and acted upon.
+
+It does not establish what the audit ecosystem should look like. The evidence assembled here locates a gap; it does not decide between the arrangements that would fill it, and a chapter that chose one would be choosing among answers the evidence has not produced.
+
+It does not establish that the access question is the only unresolved question in the ecosystem, and the scan is a scan of practice rather than a census of it: it reports what it found, and what it found was that the question of who audits the auditors was unsettled. A finding about an absence is not a finding about everything else.
+
+And it does not establish that the provisions of Chapter~\ref{ch:32} will settle it. They are provisions, not a market. A regime can specify who may audit and what they may reach, and what happens next is whether anybody can afford to do it, which is the political economy that Chapter~\ref{ch:38} takes up, and it is the part of the problem this book has least evidence about.
+\begin{keytakeaways}
+\item The field scan published under the title ``Who Audits the Auditors?'' reports that the question of who audits the auditors was unresolved.
+\item The unresolved question is about standing rather than method, and method is portable while standing has to be negotiated, funded and defended.
+\item The party that owns what an arrangement would expose controls the arrangement, so an unregulated regime produces the audits the provider can afford.
+\item The provisions of the next chapter are provisions and not a market, and nothing here shows that specifying them settles the gap.
+\end{keytakeaways}

@@ -1,0 +1,60 @@
+\part{The Access Regime}
+\chapter{Who may reach what}
+\label{ch:26}
+
+The access question is usually asked as a disclosure question. Should the weights be published? Should the training data? Should the training code? Each of these is a question about how much material leaves, and each is answered by a rule that sets a threshold somewhere on a scale running from full disclosure to a black box. The scale is the wrong instrument. What matters about an access regime\idx{Access regime} is not what it reveals but what arrangement\idx{Arrangement} it puts the auditor in.
+
+There are two things being confused in the disclosure framing, and they pull in different directions. One is a worry about irreversibility: once a weight matrix is out it cannot be recalled, and a rule about disclosure is a rule about what cannot be undone. The other is a wish about checkability: a claim made about a model ought to be such that somebody with no stake in the result could have tested it and could have found otherwise. The first is a property of a one-way act. The second is a property of an arrangement, and arrangements can be built, priced, altered, and audited in their turn. The chapters before this one argue that the second is the right axis, because the five criteria they derive apply to a released model and to a hosted one alike, and a rule written against the first axis produces a duty that turns on how a model was handed out rather than on whether anybody can check what is claimed about it.
+
+This part takes the access question that follows from that position and states it in the only terms that make it answerable. An access regime is not a disclosure policy. It is a specification of who may reach what, under what arrangement, at whose cost, and with what protection for the thing reached. Four provisions, and the rest of the part says what each of them has to settle.
+
+\section{Arrangements that reach without releasing}
+
+Two constructions from the literature on verification show that the check and the disclosure can be separated, and the second of them shows something more specific: that the access model is a design variable with a trade-off attached to it, rather than a wall.
+
+The first is a construction of verifiable evaluation. Its problem statement is the one that every audit of a hosted model runs into: ``In a world of increasing closed-source commercial machine learning models, model evaluations from developers must be taken at face value.'' The construction offers an alternative to taking them at face value: ``The resulting zero-knowledge computational proofs of model outputs over datasets can be packaged into verifiable evaluation attestations showing that models with fixed private weights achieve stated performance or fairness metrics over public inputs'' (arXiv:2402.02675). Two features of that construction matter for what follows. The attestation binds the weights, so what is attested is a statement about a fixed artefact rather than about a model in general. And the inputs are public, so the proof is over a stated input set: the boundary of what is disclosed is drawn inside the arrangement rather than at the edge of it.
+
+The second is a set of adversarial probes for privacy-preserving verification (arXiv:2608.27954). It is the more useful of the two for the argument of this part, because it treats the access model as something to be chosen rather than something to be suffered. It reports three families of probe under three access models. ``Token-based probes operate in a black-box setting and require only the input interface, tokenizer, and vocabulary.'' ``Embedding-based probes require gray-box access to the embedding interface.'' A third family of stress probes ``Stress probes rely on additional interface capabilities but do not require full white-box access to model weights or architecture.'' The reason for having three is stated in the same paper, and the statement is the evidence for this chapter's claim: ``This range allows probe selection to balance sensitivity, access requirements, and deployment cost.''
+
+What that sentence trades is not information. It trades sensitivity against access and against cost, and it treats the three as quantities a designer can choose among. A regime built on the disclosure dial has no vocabulary for this, because on that dial there is one thing to give and it is given or not.
+
+\section{What the arrangement decides}
+
+Take a check to be a protocol: a question, an arrangement under which it is put, and a verdict. Let $X$ be an access arrangement, let $F$ be the five criteria of this book, $F = \{C_1, C_2, C_3, C_4, C_5\}$, and let $R(X)$ be the set of criteria whose checks can be completed under $X$. Then
+\[
+R(X) = \{\, C \in F ;:; \text{the check for } C \text{ can be completed under } X ,\}
+\]
+and the claim of this chapter is that $R$ is the quantity an access regime must be drafted against, and that the set of objects released is not a sufficient statistic for it.
+
+The reference implementation that accompanies this book supplies three arrangements and runs the same five gates against each. The open regime\idx{Open regime} publishes the artefact and the protocol. The closed regime\idx{Closed regime} offers an endpoint and the provider's own account of what it does, and nothing else. The third gives an accredited auditor read access inside the provider's perimeter and publishes nothing.
+
+The results are the argument of the part in five lines. In the open regime all five criteria pass. In the closed regime the first passes and the other four come back UNVERIFIABLE\idx{UNVERIFIABLE}, and the reason the code records against each is a fact about the arrangement rather than a fact about the model. In the third regime all five pass again.
+
+It is worth being concrete about what the closed regime actually hands over, because the position it puts the auditor in is unusual. The auditor gets an endpoint that will answer any question, and an attestation, which is the provider's own account: three claimed numbers, accuracy 1.0, a mean confidence of 0.858412 and an expected calibration error of 0.141588, and a six-entry account of the traffic the provider says it has served. The auditor may put the model to any test it can construct and may compare every answer against its expectations. What it cannot do is check the account against anything. The arrangement gives the auditor the maximum of query power and the minimum of checkable material, and the difference between the two is the whole of the fourth status.
+
+The comparison that carries the claim is between the first and the third. Both finish with the same five verdicts. The first publishes the artefact to everybody; the third hands it to one auditor and publishes nothing at all. Their reach is identical and their disclosure is not, which means that disclosure does not determine reach, and a rule written against disclosure is a rule written against the wrong quantity. Disclosure is also not sufficient in the other direction. An arrangement that released everything without providing any way to check it would leave the auditor holding the material and without the verdicts, and the amount of material in the auditor's hands would not be a proxy for what the auditor could establish.
+
+\section{What the arrangement does not decide}
+
+Two consequences follow, and this chapter leaves both of them to the ones after it.
+
+The first is that an arrangement is not an audit. A regime can grant an auditor everything, and the auditor may decline to run the checks, or run them and report nothing, or run them and report them to a party with no power to act. What the arrangement buys is the possibility of a verdict. The verdict is a separate act, with its own discipline, and the criteria are what say what a verdict must be about. An access regime with no criteria attached to it is a right of entry with nothing to enter for, and the difference between the two is the difference between a permission and a method.
+
+The second is that an arrangement is not free, and its price falls on two parties at once. The provider pays for the protection the arrangement requires of it; the auditor pays in time and money for the work the arrangement enables. An access regime that does not say who pays will have its price set by whichever party is not paying, which is the argument of Chapter~\ref{ch:29} and of the political economy that Chapter~\ref{ch:38} takes up.
+
+There is one form of this argument that the evidence assembled here does not support, and it is worth separating from the one it does. Nothing in this chapter shows that access to weights is valuable in itself, and nothing in it shows that a closed model is dangerous. The closed regime in the reference implementation is audited as far as its arrangement permits, and the first criterion passes inside it, because a behavioural test needs nothing more than the ability to send a request and read the answer. What a closed arrangement withholds is not the truth about a model and not its safety. It withholds the possibility of a second party having said otherwise.
+
+\section{What this chapter does not establish}
+
+It does not establish that any particular arrangement is required, and it does not establish that the arrangements named in it are the ones that ought to be used. It does not establish that a cryptographic arrangement is cheap: proving costs real time, and the cost grows with the amount of work the proof has to carry, which Chapter~\ref{ch:28} takes up in numbers and Chapter~\ref{ch:29} prices. It does not establish that the four UNVERIFIABLE verdicts in the closed regime say anything at all about the model behind the endpoint, and they do not: they record that the arrangement did not permit a check, which is a statement about the arrangement.
+
+The four provisions this chapter names are taken up one at a time in the chapters that follow. Chapter~\ref{ch:28} takes the second of them, the arrangement, and asks what an arrangement can reach when it discloses nothing. Chapter~\ref{ch:29} takes the third and fourth, the cost and the protection, and asks what an access arrangement is worth and who pays for it. Chapter~\ref{ch:31} takes the first, the question of who may audit at all, and asks what the survey of the audit ecosystem found. Chapter~\ref{ch:32} assembles them into the provisions a regime has to make.
+
+What the chapter does establish is a negative result and a positive one, and the negative one is the more useful of the pair. The negative result is that the disclosure dial is not the instrument, because two arrangements with different disclosure can have the same reach, and one arrangement with almost no disclosure can have the full reach. The positive result is that an access regime is an arrangement, and that it therefore has four things to say: who may enter, under what arrangement, at whose cost, and with what protection for the thing that is examined.
+
+\begin{keytakeaways}
+\item An access regime is a specification of who may reach what, under what arrangement, at whose cost, and with what protection, and not a disclosure threshold.
+\item The quantity that matters is the set of checks an arrangement makes executable, because two regimes with different disclosure can have identical reach.
+\item A cryptographic construction can make a claim checkable without releasing the thing checked, and the access model can be traded against sensitivity and cost rather than treated as a wall.
+\item The four UNVERIFIABLE verdicts of the closed regime record that the arrangement prevented a check, and say nothing about the model behind the endpoint.
+\end{keytakeaways}

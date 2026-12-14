@@ -1,0 +1,55 @@
+\chapter{C3, protocol attachment}
+\label{ch:16}
+
+The third criterion is the strictest of the five, and it is the one the law is closest to having already. A reported number is a fact about a model only when it carries the arrangement\idx{Arrangement} that produced it, and the test is that somebody else can reproduce\idx{Reproduction} it from the artefact and that arrangement.
+
+\section{The phenomenon: the same model, two numbers}
+
+The reference implementation publishes three numbers for the remediated pipeline: an accuracy of 1.000, a mean confidence of 0.858, and an expected calibration error of 0.1416. Each is a fact about an arrangement, and the third is the clearest case. The expected calibration error is computed by binning the model's reported confidence, comparing the mean confidence in each bin against the accuracy in that bin, and weighting each bin by the fraction of documents in it. The bin count is a choice, and the choice is not innocent in general: the expected calibration error of a model depends on how finely the confidences are binned, and a protocol that does not say which binning was used leaves the reader to guess. On the reference model the dependence happens to be invisible, because the model's confidences are high enough that all fifteen documents fall into a single bucket whatever the number of bins, and the calibration error comes out the same at five, ten, fifteen, twenty and fifty bins. That is a property of this model on this split and not a general one, and it is exactly the kind of property a reader cannot be expected to know without the protocol in hand.
+
+The protocol in the reference implementation names nine things: its version, the evaluation split, the three metrics, the definition of confidence, the decision rule, the number of calibration bins, the seed, the size of the redundancy group, and the tolerance of the frame-independence\idx{Frame-independence} gate. The published numbers mean nothing without it, and it means nothing without the artefact, which is why the audit stores the digest of the protocol inside the configuration\idx{Configuration} it audits: the two travel together or neither of them means anything.
+
+The seed is the field that fixes the population. The evaluation split in the reference implementation is the second twenty percent of a shuffled corpus, and the shuffle is driven by a seed that is written into the protocol, so that a reader who wants the population can rebuild it rather than infer it. The seed in the training configuration fixes a different arrangement, the initialisation of the weights, and it is the reason two runs of the same training produce the same model and the same report.
+
+\section{The evidence: a number is a statement about a preparation and a measurement}
+
+The strictness this criterion enforces is not a taste. It is the form the probability interpretation took in quantum mechanics in 1926, and it is the source of the book's insistence that a number is a statement about a preparation and a measurement rather than a property of a thing (10.1007/BF01397477).
+
+The same strictness is available in machine learning without any appeal to physics, and it is used there routinely. The calibration literature shows that a model's reported confidence is partly a property of a choice made after training: ``on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions'' (arXiv:1706.04599). The scale is a single number fitted to the held-out set, and it changes the confidence of every prediction the model makes. A confidence is therefore a statement about the model and the scale together, and a report that gives the first without the second has not reported a measurement.
+
+The decoding strategy is the same kind of choice and it is a larger one. The pathology of greedy and beam decoding, and the repair by sampling from the truncated distribution, are documented at arXiv:1904.09751, where the finding is that ``decoding strategies alone can dramatically effect the quality of machine text, even when generated from exactly the same neural language model''. Keeping the distribution alive improves answers: self-consistency ``first samples a diverse set of reasoning paths instead of only taking the greedy one, and then selects the most consistent answer by marginalizing out the sampled reasoning paths'' (arXiv:2203.11171), and the decision-theoretic form of the same point is minimum Bayes risk decoding (arXiv:2111.09388). An audit that draws one sample audits less than an audit that draws the distribution, and the difference between the two is a field in the protocol.
+
+The reporting literature made the administrative version of this point years before it was given a physics. The model card (10.1145/3287560.3287596) and the datasheet (10.1145/3458723) are protocols written for humans, and the reproducibility programme put a number on what happens when they are absent: a result is worth what its reproduction is worth (arXiv:2003.12206).
+
+\section{What a protocol has to contain}
+
+A protocol is a machine-readable document, and the fields it must contain follow from the ways a number can be moved without anybody moving it. The population is one: the set of documents the metric was computed over, fixed by a split and by the seed that produced the split. The metric is another, together with its parameters, since three metrics are not three numbers but three definitions. The decision rule is a third, because the confidence of a model that refuses to answer below a floor is not the confidence of one that does not. The sampling is a fourth, because a model asked once and a model asked a hundred times, answering with the most consistent of its samples, produce different distributions of answers. And the post-processing is a fifth, because a calibration scale fitted to the held-out set changes every confidence the model reports. The reference protocol names nine fields for these reasons, and two of them, the seed and the bin count, are there for no purpose other than to close a hole through which a number could move.
+
+\section{The criterion}
+
+Let $r_k$ be a reported number for metric $k$, and let $\hat r_k$ be the number an independent party obtains by recomputing that metric from the artefact and the protocol. The criterion is
+\[ \max_k \bigl| r_k - \hat r_k \bigr| \le 10^{-6}. \]
+The equation says that the published numbers and the recomputed numbers agree to within one part in a million, which is the width of floating-point arithmetic and not a modelling agreement. Anything larger is a disagreement about something, and the criterion's job is to say that the something is different without saying what it is.
+
+Two branches matter. When the protocol is unavailable the criterion returns UNVERIFIABLE\idx{UNVERIFIABLE}, with the reason that the number was published without the arrangement that produced it, so that no other party can reproduce it. The implementation's test suite checks all three outcomes: a reproduced number passes, a number that does not reproduce fails, and a number with no protocol is unverifiable.
+
+\section{What reproduction establishes, and what it does not}
+
+Reproduction establishes that the arrangement produces the number. It does not establish that the arrangement was a good one: a protocol that measures the wrong population with the wrong metric reproduces perfectly and tells nobody anything. It does not establish that the deployed system is the system that was measured, which is the business of the configuration criterion. And it does not establish that the provider is honest about the protocol it supplied; it establishes only that the protocol supplied is the protocol that was used, which is a statement about how the party behaved towards the auditor and not about the model.
+
+Reproduction is not free either. To recompute the metrics an independent party needs the artefact, the protocol and enough compute to run the model over the population, and the cost of the last of those is what makes the choice of population a real question rather than a formal one. A protocol that names a population of ten thousand documents is a protocol that asks for a great deal of somebody else's time, and a duty of auditability that ignores the cost is a duty that will be discharged by nobody.
+
+The closed regime\idx{Closed regime} is where this bites. The provider of a hosted model publishes its numbers, and in the reference implementation those numbers are an accuracy of 1.0, a mean confidence of 0.8584 and an expected calibration error of 0.1416, and holds the protocol that produced them. The criterion returns UNVERIFIABLE. The numbers are not thereby wrong. They are claims, and a claim that nobody outside the claimant can reproduce is not a fact about anything, which is the sentence the criterion exists to make.
+
+\section{The limit}
+
+Reproduction is possible only if the protocol is complete. A protocol that names the metric but not the population leaves the auditor to guess the evaluation set. One that names the metric and the population but not the sampling leaves the auditor to guess how many answers were drawn, at what temperature, from what distribution. Every field the auditor has to guess is a hole through which a number can move without anybody lying. Two of the nine fields in the reference protocol, the seed and the bin count, exist for no purpose other than to close such a hole, and a protocol without them would leave the recomputation to the discretion of the auditor, which is the same as leaving it to the provider.
+
+The protocol can also be wrong in the second of the two senses available: it can be a faithful description of an arrangement that was not the one used. Reproduction is the check on that, because a protocol that does not describe the arrangement that produced the number will not reproduce it, and the recomputation will disagree with the report by more than one part in a million. This is the point of attaching the criterion to a number rather than to a document. A document can be read and believed; a number that fails to reproduce cannot be believed at all.
+
+\begin{keytakeaways}
+\item A reported number is a fact about a model only when it carries the arrangement that produced it, and the reference protocol names nine fields.
+\item The test is reproduction: an independent party recomputes the metrics from the artefact and the protocol, and the difference must be at most one part in a million.
+\item A number published without its protocol is UNVERIFIABLE rather than false, and the published figures of a closed provider are claims rather than facts.
+\item Reproduction shows that the arrangement produces the number; it does not show that the arrangement was a good one.
+\end{keytakeaways}

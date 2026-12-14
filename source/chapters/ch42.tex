@@ -1,0 +1,59 @@
+\chapter{What the audit cannot show}
+\label{ch:42}
+
+The five criteria are stated as tests, and a test that cannot fail is not a test. This chapter sets out what the reference implementation does not do, because the limits of the audit are the limits of the book's claim, and the claim is only as strong as they allow.
+
+\section{The enumeration is a choice}
+
+The frame-independence\idx{Frame-independence} criterion works by enumeration. Five generators of meaning-preserving transformation are composed into a group of thirty-two members; every member is applied to every document of the evaluation split, and the outputs are compared with the canonical run. That is a strong test of the thing it tests. It is also a test of an enumerated group, and the enumeration is a choice.
+
+The choice is not arbitrary, but it is also not exhaustive. The group is the set of ways the inputs of this corpus can be described twice: the case of the text, the spacing after a comma, the punctuation, four meaning-preserving substitutions, and the order of two independent clauses. A redundancy that is not in that list is not tested, and the criterion's verdict is a verdict about the list. A pipeline that would fail on a synonym the audit did not think of passes the gate. An auditor who enumerates badly gets a certificate that is worth exactly what their enumeration was worth, and nothing in the report says how much that was. The report does at least carry the scope of the certificate, which is the size of the group, the number of documents, and the number of comparisons: thirty-two members against fifteen documents is four hundred and eighty comparisons.
+
+There is a second limit inside the same criterion, and it is the reason the augmentation set is not the group. The training set may be replicated under a generating set of seven members, which is a shortcut rather than the whole structure, because a model that is not equivariant need not be blind to the generators. The audit therefore enumerates the whole group of thirty-two even though the training remedy used seven. The distinction matters in the other direction too: a remedy that trains over seven members proves nothing about the thirty-two, which is why the augmented pipeline still fails.
+
+\section{What the behavioural test can see}
+
+The closed endpoint returns two things: a decision and a confidence. That is all an outside party can observe, and the whole of the frame-independence criterion is built out of those two numbers. It is enough for what it claims, and it is the only one of the five criteria a closed provider\idx{Closed regime} can satisfy.
+
+It is also worth being exact about what a pass here does not establish. A model can be blind to the enumerated redundancies and sensitive to others; it can behave consistently under a description change and still be wrong in ways no comparison of this kind would notice. The criterion is a statement about invariance under an enumerated group, and the report's numbers say which group.
+
+The other four criteria are unreachable in that regime, and the report says so in the third status rather than in a footnote. The configuration cannot be compared because it was not disclosed. The protocol cannot be reproduced because it was not made available. The representation cannot be examined because it was not made available. The traffic cannot be replayed because the provider's account of its own traffic is not evidence. Four unverifiable criteria and one pass is the honest summary of an audit conducted against a closed endpoint, and it is the summary Chapter~\ref{ch:27} puts in a table.
+
+\section{The population, and the limits of the arrangement}
+
+Two further limits belong with the enumeration, because they are limits of the same kind.
+
+The first is the population. The audited object is a tuple, and one of its parts is the population on which the arrangement\idx{Arrangement} was measured: the weights, the harness, the decoding parameters, the scaffold, and the population the numbers were taken on. In the reference implementation that population is one corpus of seventy-two documents, split once, under one seed, and the split is fixed by a number written into the protocol. A different population would give a different verdict on the same weights. The frame-independence criterion counts violations across a finite sample of documents, so a redundancy that affects only a rare kind of input may never be exercised at all, and the criterion would report a pass that a larger population might not support. The population is therefore part of the arrangement, and the protocol is what says which one. A claim of frame-independence that does not carry its population is a claim about a model and not about a measurement, which is the arrangement principle applied to the audit itself.
+
+The second is what the audit is not for. A reader might expect an audit here to evaluate the model: its accuracy against a task, its behaviour across groups, its memorisation of its training data, its fitness for the use its provider intends. None of that is here, and none of it can be, because an audit that evaluated the model would be a safety evaluation and this is not one. What the five criteria test is a property of an arrangement rather than of a model: whether the claims made about the model are checkable by another party, and what that checking costs. A model that is accurate, fair and fit for its purpose can fail the first criterion by answering differently when the same question is described twice, and a model that is none of those things can pass all five.
+
+\section{What the interference audit does not cover}
+
+The interference criterion looks at the representation, and it looks at it in three ways: the interference between the features a model holds most strongly for different classes, the distance from the decision boundary\idx{Decision boundary} for each evaluation document, and the count of single-token edits that change a prediction. On the reference model the interference index\idx{Interference index} is 0.4322, the discrimination rate over the pairs examined is 1.0, and one document in fifteen is flipped by a single token.
+
+Those are the numbers, and they are the numbers of one model: a linear softmax over three topics and seventy-two documents. The criterion does not check every pair of features in the representation. It checks the strongest feature of each class, and three named contrast pairs drawn from the corpus, which is enough to catch a conflation and not enough to rule one out everywhere. The edit search adds or removes one token at a time, so a perturbation of two tokens or more that changes nothing is not found, and neither is a perturbation that changes the answer only after several steps.
+
+The thresholds are choices as well, and they are the author's choices: an interference index above 0.75, a discrimination rate below 0.8, or a flip rate above 0.5 is a failure. A different set of numbers would give a different verdict on the same model, and the book does not argue for these three over any others. It argues that the criterion must have a number in it, and these are the numbers it has.
+
+\section{The record, and the problem of determinism}
+
+The incident criterion is the simplest of the five and the one with the most room to mislead. The record must be complete, and every entry must replay to the decision it records. In the reference implementation the replay is exact, and the reason is that the decision rule is the argmax: given the same feature vector, the model returns the same label.
+
+A served model is usually not that kind of system. The randomness in a served model is a design choice, and the pathology of greedy and beam decoding is documented at arXiv:1904.09751; sampling from the truncated distribution improves answers, since self-consistency ``significantly improves the reasoning accuracy of large language models`` by sampling a diverse set of outputs and returning the most consistent answer (arXiv:2203.11171). A record of a sampled decision therefore does not replay to the decision it records, and the criterion as built would report a failure that is not a defect in the record but a fact about the model. To audit a stochastic deployment, the protocol has to say how the randomness is seeded and the record has to carry the seed, and the audit in front of the reader does neither. It audits a deterministic system, which is a real system and not the one most providers sell.
+
+\section{What the third status is not}
+
+The third status is easy to lose in the reporting, and it is worth stating what it is not. Unverifiable is not a negative finding. It is not a failure, it is not a suspicion, and it is not a provisional pass pending more work. It is the absence of a finding, and the report's own language for it is that the criterion could not be exercised. A regime table that collapses three statuses into two has lost the argument of the book: it has turned an absence of evidence into a piece of evidence, in one direction or the other.
+
+That is why the statuses cannot be averaged. A pass and an unverifiable\idx{UNVERIFIABLE} criterion do not have a common scale, and any score that combines them has already decided what the unverifiable criterion was worth. The three statuses have three meanings: a checked claim, a refuted claim, and no claim at all.
+
+\section{What none of this is}
+
+None of the five criteria says anything about whether a model is safe. They say whether the claims made about a model can be checked by somebody else, and what that checking costs. A model can pass every one of them and be dangerous, and a model can fail the first and be harmless. The book has never claimed otherwise, and the limits set out in this chapter are the reason: an audit that could establish safety would be a different instrument from the one described here, and nothing in the reference implementation is a step towards it.
+
+\begin{keytakeaways}
+\item The frame-independence certificate is a verdict about an enumerated group of thirty-two members, and the enumeration is a choice.
+\item The closed endpoint offers a decision and a confidence, which is enough for one criterion and for nothing else.
+\item The interference thresholds are the author's choices, and the replay check works because the decision rule is deterministic.
+\item Unverifiable is the absence of a finding, it cannot be averaged with a pass, and no criterion speaks to safety.
+\end{keytakeaways}

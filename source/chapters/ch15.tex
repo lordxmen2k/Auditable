@@ -1,0 +1,63 @@
+\chapter{C2, configuration fidelity}
+\label{ch:15}
+
+The second criterion changes what is being audited. The audited object is not the checkpoint and not the service. It is the configuration\idx{Configuration}: the artefact, the decision rule, the scaffold, and the protocol under which the system was measured, taken together and hashed.
+
+\section{The phenomenon: the same weights, a different system}
+
+A checkpoint is a file. A deployed system is more than the file, and the reference implementation writes the difference down explicitly. The configuration holds four fields: the digest of the artefact, the decision rule, the scaffold, and the digest of the protocol. Change any one of them and the system is a different system.
+
+The implementation's own test suite makes the point by changing one field. Take the configuration of a deployment that has been audited, change its decision rule from an argmax over the three classes to one the configuration names as an argmax with a threshold of 0.40, and the gate returns FAIL\idx{FAIL}. The weights did not move. The protocol did not move. The system is not the system that was audited. Leave the configuration alone and the gate returns PASS\idx{PASS}. Withhold the configuration altogether and the gate returns UNVERIFIABLE\idx{UNVERIFIABLE}, with the reason that the configuration was not disclosed.
+
+The third answer is the one that carries the argument, and it is worth being exact about it. A provider who publishes its configuration has been audited. A provider who publishes a description of its configuration has not: the description has been offered in place of the thing, and the offer cannot be checked from outside. The implementation makes the same distinction inside the running system, by storing the digest of the configuration in force in every entry of the incident record\idx{Incident record}, so that a configuration changed part-way through a deployment is visible in the record even where it is visible nowhere else.
+
+Four fields is a short list, and it is short on purpose: the implementation is a demonstration, and a demonstration earns its keep by showing the shape of the thing rather than the size of it. What the four fields have in common is that each one is a decision somebody made and could have made differently, and each one changes what the system does.
+
+\section{The evidence: the law already describes the model this way}
+
+The documentation duty in Article 53(1)(a) of Regulation (EU) 2024/1689 already describes the object as the arrangement\idx{Arrangement}. The provider must draw up and keep up-to-date the technical documentation of the model, ``including its training and testing process and the results of its evaluation''. The training summary required by Article 53(1)(d) is the same move in a different register: a description of the content used for training, made public on a template supplied by the AI Office. In both instruments the object under the duty is not the parameter and not the interface. It is the arrangement that turns a parameter into a system that answers questions.
+
+The risk-management framework of the National Institute of Standards and Technology is built on the same structure, with measurement and documentation as its load-bearing functions (10.6028/NIST.AI.100-1).
+
+The exception to the documentation duty is instructive. The obligations in Article 53(1)(a) and (b) do not apply to models released under a free and open-source licence that allows access, usage, modification and distribution, and the exception is voided for models classified as carrying systemic risk. That classification turns on capability, evaluated by technical tools and benchmarks, and not on the form of distribution. So the law already divides the world by what can be measured in one place and by what is disclosed in another, and the gap between those two divisions is the subject of Chapter~\ref{ch:34}.
+
+And the physics of measurement says the same thing in a stronger form, which Chapter~\ref{ch:11} works through: there is no property of a system that holds independently of the arrangement in which it is measured. The context in which a machine-learning model is measured is the configuration it runs in. If the property is a property of the arrangement, then the arrangement is the object, and an audit that examines the model but not the configuration has examined the wrong thing.
+
+\section{The criterion}
+
+Let $c$ be a configuration, and let $h$ be the digest function, computed over a canonical serialisation so that two configurations differing in nothing but the order of their fields have the same digest. The criterion is a comparison of two digests together with a separate check that the artefact itself matches:
+\[ h(c_\text{audited}) = h(c_\text{deployed}). \]
+The equation says that the deployment is the audited configuration exactly when the two descriptions agree, and it says nothing else. The comparison is between descriptions of the system; the descriptions are what the audit is given.
+
+Four fields deserve a word each. The artefact digest covers the weights, the vocabulary, the labels and the metadata of the pipeline, canonicalised and hashed, so that a change in the vocabulary is a change in the artefact and not a change in a file name. The decision rule is the field most often left unrecorded and the one that changes the behaviour of the system most: a threshold, a tie-break, a refusal rule, an ordering of the classes. The scaffold is the surrounding machinery that turns a model's output into a system's output, and in a modern deployment it is where most of the untested behaviour lives. The protocol digest binds the configuration to the measurement it was audited under, so that a configuration cannot be audited under one arrangement and deployed under another without the two digests diverging.
+
+\section{Canonical forms, and what a byte-stable description requires}
+
+A digest is only as good as the description it digests, and descriptions have a freedom of their own. Two configurations that differ in nothing except the order in which their fields were written are the same configuration, and a digest taken over the written order would report a difference that is not there. The implementation therefore serialises the configuration canonically before hashing it: the fields are sorted, the separators are fixed, and what is hashed is a byte-stable string. The same discipline applies to the artefact, whose digest covers the weights, the vocabulary, the labels and the metadata of the pipeline rather than a file, so that saving a checkpoint under another name or in another order does not change its digest, and so that changing the vocabulary does. Canonicalisation is not tidiness. It is the condition under which a difference in the digest means a difference in the system.
+
+\section{What the criterion is for}
+
+Read as a duty, the criterion says something narrow and useful. The configuration a provider claims to have audited and the configuration the provider actually runs must be the same object, and the cheapest way to let somebody else check that is to publish the description and let the hash do the comparison. It does not say that the provider must publish the weights. It does not say that the configuration must be a good one. It says that the description of the deployment has to be a thing that can be compared, and that somebody other than the party who benefits from the answer has to make the comparison. The audit in the reference implementation runs that comparison by handing the gate two configurations and receiving a verdict.
+
+\section{What the criterion does not establish}
+
+A digest compares descriptions. It cannot tell whether a description is true of the thing being served, and the fact that the implementation stores the configuration digest in every log entry does not make the log a proof of what the provider runs; it makes the log internally consistent. Three things are outside the reach of the hash.
+
+The first is honesty. The description may be false, and only protocol attachment\idx{Protocol attachment}, the incident record, and the access regime\idx{Access regime} touch that; the hash is indifferent to it by construction, because a hash of a false description is as well-formed as a hash of a true one.
+
+The second is coverage. The configuration names the artefact, the decision rule, the scaffold and the protocol, and a change outside those four is invisible to it: a change in the serving stack, in the hardware, in the library that extracts features from a document before it reaches the model, in the traffic that arrives. The tuple is a model of the deployment, and a model can be wrong.
+
+The third is quality. The criterion establishes that the deployed system is the audited one. It says nothing about whether the audited one was a good choice, and a configuration that is faithfully reproduced can be a configuration that ought not to have been deployed at all.
+
+The second deserves an example, because it is the one that bites in practice. The scaffold field of the reference configuration is the empty string. In a real deployment it would name the code that extracts features from a request, formats the prompt, assembles the context, applies a policy and calls the model, and a change to any of that is a change to the system. None of it appears in the four fields unless somebody puts it there. This is why the criterion has to be read as a statement about a description, and why a duty of auditability has to specify what the description contains rather than trusting each provider to decide.
+
+\section{The status of the criterion in a closed regime}
+
+In the closed regime\idx{Closed regime} the configuration is not disclosed, and the criterion returns UNVERIFIABLE, with the note that the provider asserts what it runs and the auditor cannot check the assertion. This is the right status, and it is worth saying why the alternatives are wrong. It would be wrong to return FAIL, because nothing has been found against the model: the auditor has found that it is standing in the dark, and a finding about the auditor's position is not a finding about the model's behaviour. It would also be wrong to return PASS, because a provider's attestation is exactly the kind of self-description the standard this book defends refuses to accept. The status that remains says the true thing, which is that the question was not answered, and that the way to answer it is to arrange access rather than to ask again.
+
+\begin{keytakeaways}
+\item The audited object is the deployed configuration, made of the artefact, the decision rule, the scaffold and the protocol digest, and the test is the equality of the two digests.
+\item A changed decision rule alone is enough to fail the criterion, which is why the decision rule has to be part of the configuration at all.
+\item A provider who discloses its configuration has been audited; one who publishes a description of its configuration has not.
+\item The hash compares descriptions, so it cannot establish that the description is true, that it is complete, or that the arrangement it names was a good one.
+\end{keytakeaways}

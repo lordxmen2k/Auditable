@@ -1,0 +1,72 @@
+\chapter{How to be wrong about all of this}
+\label{ch:43}
+
+A book that argues for a standard should say how the standard could be the wrong one. This chapter sets out the ways the position of this book can fail, the evidence that would show each of them, and the one piece of evidence that would settle the whole thing against it. The failure modes are not hedges. They are the parts of the argument that are load-bearing in the other direction, and a reader who knows where they are can check the book against them.
+
+\section{The ritual failure}
+
+The first failure is that the criteria become paperwork. This is the commonest way an audit regime dies: not by being refused, but by being satisfied in a form that carries no information.
+
+The form the ritual takes is predictable, because the criteria tell the auditor what to ask for. A provider supplies a document describing the configuration\idx{Configuration}, and a hash of it, and the hash matches, so the second criterion passes. The provider supplies the protocol, and a reproduction\idx{Reproduction}, so the third passes. For the first criterion the provider supplies a group of transformations, which are applied, which is a small amount of work for a report that says the model is blind to them. The interesting question is who chooses the group, and the answer under a ritual regime is that the party being audited does. The enumeration is the auditor's choice in the design of the audit and the provider's choice in the practice of it, and nothing in the report distinguishes the two.
+
+The evidence that would show this failure is not a complaint about any particular provider. It is a pair of deployments that behave differently in ways that matter and produce the same report. If two systems that differ materially in their treatment of the description of an input can be given the same verdict by the same five criteria, then the criteria do not discriminate between the arrangements, and a report that does not discriminate is a certificate of nothing.
+
+\section{The third status collapses}
+
+The second failure is a failure of the reporting, and it has two directions, and both are likely.
+
+In one direction the unverifiable\idx{UNVERIFIABLE} status is read as a failure. A regulator that treats an unverifiable criterion as a failed one has re-imposed the distribution rule through the back door: a provider that will not open the model is excluded from a market for want of verifiability, and the outcome is the rule the book argued against, arrived at by a different route. The book's argument would then have been wrong in its conclusion while being right in its premises, which is the worst kind of wrong.
+
+In the other direction the unverifiable status is read as a pass. The status is dropped from the summary because it is inconvenient, the framework becomes a regime of self-reporting with extra steps, and the report's third status becomes a distinction nobody applies. This is the likelier of the two, because it is cheaper: nothing has to be arranged, no auditor has to be accredited, and no cost has to be paid. A regime that reports three statuses and enforces two has learned nothing from the third.
+
+\section{The behavioural test was enough}
+
+The third failure is the book's own, and it is the strongest one. Suppose that the safety-relevant behaviour of a model is determined by its observable behaviour under a fixed arrangement\idx{Arrangement}: that is, suppose that everything that matters can be seen from outside, and the internals add nothing that the outside can see. Then the frame-independence\idx{Frame-independence} criterion and the protocol criterion are the whole of the duty, and the insistence on examining the representation and on replaying the traffic is unjustified burden, imposed on providers at a cost that buys nothing.
+
+The book does not have an answer to this that is not an answer by assertion. It has two things. The first is that it never claimed the internals settle the safety question; it claimed the internals settle the question of what can be checked, which is a different question. The second is that the closed regime\idx{Closed regime} is where the difference shows: a behavioural test is available to anyone, while the representation and the record are available only under an arrangement that has to be negotiated, and priced. If the behavioural test were sufficient, the access regime\idx{Access regime} would not be needed, and Part~
+ef{ch:26} of this book would have nothing to recommend.
+
+\section{Access costs more than it returns}
+
+The fourth failure is the one the book has argued about at length and should be argued about here against itself. An auditor with access to a deployed model is an extraction risk, and the protections against it are part of the cost of the audit rather than an administrative detail of it. If the cost of the arrangement, counted honestly, exceeds what the audit is worth, then the recommendation is wrong: the closed regime with access is a worse arrangement than no arrangement at all, and the law should leave the question alone rather than answer it badly.
+
+\section{The physics was decoration}
+
+The fifth failure is the one this part of the book exists to make possible. If the five criteria can be derived without any reference to measurement, then the physics is decoration, the title of the book is false, and the derivations in Part~
+ef{ch:13} have borrowed an authority they did not need.
+
+The honest answer is that the book cannot rule this out by assertion, and that the criteria are derivations from principles rather than consequences of physics: the rule of derivation is that a criterion is a principle made into a test with a number in it, and the principles can be stated without a quantum system. What the physics supplies is a compact statement of those principles and a vocabulary in which the derivation reads in one line rather than four. Whether that is a substantive contribution or a notation is a question the reader is entitled to press, and the answer the book can give is not a rhetorical one: the principles can be checked against the experiments, and the experiments are the ones in the reference implementation and in the literature the book has read.
+
+\section{What would refute the position}
+
+Three findings would count against the book, and they are worth stating in the form they would take.
+
+The first is that the criteria do not discriminate. If two deployments that differ in ways a reader would call material can produce the same verdict under the same five criteria, then the criteria are not measuring what the book says they measure, and the whole scheme is decoration of a different kind.
+
+The second is that verifiability does not track the quality of a claim. The book's position is that a claim which cannot be checked is not a safety claim. If it turned out that the checkability of a provider's claims bore no relation to whether those claims were accurate or to whether the provider's arrangements were sound, then the axis would be the wrong one: the law would gain nothing by moving to it, and the book would have shifted the question without answering it.
+
+The third is that openness tracks checkability in practice. The book's argument is that the distribution form and the verifiability of a model are different questions, and that the law answers the second with a rule shaped by the first. If it were the case that released models were in fact, as a matter of practice, the arrangements whose claims outside parties can check, then the law's distribution-shaped rule would be a proxy for verifiability, the exception for free and open-source licences would be doing useful work, and the book's second axis would be unnecessary. This is a claim about the world and can be settled by measurement, which is the kind of claim the book is about.
+
+\section{What would make the book right}
+
+The same discipline requires the findings that would support the position, because a book that states only the evidence against itself is not being even-handed, it is being clever.
+
+Three measurements would support it. The first is that the published numbers of a model are reproducible by an independent party when the arrangement is published and not reproducible when it is withheld, across a set of deployments chosen without regard to their authors' practices. That is a single experiment, and it is the experiment the book's thesis predicts.
+
+The second is that the cost of the access arrangement is small beside the cost of the defects an audit would have found: the price of an accredited auditor reading a deployed configuration, against the price of a deployment whose configuration was never examined. This is a comparison of amounts, and the amounts are knowable to the parties involved and unknown to everybody else, which is why the field scan of the audit ecosystem found the question of who audits the auditors unresolved (10.1145/3531146.3533213).
+
+The third is that the criteria discriminate, and that the differences they find are differences that matter: that two deployments given different verdicts really are different in ways a reader would agree are material.
+
+None of these measurements says that an audited model is safer than an unaudited one. The book is not betting on safety. It is betting on checkability: that the claim a provider makes about its model is worth what the arrangement under which somebody else could have refused it is worth. A model can be audited and be dangerous, and a model can be unaudited and be harmless; what the audit changes is the standing of the claim, which is the thing the law is in a position to regulate.
+\section{The limit of this chapter}
+
+Listing the ways to be wrong is not the same as surviving them, and the book cannot settle any of these by argument. Each of them is settled by evidence that does not exist yet: the discrimination of the criteria over a set of real deployments, the relation between checkability and accuracy, the relation between release form and what an outside party can check. The reference implementation demonstrates that the gates have teeth against the defects they exist for; it does not show that the gates matter in practice, and nothing in this chapter claims that it does.
+
+What the chapter does show is that the position is falsifiable in a specific way, and that its failure modes are named rather than avoided. A reader who wants to know what would have to be true for this book to be wrong now has the list.
+
+\begin{keytakeaways}
+\item The criteria can fail by becoming paperwork, and the evidence of that failure is two systems that differ and report the same.
+\item The third status can collapse into a pass or a failure, and either collapse produces a regime the book argues against.
+\item The behavioural test may be sufficient, in which case the access regime and the internal criteria are unjustified burden.
+\item The position is falsifiable, and the three findings that would refute it are stated in advance.
+\end{keytakeaways}

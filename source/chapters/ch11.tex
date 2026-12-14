@@ -1,0 +1,71 @@
+\chapter{Contextuality}
+
+\label{ch:11}
+
+\section{The property that travels}
+
+A provider publishes an accuracy. A reader notes it, and if the reader is careful the reader also notes which checkpoint, which harness and which evaluation set the number belongs to. Most readers are not careful, and the number travels: it is quoted in a paper, compared with a number from another model, and repeated as a property of the thing it was measured on. The comparison it enters is between two properties, and the properties were never properties of anything on their own.
+
+The quantum-mechanical version of this point is the contextuality principle: the value attributed to a quantity is the value of that quantity measured in a particular arrangement\idx{Arrangement}, and there is no value of the quantity that is independent of every arrangement. The principle is what the Born rule\idx{Born rule} already implies when it is read strictly, since the amplitude of an outcome is a function of the operator that measures it (10.1007/BF01397477), and it is stronger than the Born rule because it says that the arrangement cannot be removed by an argument. The book takes the principle as a working premise rather than as a theorem to be proved, because what it needs is the consequence: an audit that names no arrangement has nothing to compare.
+
+The consequence for the law is that the object a duty attaches to cannot be a model. It has to be a configuration\idx{Configuration}, because the configuration is where the property is exercised and where a check can be made.
+
+The difference between the two objects is not a subtlety. A model that refuses to answer below a confidence of $0.4$ and the same model with the refusal removed have identical weights, identical vocabulary and identical behaviour on every input they both answer. They differ in the set of inputs on which the system produces an output at all, and that set is a large part of what a user experiences. If the audited configuration is the one without the refusal and the deployed one has it, then the audited system and the deployed system are different systems, and no benchmark run against the deployed one would show it.
+
+
+\section{Contextuality in the register of law}
+
+The Union's law already describes models this way, in the administrative register of documentation rather than in the vocabulary of physics. A general-purpose model is known through its technical documentation, which must include its training and testing process and its evaluation results (Regulation (EU) 2024/1689, Article 53(1)(a)), and through a publicly available summary of the content used for training it (Article 53(1)(d)). For high-risk systems the technical documentation must be drawn up before the system is placed on the market or put into service and must be kept up to date (Article 11(1)), and the system must be technically able to record the events of its own operation over its lifetime (Article 12(1)).
+
+The most explicit statement of the principle in the whole instrument is a delegated-act power rather than an obligation. Article 53(5) empowers the Commission to ``detail measurement and calculation methodologies with a view to allowing for comparable and verifiable documentation''. The formula is worth reading closely, because it names the two properties the book is arguing for. Documentation that is comparable is documentation that states its arrangement, so that two results can be set against each other. Documentation that is verifiable is documentation that another party can check, which is a stronger requirement than comparability and is the one the criterion in Chapter~\ref{ch:08} turns on.
+
+What the instrument does not contain is a duty of reproduction\idx{Reproduction}. The documentation is to be comparable and verifiable, but the text nowhere requires that a second party recompute a published number from the artefact and the protocol and be able to show that it comes out the same. That is the gap the criteria close, and it is a gap in the middle of an instrument that is otherwise in good order.
+
+
+Nothing in the law claims that a model has no properties. The claim is narrower: the properties the law asks for are always properties of an arrangement, and the arrangement is always named. The risk-management framework of the National Institute of Standards and Technology is built the same way, with measurement and documentation in place of an assertion of acceptability (10.6028/NIST.AI.100-1), and the book adds nothing to that structure. It adds the observation that a duty to describe an arrangement is not yet a duty to produce one that somebody else can check.
+
+\section{The deployed object is a hash}
+
+The reference implementation makes the observation mechanical. A configuration is a small record with four fields, and two of them are the digests of the two objects the audit compares:
+
+\[ \text{configuration} = (\text{artefact},\text{ rule},\text{ scaffold},\text{ protocol}) \]
+
+The artefact is the weights, the vocabulary, the labels and the description of the pipeline; the protocol is the arrangement the numbers were produced under; the rule is the decision rule in force, such as an argmax or an argmax with a threshold; and the scaffold is whatever surrounds the model in the deployment, which may be nothing. Two configurations are the same configuration when their digests agree, and that is the whole of the test. In the reference run the artefact digest begins $f90e123f66b8$, the protocol digest begins $61389cef84f2$, and the digest of the deployment configuration begins $11854a47e81d$.
+
+The criterion that checks this is the configuration-fidelity gate, and it has three outcomes that a reader should keep apart. When the audited configuration and the deployed configuration are both available and their digests agree, and the artefact itself matches, the criterion passes. When they are both available and they disagree, the criterion fails, and the report prints both digests so that the disagreement can be seen rather than argued about. When the configuration has not been disclosed, the criterion is unverifiable\idx{UNVERIFIABLE}, and the reason it gives is that the configuration was not disclosed, so that the auditor holds the provider's account of what it runs and has nothing against which to check it.
+
+That third outcome is the one the existing language of audit does not have, and it is not a softer version of failure. A failed criterion is a finding about a model, and it is the kind of finding that a provider can act on by changing the model. An unverifiable criterion is a finding about the access, and the remedy is not to change the model but to arrange for somebody else to see. The reference implementation shows the difference in one line: a change of the decision rule, from a plain argmax to an argmax with a threshold, is caught as a failure, while the same comparison against a configuration that was never disclosed is unverifiable. The first is a defect in a deployment. The second is a fact about the regime.
+
+\section{What the hash does not establish}
+
+Three things follow from the hash, and it is worth being exact about each of them.
+
+The first is that the hash is a strong claim about a configuration and a weak claim about a running system. Two configurations are the same when their digests agree, and this is true regardless of what either is used for. But a provider that publishes a digest has published a claim, and a claim is not a proof that the endpoint honours it. The sealed endpoint in the reference implementation is given no configuration at all, precisely so that the criterion reports what an outside party can actually establish; making the endpoint honour a published digest is a matter of attestation and of access, and it is the subject of Part V.
+
+The second is that the hash says nothing about fitness. A configuration can be perfectly identifiable and perfectly unsuitable, and a criterion that reports the digest of the configuration has not reported anything about the purpose the configuration is put to.
+
+The third is that the comparison is only as good as the description of the object being compared. If two parties hash different things, the digests differ for a reason that has nothing to do with the deployment, and the criterion will report a failure that is an artefact of the comparison. This is why the configuration is a named record with named fields rather than a digest of whatever the provider happens to hand over.
+
+There is a cost consideration here that the rest of the book returns to. A configuration digest is a small object, and it is a cheap way for a provider to say what it runs, but it says so by assertion: the digest is computed by the party that holds the artefact. An auditor who receives a digest has been given a claim with a checksum on it, and the checksum protects the claim from being altered rather than from being false. Turning the claim into evidence requires either the artefact, so that the auditor can compute the digest for itself, or an arrangement in which the running system proves the claim, and the price of those two things is the subject of Part V.
+
+
+\section{The claim that can be false}
+
+The claim the chapter rests on is this: a deployment can differ from the artefact that was audited without the difference being visible in the behaviour an outside party can observe, and the difference is nevertheless detectable by comparing the configuration that was audited with the configuration in force. If the claim is right, then a provider who deploys the audited weights under an unaudited rule, or with a scaffold that changes the output, has produced a system that no behavioural test could catch and that a configuration check will.
+
+The reference implementation tries to refute it on every run, and the test is the one that matters: take the configuration that was audited, change the decision rule, and the criterion must fail. The answer is in the report, and the answer is that it does fail.
+
+What the claim does not settle is who is allowed to make the comparison. The configuration is the object, and the object has to be reachable, and reachability is a question of cost, of protection and of law rather than of physics. The next chapter takes up the framing that fits, and the chapter after it returns to the first of the criteria with the question of what a behavioural test can and cannot reach.
+
+\begin{keytakeaways}
+
+\item The value of a quantity belongs to the arrangement it was measured in, so the object a duty attaches to is a configuration and not a model.
+
+\item The law already describes models through their process, their evaluation and their documentation, and asks for documentation that is comparable and verifiable.
+
+\item A configuration is a small record of named fields, and two configurations are the same when their digests agree.
+
+\item A failed criterion is a finding about a model and an unverifiable one is a finding about the access, and the two are not the same kind of news.
+
+\end{keytakeaways}
+

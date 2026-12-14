@@ -1,0 +1,62 @@
+\part{The Question}
+\chapter{The question, stated exactly}
+\label{ch:01}
+
+\section{Two axes}
+
+Every rule that governs a machine-learning model has an object, and two things about a model are available to be that object. They vary independently of one another.
+
+The first is the form in which the model reaches the party it serves: a set of weights under a licence that permits them to be copied and run, or an endpoint behind a contract that permits them to be called. The second is whether the claims made about the model can be checked by somebody other than the party making them.
+
+The distance between these two is larger than it looks, and the two extreme cases are worth stating before going further. A released model whose numbers travel without the arrangement\idx{Arrangement} that produced them is closed in the second sense: the weights are on the table and the claims are still assertions, and no amount of downloading will turn them into anything else. A hosted model whose provider publishes the arrangement, discloses the configuration\idx{Configuration}, and lets a third party recompute the numbers is open in it, whatever the endpoint is, and a reader who thinks this must be a contradiction has taken the two axes for one.
+
+Distribution form is visible from outside. Verifiability is a property of what has been made checkable, and it is the only one of the two that a provider can change by acting. A provider cannot change $d(m)$ by doing anything except release or not release, and every provider has already made that decision. A provider can change $v(m)$ on any day of the week, by publishing a protocol, by disclosing a configuration, by keeping a record, or by admitting somebody to look.
+
+Let $d(m)$ be the distribution form of a model $m$ and $v(m)$ its verifiability. A rule assigns duties, so it is a function of models, and the question this book asks is what that function is a function of:
+
+\[ R(m) = F\bigl(v(m)\bigr) \qquad \text{or, instead,} \qquad R(m) = G\bigl(d(m)\bigr). \]
+
+The difference is not cosmetic, and it shows up in what a rule can do when it is breached. A rule written on $v$ can be satisfied by an act and can be breached by an act, and a breach is something a party can put right. A rule written on $d$ sorts the field into two piles and then says about neither of them anything that could be checked. There is no test for a licence. A rule on $d$ is therefore a piece of classification, and classification is the beginning of an enquiry rather than the end of one: it tells a regulator where to look, and it does not tell her what to find when she gets there.
+
+Two other axes are available, and the law uses one of them. A model can be placed by its capability, and a model can be placed by the sector in which it is used. Capability is the axis the classification of general-purpose models with systemic risk uses, and it is the right axis for a risk-based tier, because capability is a property of the model. It is the wrong axis for a duty about checking, because the capability of a model and the checkability of the claims made about it are not the same quantity. A high-capability model behind a wall of assertions and a low-capability model that publishes its protocol and its record sit in the same place on the first axis and in different places on the second, and a duty written on the first axis would treat them alike.
+
+\section{What the exception removes}
+
+The Union's law is explicit, and the exception is worth reading before the obligations.
+
+Article 53(1) of Regulation (EU) 2024/1689 requires providers of general-purpose AI models to ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation'', and to ``draw up and make publicly available a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office''. Paragraph 3 adds that providers ``shall cooperate as necessary with the Commission and the national competent authorities in the exercise of their competences and powers''. Paragraph 2 then removes the first two of the paragraph 1 duties for models ``released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model''.
+
+Two things follow from that sentence and they pull in different directions. The first is that the duty turns on a licence and on disclosure. The second is that the exception is voided by classification: ``This exception shall not apply to general-purpose AI models with systemic risks.'' The classification that voids it is made on capability, not on openness, because a general-purpose model carries systemic risk when it ``has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks'' (Article 51(1)(a)).
+
+So the Act's own rule of classification is already written against what a model can do and how well it can be measured. The exception is written against how it is distributed. The two sit side by side in one article, and the second is the one that removes obligations.
+
+It is worth being precise about what the exception removes, because the point is not only that the law has two axes. The duties the exception removes are the duties about the arrangement: the technical documentation of the training and testing process and the results of the evaluation, and the documentation that would let a downstream provider understand the capabilities and limitations of the model. Those are the two pieces that describe what was done rather than what was built. The duty to publish a training-content summary survives, because the exception names only the duties in points (a) and (b). The result is an arrangement in which the obligation that survives for an open model is about its data, and the obligations that do not survive are about its evaluation.
+
+That combination has a history in the field's own literature, and the history is not about disclosure. The reproducibility programme at the conference where most of this work is published treats the arrangement as part of the finding: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206). The reporting instruments that followed made the same move about the object rather than the artefact. A model card (10.1145/3287560.3287596) describes a model together with the conditions under which it was measured; a datasheet (10.1145/3458723) describes a dataset together with the conditions under which it was collected. Neither asks whether the weights were released. Both ask what arrangement produced the number.
+
+\section{The axis this book takes}
+
+The book takes the second axis. The rules that govern a machine-learning model should be written against whether the model can be audited at all.
+
+This is not a proposal to repeal the exception in Article 53(2), and the book does not argue that the Act is mistaken. The Act classifies on capability and exempts on distribution, and that combination is coherent as a statement about regulatory exposure. The book's claim is narrower and, it holds, more useful. If openness is not a risk signal, then the difference the exception makes is a difference in who can check. A rule written against the first question cannot be administered against the second, whatever the legislature intended, and administration is where a duty either works or does not.
+
+Three consequences follow, and the rest of the book is about them.
+
+The first is that the criteria do not change with the regime. A model that is blind to the redundancies in the description of its input is blind to them whether the weights are on a disk or behind an endpoint, and the test for that blindness is the same test in both cases. The second is that what differs between the regimes is the cost of the audit and not its content. A released model can be audited by anybody who downloads it, at the cost of one download; a hosted model can be audited by an accredited auditor working inside an arrangement that protects both sides, at a cost that has to be named and paid for. The third is that a rule is only as good as its remedy, and the remedy has to be specified on the same axis as the rule. If a criterion comes back unverifiable\idx{UNVERIFIABLE}, the remedy is to supply the arrangement that would let somebody look, and that remedy is available to a provider in either regime. If the rule is written on the distribution form, the only remedy available is a finding about the licence, and a finding about the licence does not make a claim checkable.
+
+The last of those consequences is the one that makes the choice of axis more than a matter of tidiness. A rule written against verifiability produces a report, and a report is something a regulator can read, a provider can contest, and a court can enforce. A rule written against distribution form produces a category, and a category has no dispute procedure attached to it.
+
+\section{The limit of the claim}
+
+Two limits on this chapter, stated here so that they are not read later as disclaimers.
+
+The first is that the book makes no claim about safety. It does not say that a released model is safe, and it does not say that a hosted model is dangerous. Those are claims about different objects, resting on evidence this book does not gather. The subject is narrower: what can be checked about a model, and what the check costs. A reader who wants to know which kind of model is safer will not find it here, and the reason is not modesty but scope: the evidence that would answer that question is not the evidence this book collects.
+
+The second is that the choice of axis does not settle the content of the rule. Writing a rule against verifiability says what the rule must be about; it does not yet say what the rule requires of anybody. That is a separate question, and Part III answers it by deriving five criteria from the structure of measurement. The derivation is in Chapter~\ref{ch:07}, the criteria themselves are in Chapter~\ref{ch:13}, and the plan of the book is in Chapter~\ref{ch:06}.
+
+\begin{keytakeaways}
+\item The rules that govern a model can be written against two independent things: its distribution form, and whether its claims can be checked by somebody outside the provider.
+\item The Union's own classification of general-purpose models with systemic risk turns on capability, while the exception that removes the documentation duties turns on distribution.
+\item A rule written against verifiability can be satisfied by an act and produces a report, whereas a rule written against distribution form sorts the field into two piles and has no remedy attached to it.
+\item What the distribution form changes is the cost of the audit, not the content of the criteria that apply to both.
+\end{keytakeaways}

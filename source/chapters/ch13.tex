@@ -1,0 +1,75 @@
+\part{The Five Criteria}
+\chapter{From principle to criterion}
+\label{ch:13}
+
+The word audit has been made to carry more weight than any word can carry. It appears in the titles of frameworks, in the names of standards, and in the obligations that providers of large models accept. It is used as though it named a property of a thing: as though one could inspect a model and find it auditable, in the way one finds that a bridge is load-bearing. Nothing about the word carries a number, a threshold, or an arrangement\idx{Arrangement}. The same word would describe a provider that has published its weights, its training data and its evaluation harness, and a provider that has published a sentence in which it promises to answer such questions in future. In the vocabulary in use, both are auditable.
+
+That is not only a gap in vocabulary. It is a gap in method, and the method has already been measured. The field knows how far its published numbers move when the arrangement that produced them is not fixed.
+
+\section{Evidence: the law already asks for the arrangement}
+
+The general-purpose obligations of Regulation (EU) 2024/1689 are addressed to the provider, and they describe the model through its documentation. Article 53(1)(a) requires the provider to ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation''. Article 53(1)(d) requires a publicly available account of the training content, drawn up ``according to a template provided by the AI Office''.
+
+Two things are worth noticing about those duties. The first is that the law has already chosen the axis this book argues for. The object of the duty is not the weights and not the interface. It is the documentation of the training, the testing and the evaluation of the model. The regulation does not ask whether a model was released or hosted; it asks what a provider can show.
+
+The second is that a documentation duty is not yet a measurement. A document is an arrangement of claims. A measurement is a claim about a thing, together with the arrangement under which the claim was made and a way for somebody else to repeat it. The difference between the two is the business of this book, and the law currently has no word for it: what is asked for is a record, and what an audit needs is a number that somebody outside the provider can reproduce\idx{Reproduction}.
+
+The research community made the same move, and made it earlier. The model card (10.1145/3287560.3287596) and the datasheet (10.1145/3458723) are instruments for fixing the arrangement before a number is reported: the split, the population, the metric, the conditions. The reproducibility programme in machine learning put a number on what happens when the arrangement is not fixed, and its finding is the measure of the problem: ``Reproducibility, that is obtaining similar results as presented in a paper or talk, using the same code and data (when available), is a necessary step to verify the reliability of research findings'' (arXiv:2003.12206).
+
+\section{The rule of derivation}
+
+A criterion is a principle that has been made into a test with a number in it. That is narrower than a checklist of desiderata, and the difference is the difference between a rule and a wish. Three conditions separate the two.
+
+The first condition is that the principle must be about the structure of measurement and not about the form in which a model is distributed. A principle that says a released model is safer than a hosted service cannot produce a criterion, because the quantity it would need to compare does not exist: there is no instrument that reports safety, and the two objects it names differ in every respect except the one it names. A principle that says a number without its arrangement is not a fact about anything does produce a criterion, because the arrangement can be written down, hashed, and compared, and the comparison returns a verdict.
+
+The second condition is that the principle must identify a redundancy or a quantity that is either forbidden or required. If nothing in the description of the system can change the answer, there is nothing to test. The redundancies in the description of an input are one kind; the configuration\idx{Configuration} that has to be held fixed is another; the arrangement that has to travel with a number is a third; the geometry of a representation contains quantities that ought to be large; and the sequence of decisions a system makes is a thing that can be kept.
+
+The third condition is that the criterion must end in a number and a verdict. A criterion that ends in an adjective has not been derived. A criterion that ends in a number with no threshold has not been finished.
+
+So a criterion is a function from an audited object to a verdict, and its shape is
+\[ c(X) = \bigl( q(X),\, t,\, s \bigr) \]
+where $X$ is the object audited, which may be an artefact, a deployed configuration, a log, or nothing more than the behaviour of an endpoint; $q(X)$ is the quantity computed from $X$; $t$ is the threshold; and $s$ is the status. The equation says something that could be false: every criterion in this book takes an object, computes one number against one threshold, and returns a verdict, and the object is named rather than assumed. A criterion that had to guess what it was auditing would be a criterion that could be passed by an artefact chosen to suit it.
+
+\section{The five criteria and what each one measures}
+
+The five criteria of this part fall out of the rule, and Figure~\ref{fig:criteria_sources} sets them against the principles they come from.
+
+Frame-independence, the first, comes from gauge freedom. A gauge freedom is a way of describing the same thing twice, and the physical quantities are the ones that do not change between the descriptions. What the criterion measures is whether the output of a system depends on a redundancy in the description of its input. The principle behind it is drawn from the behaviour of the systems being audited rather than from the structure of measurement, and it is the one criterion that can be satisfied by a provider who discloses nothing at all.
+
+Configuration fidelity, the second, comes from contextuality: no property of a system holds independently of the arrangement in which it is measured. What the criterion measures is whether the deployment is the configuration that was audited, which is a comparison of descriptions of the system rather than an examination of the system.
+
+Protocol attachment, the third, comes from the probability interpretation, and it is the strictest of the five. A number is a statement about a preparation and a measurement, and it means nothing outside the two of them. What the criterion measures is whether every published number carries the arrangement that produced it, and whether an independent party can reproduce it from the artefact and that arrangement.
+
+Interference, the fourth, comes from the analysis of overcomplete coding in neural networks, in which many concepts are packed into few directions and the geometry of the packing is where fragility lives. What the criterion measures is that geometry: the interference between features that ought to be distinct, the distance from the decision boundary\idx{Decision boundary}, and the smallest edit that changes a prediction. Like frame-independence\idx{Frame-independence}, it is derived from the behaviour of the systems being audited.
+
+The incident record\idx{Incident record}, the fifth, comes from the one thing measurement does that nothing else does. Every measurement leaves a record, and a measurement that leaves nothing behind cannot be examined by anybody afterwards. What the criterion measures is whether the sequence of decisions was kept, whether it accounts for every request, and whether every entry in it replays against the model it describes.
+
+Three of the five therefore come from the structure of measurement, and two come from the behaviour of the systems being audited. That split is the honest shape of the argument, and it has a consequence worth stating before the criteria are used: the three that come from the structure of measurement cannot be satisfied by a description. A provider who publishes a page of assurances has satisfied none of them, and a provider who publishes everything except the arrangements that let somebody else check has satisfied none of them either.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_criteria_sources.pdf}
+\caption{Each of the five criteria against the principle it is derived from. Three of the five come from the structure of measurement; two come from the behaviour of the systems being audited.}
+\label{fig:criteria_sources}
+\end{figure}
+
+\section{Three statuses, and the one that carries the argument}
+
+The gate that implements these criteria reports three statuses: PASS\idx{PASS}, FAIL\idx{FAIL}, and UNVERIFIABLE\idx{UNVERIFIABLE}. The third is the one that carries the argument, and it is the one the existing language of audit does not have.
+
+The reason it is missing is structural rather than careless. In a regime where the provider supplies the description, the auditor can always obtain a number: the provider's. An absence of evidence and an evidence of absence then look the same from inside the audit, and a legal instrument that treats the provider's description as the object of the duty has no way to say that nothing was found because nothing could be reached. The reference implementation has three branches for this reason. Each criterion takes the audited object, and returns UNVERIFIABLE when the object is not available, FAIL when the object is available and the number is bad, and PASS when the object is available and the number is good.
+
+The distinction between the second and the third is the distinction between a finding about the model and a finding about the audit. A FAIL says that a property was measured and is absent. An UNVERIFIABLE says that a property was not measured, because the thing that would have to be measured was not reachable. The second is a result about the system; the third is a result about the position of the auditor, and it can be discharged by arranging access rather than by changing the model.
+
+\section{The limit of the claim}
+
+What the derivation does not establish is that these are the right five criteria. It establishes that each of the five follows from a stated principle, and it makes the principles visible, which is a way of making them attackable. The principle underneath the three measurement-derived criteria is that auditability is a property of the arrangement and not of the form of distribution. If that principle is wrong, then the five criteria are the wrong five, and the fact that they were derived rather than chosen does not rescue them; what derivation buys is that the assumption can be named and argued about, which is more than a list of good intentions buys.
+
+Nor does the derivation establish that the criteria are satisfiable, or that they are satisfiable at a price anybody will pay. Only one of the five can be satisfied by a provider who discloses nothing beyond an endpoint, and the reason is structural rather than generous: frame-independence is a test of behaviour, and behaviour is reachable through the interface the provider must provide. The other four return UNVERIFIABLE, and an UNVERIFIABLE is not a mild form of FAIL, since it is a statement about the audit rather than about the model. A regime that required these five criteria would not be satisfied by a provider who publishes assurances, and it would not be satisfied either by a provider who publishes everything except the arrangements that would let somebody else check.
+
+\begin{keytakeaways}
+\item A criterion is a principle made into a test with a number in it: an audited object, one quantity, one threshold, one verdict.
+\item Three of the five criteria come from the structure of measurement and two from the behaviour of the systems being audited, and the figure sets each against its principle.
+\item UNVERIFIABLE is not a mild FAIL: it is a finding about the audit rather than about the model, and it can be discharged by arranging access.
+\item The derivation shows that the five follow from a stated principle; it does not show that the principle is right, and the assumption remains open to argument.
+\end{keytakeaways}

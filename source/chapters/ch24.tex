@@ -1,0 +1,59 @@
+\chapter{The incident record and its replay}
+\label{ch:24}
+
+A deployment that answers questions and keeps no record has not made a measurement; it has made a series of unrepeated events. The fifth criterion is the one the rest of the book has been building towards, and it is the only one that asks about a sequence rather than a state. A configuration can be audited against a configuration, a protocol against a protocol, a representation against a representation; what an incident record asks is whether the deployment can say what it did, in order, and whether it can be made to do it again. Chapter~\ref{ch:18} states the criterion in its own terms; this chapter is about what it takes to pass it.
+
+The reference implementation makes the distinction between measurement and event by giving the deployment two kinds of request. An auditor's query is answered and not recorded, because an auditor's probing is not traffic and should not be mixed with it. A user's request is served and recorded, and the entry that goes into the log holds the number of the request, a digest of the text, the decision, the confidence rounded to six decimal places, and a digest of the configuration\idx{Configuration} that was in force.
+
+That last field is the one that makes the record more than a diary. A record of decisions, read on its own, says what the system said and nothing about what it was saying it with. The digest of the configuration turns each entry into a statement about a particular artefact, a particular decision rule and a particular scaffold at a particular moment, and the set of digests in a log is the deployment's own history, written by the deployment.
+
+\section{What the record is made of}
+
+The entry has five fields and each of them is doing a job the others cannot.
+
+The request number orders the entries and makes a gap visible: a record whose numbers run 1, 2, 3 and 5 has lost something even if the count matches. The digest of the text identifies the request without carrying it, and the deployment keeps the text itself in a store keyed by that digest, which is what makes a replay possible at all. A deployment that kept only the digests would have a record that could be checked for internal consistency and could not be replayed. The decision is the thing the record is for. The confidence, rounded to six decimal places, is the number a threshold would act on, and the rounding is a decision about how much of the record is a record of the measurement and how much is a record of a file format. The digest of the configuration ties the entry to the artefact, the decision rule and the scaffold that were in force when the request was served.
+
+\section{Completeness}
+
+The first test is arithmetic and it is not a formality. A record of the deployment's decisions is complete when it holds one entry for every request the deployment served, and the audit compares the two counts. The reference run serves four requests and produces four entries, and the criterion reports the record as complete.
+
+The test is worth stating in this form because the alternative is worse than no test. A provider that records one request in ten has a record, and a reader who has been given a file of decisions has no way of telling a sample from a census. The count of the requests served is the denominator, and it is a number the deployment holds and the auditor does not, which is the reason the completeness test is a question about the deployment rather than about the file. The count is of the requests the deployment served, and the auditor's own queries are not among them, so an audit does not dilute the denominator it is about to check.
+
+\section{Fidelity}
+
+The second test is the replay. For each entry the audit takes the text of the request, puts it back through the model, and compares the decision that comes out with the decision the entry records. The reference run has zero mismatches across four entries. The test is given teeth by the reference implementation's own self-test, which alters the decision recorded for one entry and watches the criterion fail: the replay of that entry produces the decision the model actually makes, the two disagree, and the criterion reports a failure with the entry named.
+
+Fidelity is not the same as consistency. An account of a deployment can be internally consistent and still be wrong about the deployment, and the criterion is not satisfied by the first without the second. The test for the second is the replay, and the replay is what makes the criterion more than a review of a file. There is also a limit inside the test itself: the replay compares the decision and not the confidence. A record whose confidence was written with too many decimal places, or with too few, passes the fidelity test, because the decision reproduces and the number beside it is not examined.
+
+Together the two tests establish what an incident record\idx{Incident record} is for. It is the only part of the audit that examines the deployed configuration rather than the artefact, because each entry carries a digest of the configuration in force, so a change of configuration between two requests is visible in the record and not in the weights. The replay of an entry also tests the decision rule together with the model, at the moment of the decision, which an audit of the artefact alone cannot do: the artefact can be perfect and the deployment can still be running it with a different rule.
+
+\section{The self-reported record}
+
+In the regime where the system is closed, the provider supplies its own account of its own traffic. The reference implementation builds such an account to see what the criterion does with it: six entries, one for each of the six requests the endpoint served, each with a request number and a decision, and each marked as the provider's own report. The account is complete by the test above. It is internally consistent. And the criterion reports it as unverifiable\idx{UNVERIFIABLE}, neither as a pass nor as a failure.
+
+The reason is that there is nothing to check it against. An auditor can send the same document to the endpoint and receive a decision, and can then compare that decision with the one in the provider's account; but the model behind the endpoint is not reachable, so the provider's entry cannot be replayed, and a record that is complete and consistent with itself is exactly what a provider that wanted to look compliant would produce. The distinction the criterion draws is the distinction the whole book draws: a provider's own account of its own measurement is a description of a measurement, and the law's existing language treats such an account as evidence.
+
+The reference implementation was checked to see what this costs, and the answer is that it costs the detection of an account that is wrong. The self-reported account marks all six of the served requests as orbital, and two of the six requests the endpoint served were about cooking; had the auditor had the model and the text of the requests, the replay would have failed on two entries and the criterion would have named them. Without them the criterion cannot tell, and it reports the account as unverifiable rather than as a failure. That is the conservatism of the third status, and it has a price: a wrong account is not caught, it is merely not vouched for.
+
+This is the third status in action. The criterion does not report FAIL\idx{FAIL}, because nothing has been shown to be wrong; it does not report PASS\idx{PASS}, because nothing has been shown to be right; it reports that the question cannot be answered from outside.
+
+What an auditor can do without the model is narrower than it first appears. The endpoint answers a query and the answer is not recorded, so the two streams the auditor holds, the questions it asked and the account the provider supplied, are not joined by the implementation at all, and the comparison of a provider's account with the behaviour of the system is left to the reader rather than to the criterion.
+
+\section{What the record does not establish}
+
+Four limits, and the first of them is the sharpest.
+
+The record establishes what the deployment did for the requests it recorded. It says nothing about the requests it did not record, and the completeness test cannot repair that, because the count it is checked against is the provider's own count. A deployment that serves a hundred requests and records four of them, and reports that it served four, passes the completeness test on its own terms.
+
+The replay establishes fidelity of the record, not adequacy of the system. A record that is complete and replays perfectly documents a deployment that made the decisions it says it made, and the decisions themselves may be wrong, biased, or harmful, which is a different audit with different criteria.
+
+The record covers a period and nothing else. A deployment that changed its configuration and changed it back would leave entries with two digests, and the record would show it; the criterion counts the mismatches and does not interpret the digests, so a change of configuration between two requests is visible in the file and absent from the verdict. An audit that wanted to catch it would have to compare the digest in each entry with the digest in the configuration that was audited.
+
+And the replay needs the text. An entry that carries a decision and a digest but not the input cannot be replayed at all, and a provider that holds the traffic but not the payloads has a record of the shape the criterion requires and none of the content. The access regime\idx{Access regime} later in this book has to price this: a record that can be replayed is a record whose inputs somebody else may see, and the protection of the people who wrote those inputs is part of the cost of the audit rather than an objection to it.
+
+\begin{keytakeaways}
+\item The incident record is tested for completeness against the count of requests served and for fidelity by replaying every entry against the model, and the reference run has four entries, four requests and zero mismatches.
+\item Each entry carries a digest of the configuration in force, so the record is the only part of the audit that examines the deployment rather than the artefact.
+\item A provider's own account of its own traffic is reported as unverifiable, not as a pass and not as a failure, because there is nothing outside the provider to check it against.
+\item The record proves what the deployment did for the requests it recorded, and a replay needs the input text, so the protection of that text is part of the cost of the audit.
+\end{keytakeaways}

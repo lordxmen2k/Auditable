@@ -1,0 +1,59 @@
+\chapter{The open and closed frame, and what it gets wrong}
+\label{ch:02}
+
+\section{The frame}
+
+The field has a way of dividing itself, and the division is nearly always drawn along the first of the two axes. A model is open or closed. Open means the weights are released and anybody can download them; closed means the model is served behind an endpoint and the weights stay with the provider.
+
+The frame is popular for good reasons and it should be credited with them. It is binary, which is a virtue in any instrument that has to be applied by many people to many cases. It is legible to a regulator, who can see at a glance which side of a line a model is on. It maps onto how the industry is organised, onto what a licence can and cannot do, and onto the question a procurement officer actually has to answer, which is whether the thing can be run on hardware the organisation controls. And it maps onto the criminal law, which is where a rule about release ends up when a rule about release is written: an act of release has a date, a licence and a recipient, and each of those can be proved.
+
+What the frame is actually about is access to an artefact. It says who holds the weights. It does not say what has been made checkable, and the two come apart in ways that matter.
+
+\section{Three faults in the frame}
+
+The first fault is that the frame is a description and not a criterion. A criterion has to say what must be true and how a party would learn whether it is. ``Open'' says neither. Two releases of the same weights can differ by an order of magnitude in how much can be checked about them. One publishes the evaluation protocol, the split, the seeds and the training-content summary; the other publishes a single figure for accuracy on a leaderboard and nothing else that would let a third party recompute it. Both are open under the frame. Under the second axis they are different objects, and the difference is not a matter of degree: in one case a party outside the provider can reproduce\idx{Reproduction} the number, and in the other it cannot. The instruments the field invented for reporting are evidence of the same gap. A model card and a datasheet exist because the artefacts do not answer the question. They were built to carry the arrangement\idx{Arrangement} along with the claim, and the reason they are widely used while the frame is not is that the frame cannot be built into a release: a licence says what the recipient may do, and it says nothing at all about what the releaser did.
+
+The second fault is that the frame has two categories and the arrangements have three. A reference implementation accompanies this book, and it runs the same five criteria against three deployment regimes: the released artefact together with its protocol; an endpoint accompanied by nothing but the provider's own account of what it does; and an endpoint with an accredited auditor admitted under an arrangement that protects both sides.
+
+In the second regime the frame-independence\idx{Frame-independence} gate passes, because that gate is behavioural and needs only a way to ask questions; the other four are unverifiable\idx{UNVERIFIABLE}. In the third, all five pass. The frame has no way to state the third case, because it is not open in the frame's sense, since nothing was released, and it is not closed either, since it is not merely an endpoint.
+
+That third case is not a thought experiment. The construction of verifiable evaluations by zero-knowledge proof is a worked one rather than a proposal, and its premise is that a provider can make an evaluation checkable while the weights stay private: the resulting proofs ``can be packaged into verifiable evaluation attestations showing that models with fixed private weights achieve stated performance or fairness metrics over public inputs'' (arXiv:2402.02675). The same paper names the condition the frame mislabels as a property of a business: ``In a world of increasing closed-source commercial machine learning models, model evaluations from developers must be taken at face value.'' Whether a particular provider has arranged for its evaluations to be taken at face value is a decision that provider makes, and it is a decision the frame cannot see. The verification is itself a system that has to be probed, and the adversarial probes built for that purpose are the subject of arXiv:2608.27954.
+
+What survives in the closed regime\idx{Closed regime} is the one test that needs no access to the internals, and the engineering literature has a name for it. Metamorphic testing does not check whether each output is correct; it checks relations among the inputs and the outputs (10.1109/TSE.2018.2876433). The relations that a description of an input can vary without changing its meaning are known to whoever wrote the input, so the auditor chooses them, applies them, and compares. A model that is sensitive to them is a model whose output is partly a fact about the description. That test needs nothing but a way to send a request and receive an answer, and the frame's own dichotomy cannot say that a closed model passes it.
+
+The third fault is that a two-valued frame cannot say the difference between a failure and an absence of evidence, and Chapter~\ref{ch:03} takes that up.
+
+\section{What the frame does to practice}
+
+The frame does not only classify. It tells parties what to do, and what it tells them to do is release.
+
+A rule written on the licence makes the act of release discharge the obligation, because the obligation is written in terms of the licence. The consequence is an incentive, and the incentive is not to produce an arrangement but to perform the gesture that the rule can see. A provider who releases the weights under a permissive licence has done the thing that the rule asks; a provider who publishes a protocol and keeps a record has done something the rule does not ask for, and something for which the rule gives no credit. That is the mechanism by which a frame that begins as a description turns into a practice, and it is why the argument of this book is a practical argument and not only a conceptual one.
+
+The claim that the mechanism works is a claim about the world, and it can be refused. If the release of weights had no effect on the compliance burden of the parties who rely on a model, the incentive would not exist. If a provider that keeps an arrangement and refuses to release were treated by those parties as more trustworthy than one that released without one, the mechanism would not work. Both of these are things that could be checked, and the book's thesis says that the second of them is what should happen.
+
+There is a second effect, on the other side of the same rule. A duty that is discharged by the release is a duty that is not discharged where the release is impossible, and the frame then produces an obligation that the party cannot meet for reasons that have nothing to do with the model. A hosted provider can publish a training-content summary and an evaluation result; what it cannot publish is a set of weights. Any duty written on the artefact and read as though it applied to the artefact has been written for one regime and misapplied to the other, and the second regime discovers this at the moment it tries to comply.
+
+The frame also has a cost that the parties inside it do not usually price. A release is a disclosure, and disclosure has consequences that are not part of the business model of the party making it: what the weights can be used for, what the training set revealed, and what a party with the weights and the time can extract. The frame treats this as the price of admission to the open category and says nothing about it elsewhere, which is one more reason the frame belongs in the chapter on cost and not in the chapter on criteria.
+
+\section{What the frame gets right}
+
+Two things, and both of them are kept.
+
+The frame is right that distribution form sets the cost. An audit of a released artefact costs a download and a run. An audit of a hosted model costs an arrangement, a place to work, a protocol for what may be seen and what may be copied, and a price. The frame is right that this difference is large, and it is right that it is not going away: the cost of access is paid in time, in people, and in the extraction risk that a person with access carries. Chapter~\ref{ch:29} prices it, including the part of the price that the auditor pays.
+
+The frame is also right that disclosure and inspection are different acts, and that one does not stand in for the other. Releasing the weights is not the same thing as letting somebody examine the representation, and the book does not propose to collapse them.
+
+\section{The limit of the frame}
+
+The limit of the frame is not that it is false. It is that it is not a criterion, and it is used as one. It answers a question about disclosure, and the question it answers was not the one that was asked: nobody governed a model by asking how it was sold, and the reason anybody wants to know how a model was sold is that the sale is supposed to tell them something about what can be checked.
+
+The book's replacement does not abolish the frame. It demotes it, from the thing a rule is written on to the thing a rule is written about the cost of. A released model and a hosted model are audited by the same criteria, and what differs between them is the invoice.
+
+The frame will not go away, and nothing in this book requires it to. It is the frame the criminal law uses and the frame that procurement uses, and both uses are legitimate. What the book asks is that the frame not be asked to do a job it cannot do. Once a criterion exists, the question of which regime a model is in becomes a question about price and access, and the price belongs in the rule and the criterion belongs in the standard.
+
+\begin{commonmyths}
+\item The division between an open model and a closed model is a division between models that can be audited and models that cannot, and it is not.
+\item A released set of weights is auditable in the absence of a protocol, a configuration\idx{Configuration} and a record, because the weights themselves are all there is to audit.
+\item A hosted model is unauditable as a matter of principle, when the construction of verifiable evaluations shows that the arrangement and not the business model is what decides.
+\item The distribution form of a model is irrelevant to an audit, when it is the strongest single predictor of what the audit will cost.
+\end{commonmyths}

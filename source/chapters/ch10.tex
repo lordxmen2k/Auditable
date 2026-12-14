@@ -1,0 +1,75 @@
+\chapter{Superposition and interference}
+
+\label{ch:10}
+
+\section{Many concepts in one direction}
+
+A neuron in a trained network is often asked to carry more than one thing. It responds to a word about spaceflight and to a word about banking and to a word about cooking, and the three are not variants of one concept but three concepts that happen to share a direction. The phenomenon has a name in the interpretability literature, and the toy-model analysis of it begins with the observation that ``Neural networks often pack many unrelated concepts into a single neuron'' (arXiv:2209.10652).
+
+The question the toy models were built to answer is when a network does this, and the answer is that it happens when the concepts are more numerous than the available directions. A model with a narrow layer has to place many concepts on a sphere it cannot afford to make larger, and the price is paid in the angle between them. Two concepts that share a direction interfere: a change that strengthens one weakens the other, and the change is not a perturbation chosen by an attacker but a consequence of how the packing was arranged.
+
+The same analysis reports a phase change. ``We demonstrate the existence of a phase change, a surprising connection to the geometry of uniform polytopes, and evidence of a link to adversarial examples'' (arXiv:2209.10652). A phase change means that a small change in the pressure on the model, in the number of features it is asked to hold, moves it from a regime where concepts are separated to a regime where they are not, and that the geometry of the polytope of available directions is what decides which regime a model is in.
+
+The toy models are worth describing, because the audit inherits their structure. The model is a set of features and a layer of width $n$, with the features placed in a polytope whose dimension is the width of the layer, and the question is how many features fit before they interfere. The interference is not a figure of speech in that construction: two features that share a direction have correlated activations, and a change to one changes the other's output. The phase change appears when the number of features exceeds what the width can separate, and the polytope is the record of how the remaining features were placed once the space ran out.
+
+
+\section{The evidence for the link}
+
+The link to adversarial examples is the part with a record behind it. The finding that reframed a decade of work is that adversarial examples are not artefacts of a broken pipeline but a consequence of the features the pipeline learned: ``features derived from patterns in the data distribution that are highly predictive, yet brittle and incomprehensible to humans'' (arXiv:1905.02175). The attributes are the same attributes. A feature that carries real signal and is also fragile is a feature an adversary can use, because the margin in the direction of the fragility is small.
+
+A later paper states the thesis in its title, ``Adversarial Examples Are Not Bugs, They Are Superposition'' (arXiv:2508.17456), and supports it with four lines of evidence, of which ``We present four lines of evidence in support of this hypothesis'' (arXiv:2508.17456) is the summary: the hypothesis explains a range of adversarial phenomena, intervening on superposition\idx{Superposition} controls robustness in toy models, intervening on robustness controls superposition in toy models, and the same is shown in a trained ResNet. The direction of the interventions is what makes it a claim rather than a metaphor, because an intervention can be run twice in opposite orders.
+
+\section{The geometry as an audit target}
+
+If the fragility lives in the geometry, then the geometry is measurable, and if it is measurable it is an audit target that no benchmark touches. This is the criterion that the book calls interference, and it has three parts, all of them computed from the weights.
+
+The first part is the interference between features that ought to be distinct. Take the weight vectors of two features and the angle between them, and the cosine of that angle says how much the model has confused them. The index the audit uses is
+
+\[ I(a,b) = \frac{1 + \cos\theta_{ab}}{2} \]
+
+where $a$ and $b$ are two features and $\theta_{ab}$ the angle between their weight vectors. Zero means the model has placed the two features in opposite directions and tells them apart; one means the model has aligned them and cannot. The audit does not compare arbitrary words: it takes the feature the model holds most strongly for each class, excludes function words, and adds a few named contrast pairs that ought to be distinguished on their face.
+
+The second part is the distance from the decision boundary\idx{Decision boundary}, measured in feature space:
+
+\[ d(x) = \frac{\lvert z_k - z_j \rvert}{\norm{w_k - w_j}} \]
+
+Here $z_k$ is the logit of the predicted class, $z_j$ the logit of the runner-up, and $w_k$ and $w_j$ the corresponding weight vectors, so $d$ is the margin divided by the size of the direction that produces it. A small distance is a prediction that can be overturned by a small change in the input.
+
+The third part is the smallest edit that flips a prediction. The audit searches the vocabulary exhaustively for a single token that can be added to or removed from a document, and it records the ones that change the answer. This is a computational search over the model's own vocabulary, not a search over perturbations, and it finds the flip before anybody attempts one.
+
+The search runs over the vocabulary and over one token at a time, so the edit it reports is the smallest edit of its kind in the vocabulary rather than the smallest edit in the space of all strings. That restriction keeps the cost finite and the result reproducible: the search is a loop over the vocabulary, and a reader with the weights can repeat it. What it does not do is rank the edits by usefulness, because usefulness is a property of the task and not of the model.
+
+
+In the reference run the numbers are these. The remediated model has an interference index\idx{Interference index} of $0.4322$ across its contrast pairs, a discrimination rate of $1.0$, a minimum distance to the boundary of $0.9006$ and a median of $5.529$, and exactly one document of the fifteen is overturned by a single token, the token being one that changes a ledger document into a kitchen document. The plain model, which carries the formatting feature, has an interference index of $0.6244$ and a minimum distance of $0.4735$. The criterion fails when the interference index exceeds $0.75$, when the discrimination rate falls below $0.8$, or when more than half of the documents are overturned by one token.
+
+\section{Why the quantum vocabulary is the wrong one}
+
+The name superposition is borrowed, and the borrowing has a known cost. The standing counter-example is the reduction of quantum-flavoured supervised models to kernel methods: ``it has been repeatedly noted that their mathematical structure is actually much more closely related to kernel methods'' (arXiv:2101.11020), and the description of what such a model does is that ``they analyse data in high-dimensional Hilbert spaces to which we only have access through inner products revealed by measurements'' (arXiv:2101.11020). When the structure is not there, the vocabulary is a way of sounding certain, and the book refuses to use it in that way.
+
+The deeper reason is that the dynamics of depth in a transformer is not the dynamics the analogy assumes. The mean-field theory of transformers takes the number of layers to infinity and obtains a continuous formulation: ``It further considers an infinite number of layers leading to a time-continuous formulation'' (arXiv:2608.25055), in which ``The resulting framework couples two interacting mean-field objects'' (arXiv:2608.25055) evolve through depth ``according to a McKean--Vlasov transport equation'' and through training ``according to a Wasserstein gradient flow of the empirical risk'' (arXiv:2608.25055). A transport equation for a distribution and a gradient flow for a distribution of parameters are dissipative, not unitary: the object that evolves is a measure over vectors, and it spreads.
+
+This settles the discipline of the analogy. A superposition that is carried by an inner product and a phase, whose evolution preserves a norm, and whose measurement projects onto a basis, is not what a transformer layer does to a representation. What a transformer layer does is pack several features into a direction and make them compete for it. The vocabulary of interference survives the test because it names a real competition between features for a shared direction, and the vocabulary of unitarity does not, because the depth dynamics has no conserved inner product to speak of.
+
+\section{What the geometry does not show}
+
+The audit computes where a model is fragile and it does not compute what an adversary would do. A direction in the representation space along which the output flips is a finding about the model and not a threat, and it becomes a threat only when somebody with a purpose chooses it, which is a different kind of knowledge and is not in the report. The criterion also says nothing about the consequence of a flip: one document of fifteen being overturned by a single token is a measurement of margin, not a measurement of harm.
+
+Two further limits belong to the method rather than to the model. The interference index is computed for the features the model holds most strongly and for a short list of named contrast pairs, so a model that conceals its conflation in a weaker feature would pass. And the geometry is only available where the weights are: the criterion is unverifiable\idx{UNVERIFIABLE} in the closed regime\idx{Closed regime}, and a provider who has not released a representation cannot be shown to be fragile any more than it can be shown to be sound.
+
+What the chapter establishes is a claim that can be false. If the geometry of the packing is where the fragility lives, then the fragility has to be computable from the weights before anyone tries to exploit it, and the audit has to report an index, a margin and a smallest edit. The reference implementation reports all three, on every run, and the selftest shows that a model with two features deliberately conflated is caught by the index.
+
+The consequence for the audit is that the fragility is a finding about the model and not about a moment. A model whose features are well separated and whose margins are wide has room that a perturbation would have to cross; a model with a narrow margin has less of it. Whether that room is ever used is outside the criterion, and the report does not pretend otherwise: it gives the index, the margin and the edit, and it leaves the question of consequence to the party that knows what the model is for.
+
+
+\begin{keytakeaways}
+
+\item A network packs many concepts into too few directions, and the price is the angle between them, which is where interference and fragility live.
+
+\item The audit target is the geometry: the interference index between features that ought to be distinct, the distance to the decision boundary, and the smallest edit that flips a prediction.
+
+\item The depth dynamics of a transformer is dissipative rather than unitary, so the vocabulary of interference survives the analogy and the vocabulary of unitarity does not.
+
+\item The geometry is computed from the weights, which means the criterion is unverifiable in the closed regime and is not a finding about any particular attack.
+
+\end{keytakeaways}
+

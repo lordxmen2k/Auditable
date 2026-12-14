@@ -1,0 +1,68 @@
+\chapter{What an access regime must say}
+\label{ch:32}
+
+This chapter is the hinge of the part. It takes the argument of the chapters before it and states it as a set of provisions, and the provisions are the material that the next part works with. The test of a duty of auditability is short: ``A duty of auditability that does not say who may audit, under what arrangement\idx{Arrangement}, at whose cost, and with what protection for the thing audited is not a duty.''
+
+Six things have to be said. This chapter says each of them, says what it is for, and says what a regime looks like when it is left out. Four of the six are the provisions the sentence above names. The other two are what an audit has to deliver and what follows from its failure, and a regime that omits them produces a duty whose outcome cannot be acted on.
+
+\section{One: who may audit}
+
+The first provision is about standing, and it is the provision the field scan found missing. The candidates are the provider itself, a deployer further down the chain, an accredited third party, and the authority. Each is a different arrangement with a different price and a different protection for the thing examined, and each produces a different distribution of findings, because each sees a different part of the system and each has a different reason to look.
+
+The provision has to name a class and not only a person, because an audit that one named party may perform is an audit that one named party controls. It also has to say what the auditor's findings oblige somebody to do, or the standing is a permission to look.
+
+\section{Two: under what arrangement}
+
+The second provision says what the auditor may reach and by what route. The access class is not a detail. The probe work quoted in Chapter~\ref{ch:28} found that token-based probes requiring only the input interface, the tokenizer and the vocabulary achieved the strongest mean sensitivity across models and GPU platforms, in a black-box setting, so an arrangement described as access without a class is a description that has not been made yet. Black-box, gray-box and white-box are different audits, and the difference is not one of degree.
+
+The provision also has to say how the arrangement is to be tested, because the verifier is a system and the check can be attacked. An arrangement that specifies what the auditor may reach but not what may be done to the arrangement leaves the regime open at the point where it is most exposed.
+
+\section{Three: at whose cost}
+
+The third provision says who pays, and the answer has to name both prices from Chapter~\ref{ch:29}. The provider pays for the protection the arrangement requires of it; the auditor pays in time and money for the work the arrangement enables. A regime that says auditors may audit and does not say who bears the cost will have an audit market that only the parties who can pay for it will enter, and the resulting distribution of findings will be a property of the wealth of the auditors rather than of the systems they examined.
+
+\section{Four: what protects the thing audited}
+
+The fourth provision says what protection attaches to the artefact, the data and the traffic that the auditor may reach, and how that protection is to be verified. It cannot be optional, because the protection is the provider's consideration and the thing being protected is the provider's property. It also cannot be absolute, because the auditor who is to find a defect in the artefact is the auditor who must be able to reach it. The provisions are therefore two halves of one bargain, and the regime has to state both, because a regime that states the reach and omits the protection is asking the provider for the first and refusing to give the second.
+
+\section{Five: what the audit produces}
+
+The fifth provision says what an audit must deliver for it to count. Two things are required, and the second of them is the one most often left out.
+
+The first is an identification of what was audited. An audit that produces a number without the configuration\idx{Configuration} that produced it has produced a promise, which is the whole of the criterion of protocol attachment\idx{Protocol attachment}. The digest of the configuration, the digest of the protocol and the digest of the artefact have to travel with the result, so that another party can say whether they are looking at the same thing.
+
+The second is a status, and the status has to be one of three. The reference implementation uses PASS\idx{PASS}, FAIL\idx{FAIL} and UNVERIFIABLE\idx{UNVERIFIABLE}, and the third of them is the one a regime is most likely to leave out because it is the one that obliges nobody to act. It is also the one that carries the argument of the whole book, because it is the only one that distinguishes a defect from an absence of arrangement. A regime with two outcomes will record the absence as the softer of the two, and every provider with a model in the closed regime\idx{Closed regime} will have a reason to prefer that.
+
+\section{Six: what happens when the audit fails}
+
+The sixth provision says what follows when the audit finds a defect, and what follows when the audit could not be performed at all. These are two different events and they must not share a remedy.
+
+A finding of failure means that a defect has been demonstrated and it can be repaired, and the regime should say who repairs it and by when and what happens if it is not repaired. An audit that could not be performed means that no defect has been demonstrated and that something is missing, and what is missing is an arrangement, and an arrangement can be supplied at a price. The remedy for the second case is a duty to supply the arrangement; the remedy for the first is a duty to fix the thing. A regime that gives both the same remedy has priced an absence of evidence at the cost of a defect.
+
+\section{What the law already says}
+
+Three of the six provisions are partly present in the law that exists, and this is the reason the scheme is adoptable rather than utopian.
+
+The Union's general-purpose obligations require the provider of a general-purpose model to ``draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation'' (Regulation (EU) 2024/1689, Article 53(1)(a)), to draw up and publish a sufficiently detailed summary of the content used for training, and to cooperate as necessary with the Commission and the national competent authorities. The first of those is the identification half of the fifth provision, the second is the material for a third party to judge the protocol, and the third is an arrangement with the authority. What is missing is the part that makes them into an audit: who may check, under what arrangement, at whose cost, with what protection, and with what consequence.
+
+The law's own classification supports the same direction. A general-purpose model is treated as carrying systemic risk on the basis of its capabilities, and the documentation exception for models released under a free and open-source licence is voided by that classification rather than by the openness itself. The law therefore does not treat openness as a risk signal, and what it leaves unstated is the difference that openness makes, which is who can check.
+
+\section{The hinge}
+
+The provisions are the substance of the part, and they are what the next part takes as its material: the shape of a duty of verifiability in law, the law that already exists, the standards that already exist, the testability of a duty and its burden of proof, the traps a duty must avoid, and the political economy of the audit market. Chapter~\ref{ch:33} asks what the instrument looks like before its content is proposed, and the content is here.
+
+The order of the provisions is not arbitrary, and a drafter who disagrees with it should be able to say why. The first two decide what the audit is; the third and fourth decide who bears it and what is risked; the fifth and sixth decide what comes of it. A regime that settled the first two and stopped would have created a permission. A regime that settled the first five and stopped would have created a procedure with no outcome. The sixth is the one that turns the rest of the scheme into an obligation. The next part therefore begins with its content already fixed: what the provisions are, and what has to be argued about them.
+
+\section{What this chapter does not establish}
+
+It does not establish that these six provisions are sufficient. They are necessary, and necessity is a lower bound: a regime that lacks any of them is not a duty of auditability, and a regime that has all of them is at least a duty of auditability. Whether such a regime produces audits is a question about supply and demand, and the book has no evidence about that.
+
+It does not establish that the provisions are the only ones a regime needs. A reader who thinks a seventh is required should be able to add it without disturbing the argument, and the test of the addition is the same as the test of the six: does the regime have to say it for the duty to be real rather than decorative.
+
+It does not choose between the arrangements, and it does not have to. The provisions say what has to be settled; the arrangement is one of the things a provider, a regulator and an auditor will have to settle between them, and the regime's job is to make sure that it is settled rather than left to drift\idx{Drift}.
+\begin{keytakeaways}
+\item An access regime\idx{Access regime} has to say who may audit, under what arrangement, at whose cost, what protects the thing audited, what the audit produces, and what follows when it fails.
+\item The audit has to produce a status as well as a number, and the status has to admit a third value, because an absence of arrangement is not a finding of non-conformity.
+\item A finding of failure and an audit that could not be performed are different events with different remedies, and a regime that gives them the same remedy prices an absence of evidence at the cost of a defect.
+\item Three of the six provisions are partly present in the law as it stands, and what is missing is the part that makes a documentation duty into an audit.
+\end{keytakeaways}

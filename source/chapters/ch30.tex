@@ -1,0 +1,72 @@
+\chapter{Auditing an ensemble rather than a checkpoint}
+\label{ch:30}
+
+Every audit in this book so far has had a single object at the centre of it: a checkpoint, a configuration\idx{Configuration}, a deployment. The reference implementation pins one artefact digest, one configuration digest, one protocol digest, one incident record\idx{Incident record} of six entries, and one pipeline trained on fifty-seven documents under a fixed seed. Everything the gates check is checked against that one object. This chapter asks what changes when the object is not one network but an ensemble\idx{Ensemble} of parameters, and the answer is that the object of an audit is a correlator\idx{Correlator}, and that an audit of a correlator has to ship more and cost more than an audit of a checkpoint.
+
+\section{What the field theory says}
+
+The evidence is a construction of Euclidean scalar field theories from transformer attention heads (arXiv:2602.10209). Its opening sentence states the move: ``We propose a neural-network construction of Euclidean scalar quantum field theories from transformer attention heads.'' The correlators it defines are not correlators of a state; they are averages over the parameters of the networks that produce them, and the paper is explicit about the object it is describing, since the correlators are defined by averaging over random network parameters.
+
+The statistics that result are not trivial, and the paper's own claim is that the shared random softmax weights of a single attention head ``couple different width coordinates and induce non-Gaussian field statistics that persist in the infinite-width limit.'' The construction then computes a two-point function in an attention-weight representation, engineers Euclidean-invariant kernels through random-feature token embeddings, analyses the connected four-point function and identifies an independence-breaking contribution expressed as a covariance over query-key weights, and closes by showing that summing many independent heads with the standard normalisation suppresses the connected non-Gaussian correlators, ``yielding a Gaussian NN-QFT in the large-head limit.''
+
+Two consequences follow for this book, and they are of different kinds.
+
+The first is about the object. In this framing the meaningful object is a correlator: behaviour under a stated arrangement\idx{Arrangement}, defined over an ensemble. It is not a state and not a checkpoint. A checkpoint is a point, and a correlator is an average, and an average is what an audit can talk about, because an audit is about the behaviour a system shows under the arrangements an auditor is able to construct.
+
+The second is about the parameters, and it is not an artefact of the physics. The mean-field theory of transformers takes the number of heads and the number of layers to infinity and obtains a description in which the parameters are a distribution rather than a point (arXiv:2608.25055). It develops a rigorous mean-field theory for transformer networks that captures the large-scale limits inherent in the architecture, and it couples two interacting objects, a token distribution that evolves through depth and an attention-parameter distribution that evolves through training time ``according to a Wasserstein gradient flow of the empirical risk.'' The parameters of a transformer, in the limit the field takes, are already an ensemble.
+
+\section{What the correlator is}
+
+Let the arrangement be fixed, and let the behaviour of the system under it be a function of the parameters. Write the observable of an n-point correlation as
+\[
+C_n(x_1,\ldots,x_n) ;=; \operatorname{E}_{\theta \sim p(\Theta)}\Bigl[\,\prod_{i=1}^{n} f(x_i \;;\; \theta)\,\Bigr],
+\]
+where $f$ is the behaviour of the system on the input $x_i$ under the fixed arrangement, $p(\Theta)$ is the distribution over parameters, and the expectation is taken over that distribution. The object is the correlator and not the sample: one draw of $\theta$ gives one network, and the correlator is the average over the draws.
+
+The audit consequence follows from the definition and is not a matter of taste. A criterion applied to a checkpoint asks whether this network does the thing. A criterion applied to a correlator asks whether the average of what these networks do is the thing, and that question has an answer that no single network can give.
+
+It is worth noticing that the audit has been doing something of this kind already, one level down. The frame-independence\idx{Frame-independence} gate compares a canonical run with the runs produced by the thirty-two members of the redundancy group, and it reports the worst drift\idx{Drift} across the ensemble of descriptions of one network. An ensemble audit does the same thing twice over: across the descriptions of the input, and across the draws of the parameters. The first average asks whether the system is blind to how its input was written down; the second asks what the system's behaviour is across the networks that the training process produced. The two averages are of different kinds, and the second is the one the field theory makes an object of.
+
+\section{What has to be shipped}
+
+An audit of an ensemble is a different administrative object, and the difference shows up in the first criterion that touches it.
+
+The configuration criterion compares the digest of the audited configuration with the digest of the deployed one. For one network that is one artefact and one comparison. For an ensemble it is a set of artefacts, a proposal distribution from which the set was drawn, and a seed, and the comparison is between two sets with a membership test rather than an equality test. The ensemble has to be pinned by the distribution and the seed and not only by its members, because a member set without the proposal is not the ensemble that was audited.
+
+The protocol criterion compares reported numbers with reproduced numbers. For an ensemble the reported number is an average, and reproducing it requires the whole ensemble rather than one member. The spread of the average across members is a second auditable quantity that a single checkpoint does not have, and it is the quantity that says how much of the reported figure is a property of the ensemble and how much of it is a property of the draw.
+
+The interference criterion becomes a statement about a distribution of geometries rather than about one geometry, and the incident record has to say which member served which request, because two requests served by two members of the same ensemble are not interchangeable observations.
+
+\section{The draw and the distribution}
+
+There is a choice here that the access regime\idx{Access regime} has to be able to express, and it is the choice between auditing a draw and auditing the distribution.
+
+A provider that trains an ensemble and deploys one member of it has two candidate objects. It can make the deployed member the audited object, in which case the configuration criterion is the identity comparison it already is and the rest of the audit is an audit of one network. Or it can make the ensemble the audited object, in which case the deployed member has to be shown to be a member of the audited set, and the configuration criterion becomes a statement about the distribution rather than about an artefact.
+
+The second is the stronger statement and it is the one the field theory suggests, because the deployed member is a draw from the distribution and a statement about a draw is a statement about one sample of something whose behaviour is not otherwise fixed. It is also more expensive, and Chapter~\ref{ch:29}'s accounting applies to it unchanged: the provider ships the distribution and the seed and the training, and the auditor pays for the reproduction of the whole set. The point for this part is that the choice between the two objects is an access question, and it is one that a regime written in terms of disclosure cannot express, because both objects can be held in confidence.
+
+\section{What it costs to ship}
+
+The cost falls on the provider, and it falls in a way that a rule written against disclosure does not anticipate.
+
+Shipping one checkpoint means shipping one artefact. Shipping an ensemble means shipping the members, or shipping the seed and the proposal and the code that turns them into members, and either way the recipient has to reproduce\idx{Reproduction} the training, and the reproduction is the expensive part. In the reference implementation the training of one pipeline is two thousand epochs over fifty-seven documents; an ensemble of $n$ members multiplies that, and the multiplication is in the part of the pipeline that no audit can shortcut.
+
+There is a second cost, and it is the one the criterion of frame-independence already exposes. The gate in the implementation applies each of the thirty-two members of the redundancy group to each of fifteen evaluation documents, four hundred and eighty comparisons. If the system under audit is an ensemble, the natural extension is to apply the group to every member, and the number of comparisons grows with the product of the two ensembles. A behavioural test against an ensemble is not one test run many times; it is a test over a product space, and the audit's cost is set by the size of that product.
+
+\section{The discipline this framing owes the book}
+
+This chapter uses a field theory to make a point about auditing, and the book has a rule about that. An analogy earns its place only if it generates a claim that could be false, and the evidence could refuse it. The claim generated here is that the auditable object is an average over an ensemble rather than a single network, and it is falsifiable: if the audit of a single checkpoint were as informative as the audit of the ensemble, the claim would be false. The mathematics of the field theory is not the claim and is not needed for it. What is needed is the observation that the parameters of a large transformer are a distribution rather than a point, which the mean-field theory states in its own terms.
+
+\section{What this chapter does not establish}
+
+It does not establish that an ensemble audit is the right thing to require of every model. For most systems one checkpoint is what is deployed, and the ensemble is a description of the training rather than of the deployment, and a rule that demanded ensembles everywhere would be a rule about training and not about the thing that is audited.
+
+It does not establish anything about the reference implementation, which audits one checkpoint and never ensembles. The claims about what an ensemble audit would have to ship are derivations from the structure of the gates and not measurements, and a reader should take them as such.
+
+And it does not establish that the quantum vocabulary is required for any of this. The ensemble and the correlator can be stated without it, and the book's own discipline, which is applied to its own analogies in the last part, says that the vocabulary is not to be taken for the argument.
+\begin{keytakeaways}
+\item The object of an audit is a correlator, an average over an ensemble of parameters, and not a checkpoint, which is a single draw from that ensemble.
+\item The parameters of a large transformer are a distribution rather than a point in the mean-field limit, so the ensemble is a property of the system and not a metaphor imposed on it.
+\item An ensemble audit must ship the proposal distribution and the seed and not only the members, and the spread across members becomes an auditable quantity of its own.
+\item A behavioural test against an ensemble runs over a product space, so the cost of the audit grows with the ensemble and with the redundancy group together.
+\end{keytakeaways}

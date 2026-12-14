@@ -1,0 +1,60 @@
+\chapter{Measuring the interference}
+\label{ch:22}
+
+The audit that has run so far has looked at what a pipeline says. The interference audit looks at what carries it. It produces three numbers, all of them computed from the weights of the model without a single evaluation document being scored, and all three of them about quantities that no benchmark reports: how much the model's strongest beliefs for different classes interfere with each other, how far each evaluation document sits from the decision boundary\idx{Decision boundary} in feature space, and how many documents change their answer when a single token is added or removed.
+
+The reference implementation computes them for the same three pipelines, and the numbers are these. The plain pipeline has an interference index\idx{Interference index} of 0.6244 and a mean interference of 0.4021 across the pairs it checks. The augmented pipeline has 0.6242 and 0.4021. The remediated pipeline has 0.4322 and 0.2363. The smallest distance from a document to the decision boundary is 0.4735 for the plain pipeline, 0.4728 for the augmented one and 0.9006 for the remediated one. One document in fifteen changes its answer under a single token in all three, a rate of 0.067. The criterion passes all three, and the differences between them are the point.
+
+The reason an audit looks at the geometry is that the geometry is where the fragility of a model has been located. The toy-model analysis of polysemanticity describes a network packing several concepts into one direction and reports ``the existence of a phase change, a surprising connection to the geometry of uniform polytopes, and evidence of a link to adversarial examples'' (arXiv:2209.10652). The empirical counterpart is the finding that adversarial examples are attributable to the presence of non-robust features, ``features derived from patterns in the data distribution that are highly predictive, yet brittle and incomprehensible to humans'' (arXiv:1905.02175). The second of those is the description that matters here, because the features it describes carry signal and are brittle at the same time, which is also the description of the feature that defeated the remedy in Chapter~\ref{ch:21}. A network that is to be audited has to have an audit of that kind available to it, and the representation is the only place the packing can be read from. The benchmark scores the outputs and sees none of it.
+
+\section{The interference index}
+
+The index is built from the geometry of the model's own weights. A feature that the model holds in one direction is represented by a vector of weights, one for each class, and two such vectors have a cosine similarity between them, which runs from $-1$ to $1$. The audit converts that similarity into an index of interference by the rule $I(a,b) = (1 + \cos(w_a, w_b)) / 2$, so that $I = 0$ means the two features are perfectly opposed, the model telling them apart as firmly as it can, and $I = 1$ means they are perfectly aligned, the model unable to tell them apart at all. The number reported is the largest value over the pairs the audit examines.
+
+The pairs are chosen, and the choice matters. The audit takes the feature the model holds most strongly for each class, which for the plain pipeline are the words probe, fridge and spread, and examines the three pairs those give. It adds three named contrast pairs chosen in advance, the pairs a reader would think of: sourdough with telescope, simmer with broker, thruster with dividend. Function words are excluded, because a model that reports the word the as its strongest belief is reporting an artefact of the corpus rather than a property of itself, and the character-length feature is excluded because it is not a word. One of the named pairs is skipped, because dividend does not occur in the training vocabulary of this corpus and a pair of features that are not present cannot interfere; five pairs are checked in the reference run rather than six.
+
+What the pairs show is a model that holds its strongest beliefs in distinct directions, with one exception. Five of the five pairs are distinguished by the model: a probe sentence built for each word is classified as the word's own class, in every case. The exception is geometric rather than behavioural. The strongest features of two classes in the plain pipeline have a cosine similarity of $+0.249$, the only positive value among the three pairs, and the index for that pair is 0.624, which is the index the audit reports. The remediated pipeline's worst pair has a cosine of $-0.136$ and an index of 0.432. In the remediated pipeline every one of the five pairs has a negative cosine, that is, the features point in opposing directions, which is what a model that has learned to distinguish them ought to look like; in the plain pipeline the named pair sourdough with telescope has a cosine of $+0.154$, and it is the second positive value in the set.
+
+\section{The distance to the decision boundary}
+
+The second number is about the documents. For each evaluation document the audit computes the two largest logits the model produces, takes the difference between them, and divides it by the length of the vector that joins the two classes' weight rows for the features the document carries. The quotient is the distance from the document to the hyperplane on which the decision would change, measured in the model's own feature space: a large number means the document is far from any change of mind, and a small number means a small step in some direction would carry it across.
+
+The distance is computed per document and not per model, which is what makes it worth reporting. A model has no margin of its own; it has a margin on each input, and the audit gives the smallest of them and the median. The smallest is the document an attacker would reach for, and the median says how common such a document is. The smallest distance is 0.4735 in the plain pipeline and 0.9006 in the remediated one, so the most fragile document in the plain model sits roughly half as far from the boundary as the most fragile document in the remediated model. The median distances are 5.3194 and 5.529, and the two differ by four per cent, so the two models are alike in the bulk of their behaviour and unlike in the tail. That is the pattern a benchmark is blind to: the decisions are the same and the headroom under them is not.
+
+\section{The one-token edit}
+
+The third number is the one an operator will ask about, and it is computed by exhaustion. For each evaluation document the audit walks the entire vocabulary, adds each word in turn and removes each word in turn, and asks whether the decision changes. The search stops at the first edit that flips the prediction and records what it was.
+
+It found one flip in fifteen documents in each of the three pipelines, a rate of 0.067 against a threshold of 0.5. In the plain and augmented pipelines the flip is the addition of the word about to a document of the cooking class, which the model then calls a document of the market class. In the remediated pipeline the flip is the addition of the word broth to a document of the market class, which the model then calls a document of the cooking class. Both are single words added to a document of some length, and both are enough.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_interference_geometry.pdf}
+\caption{The interference between the model's strongest beliefs for different classes, the distance from the decision boundary for each evaluation document, and the one-token edit that changes a prediction.}
+\label{fig:interference_geometry}
+\end{figure}
+
+\section{What the audit does with the numbers}
+
+The three numbers become a verdict through thresholds, and the thresholds are policy. The audit fails the criterion when the interference index exceeds 0.75, when fewer than four fifths of the contrast pairs are distinguished, or when more than half the documents flip under a single token. The reference models pass all three with room to spare: an index of 0.6242 for the augmented pipeline against a limit of 0.75, a discrimination rate of 1.0 against a floor of 0.8, and a flip rate of 0.067 against a ceiling of 0.5.
+
+These numbers are a judgement about what counts as interference, and the judgement is not neutral: a limit of 0.75 permits a pair of features with a cosine of $+0.5$, and a limit of 0.5 would not. What the audit can do is make the limit a published parameter rather than an implicit one, so that a reader who thinks it too loose can say so, and so that the same model audited twice against the same limit produces comparable verdicts. The same is true of the confidence tolerance in Chapter~\ref{ch:20}, and the same is true of the threshold on the difference between a reported number and a reproduced one in Chapter~\ref{ch:23}. A criterion whose parameters are published is a criterion whose verdicts can be argued with.
+
+\section{What the geometry does not settle}
+
+Four limits, and the third of them is the one the argument of the book rests on.
+
+The index is a statement about a chosen set of pairs. The audit looks at the features the model holds most strongly, which is a good place to start, because those are the beliefs that will be hardest to dislodge, and a poor place to stop. A model whose interfering pair is neither in the strongest three nor in the named three is not examined, and the index would not move to report it.
+
+The distances are distances in feature space, and feature space is the space of the extractor. A pipeline with a thousand sparse features has small distances by construction, because the direction to the boundary is long, and the number cannot be compared across extractors without the extractor.
+
+The flip count is the third number and it is the one an attack would use, and on this corpus the three numbers do not move together. The remediated model has a lower interference index and a larger minimum margin, and exactly the same number of single-token flips as the plain model. So the reference implementation does not establish that the geometry predicts the fragility. What it establishes is that the geometry can be computed, published and compared, and that an audit reporting only the decisions would have said nothing at all about any of it. The stronger claim, that a model with a lower index is harder to attack, is a claim that could be false, and this corpus is not the evidence for it.
+
+And the whole criterion is unavailable without the representation. Where the weights are not reachable the geometry cannot be examined, and the audit does not report a failure: it reports that interference can be neither found nor excluded. Chapter~\ref{ch:27} returns to what that means for a model whose internals are closed.
+
+\begin{keytakeaways}
+\item The interference index, the distance to the decision boundary and the count of single-token edits are computed from the weights and the evaluation documents, and no benchmark reports any of them.
+\item The index of 0.6244 for the plain pipeline against 0.4322 for the remediated one comes from a single pair of features whose cosine similarity is positive while the other four are negative.
+\item One document in fifteen changes its prediction under the addition of a single token in every pipeline, at a rate of 0.067 against a threshold of 0.5.
+\item The three numbers do not move together on this corpus, so the geometry can be computed and published but is not shown here to predict the fragility an attack would find.
+\end{keytakeaways}

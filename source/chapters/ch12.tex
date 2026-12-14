@@ -1,0 +1,66 @@
+\chapter{The ensemble and the correlator}
+
+\label{ch:12}
+
+\section{The framing that fits}
+
+Most of the quantum vocabulary a reader will meet applied to machine learning does not fit. This one does, in a narrow and specific way, and the reason it fits is worth stating before the consequence is drawn. The construction in question builds Euclidean scalar quantum field theories out of transformer attention heads: ``We propose a neural-network construction of Euclidean scalar quantum field theories from transformer attention heads'' (arXiv:2602.10209). A single attention head with shared random softmax weights couples the width coordinates together, and the coupling is strong enough to leave a trace in the statistics: ``shared random softmax weights couple different width coordinates and induce non-Gaussian field statistics that persist in the infinite-width limit'' (arXiv:2602.10209).
+
+Two features of that construction matter for this book. The first is that the theory is Euclidean, which is to say that the correlations are between points in space rather than between moments in time, and that the object one computes is a correlator\idx{Correlator}. The second is that the theory is defined by an ensemble\idx{Ensemble} of parameters rather than by one network: the correlator is an average over random network parameters, and the statistics it acquires are properties of the distribution, not of a sample.
+
+The large-head limit sharpens the point. When many independent heads are summed with the usual normalisation, the connected non-Gaussian correlators are suppressed, and the result ``yielding a Gaussian NN-QFT in the large-head limit'' (arXiv:2602.10209). A model with many heads therefore behaves, in the correlator, like a simpler object than a model with one head, and the simplification is a property of the ensemble and not of any head in it.
+
+The construction also computes the two-point function in an attention-weight representation and shows that Euclidean-invariant kernels can be engineered through random-feature token embeddings. That last clause is the one that matters for a book about audits, because it says the Euclidean structure is not forced on the model. It is put there by a choice of encoding, and a choice of encoding is an arrangement\idx{Arrangement}. An arrangement that was chosen deliberately can be varied deliberately, and the quantity that varies is the one the theory was built to compute.
+
+
+\section{The correlator and not the state}
+
+A correlator is an observable: a number relating two points of a system, computed by averaging over an ensemble of preparations. A state is a description of a system in one preparation, and it is not observable in the first place. The distinction decides what an audit can hold.
+
+The object the book has been holding from its first chapter is an observable under a stated arrangement: a decision, a confidence, a margin, a record of a request and the decision it produced. None of these is a state. Each of them is a relation between something that was done and something that was observed, and each of them is computed under a protocol. When the physics is Euclidean rather than quantum, the language of the book does not change; it becomes more accurate, because the thing being described is a correlator and not a wave function.
+
+The criteria of this book are stated in that language from the start. The frame-independence\idx{Frame-independence} criterion asks how the output moves under a change of description. The protocol criterion asks whether a reported number can be reproduced. The interference criterion asks for an index, a margin and an edit. The configuration\idx{Configuration} criterion asks whether the deployment matches the audited record, and the incident criterion asks whether the record of a request replays to the decision it records. None of these is a question about a state, and each of them can be answered by an outsider who is able to send requests.
+
+
+This is also the discipline the book adopts on analogies, stated here in the form it takes for this one. An analogy earns its place when it generates a claim that could be false and that the evidence could refuse. The Euclidean framing generates two claims of that kind. The first is that the auditable thing about a model is its behaviour under a stated arrangement rather than its internals. The second is that a deployed model is one draw from a distribution over models, and that an audit which looks at one draw has seen less than an audit which samples the distribution.
+
+\section{The ensemble}
+
+The second claim is the more useful one, and it is the one the access regime\idx{Access regime} later turns on. A theory defined by an ensemble of parameters is not a theory of one parameter set. When the reference implementation builds its report, it does not report the behaviour of one pipeline on one document: it reports the distribution of drift\idx{Drift} over the thirty-two members of the redundancy group, the number of violations in each member, and the worst drift in each. The object the audit produces is a distribution over an ensemble of descriptions, and the summary it reports is a summary of that distribution.
+
+The same is true of a served model that samples. The randomness in a served language model is a design decision made by the provider, and an audit that samples once audits less than an audit that samples the distribution, because a single draw is a point estimate of a quantity whose spread is part of the finding. The evidence for the size of that spread is in the decoding literature: greedy decoding produces bland and repetitive text from models whose likelihood is high, and sampling from a truncated distribution produces better text from the same weights (arXiv:1904.09751). The provider who publishes one answer has published one draw.
+
+The parameters are an ensemble in one more sense, and it is the sense the capacity results give. A trained model holds a measurable amount of information about its training distribution: ``we establish that language models can and only can store 2 bits of knowledge per parameter'' (arXiv:2404.05405). The ensemble has a capacity, and the capacity is what the correlator is computed over. An audit that samples one configuration of such an ensemble audits one point in a space that the model itself defines.
+
+\section{What the framing does not license}
+
+The construction is a construction. It applies to attention heads with random features, it is Euclidean, and its large-head limit is a limit. Nothing in it says that a transformer is a quantum system, and the book does not say it.
+
+The standing precedent for what happens when the vocabulary outruns the structure is the reduction of quantum-flavoured supervised models to kernel methods, and the reduction is instructive in the particular way that matters here: it does not destroy the models, it re-describes them, and it leaves a statement about what the models are that does not need the quantum vocabulary at all.
+
+The reduction is therefore the standing counter-example to the decorative use of the vocabulary, and the book uses it twice: once here, to keep the Euclidean framing inside its evidence, and once in Part VII, where the analogies of the preceding parts are audited against the question of whether they generate claims that could be false. An analogy that survives that question is load-bearing; an analogy that does not is decoration, and decoration costs the reader time and buys the writer a feeling of rigour.
+
+ The point the reduction makes is that ``the way that data is encoded into quantum states is the main ingredient that can potentially set quantum models apart from classical machine learning models'' (arXiv:2101.11020). Encoding is an arrangement. An arrangement that is stated can be varied and measured, and a model that differs from another only in its encoding is a model whose difference is measurable.
+
+So the Euclidean framing earns a criterion and nothing more. What it earns is the statement that the object of an audit is an observable under a stated arrangement, and that a framework which produced only observables would be audited by the same procedure as one that produced weights. That is the claim the criteria in Part III make, and the reference implementation is the demonstration: the same five gates are applied to a released artefact and to a sealed endpoint, and the results differ only in what an outside party can reach.
+
+\section{The claim that can be false}
+
+The claim the chapter rests on can be stated in a form the evidence could refuse. If the observable is the object, then two deployments that agree on every observable under a stated arrangement are the same system for auditing purposes, and a difference in their internals is not a difference an audit can be asked to find.
+
+The reference implementation refuses it. Two pipelines built from one corpus and one split can produce the same decisions on every evaluation document and still differ in what they are, because one of them runs under a decision rule that the other does not, and the criterion that compares the configurations separates them while every behavioural test passes. The implementation also refuses the weaker form of the claim in the other direction: the interference criterion reaches past the observables, into the weights, and reports the geometry of a representation that no set of outputs would reveal. The observable is the object of the audit, and it is not the only thing an audit can be given.
+
+What the chapter establishes is the place the ensemble occupies in the argument. A deployed model is one draw from a distribution of configurations and behaviours, and an audit that treats a single draw as the model has made a category error that the law's own exception for released models makes easy to commit. The framework that fits is the one in which the object is an average over an ensemble, and the discipline the book applies to it is the discipline it applies to every analogy: the claim has to be one the evidence could refuse, and it has to be about the world rather than about the vocabulary.
+
+\begin{keytakeaways}
+
+\item The framing that fits is the Euclidean one, in which the object computed is a correlator, an observable rather than a state.
+
+\item The theory is defined by an ensemble of parameters, so a deployed model is one draw from a distribution of models rather than the model.
+
+\item An audit that samples one draw audits less than an audit that samples the distribution, which is a finding about the arrangement rather than about the weights.
+
+\item The framing earns one criterion, that the auditable object is an observable under a stated arrangement, and the criteria go past it to the configuration and the geometry.
+
+\end{keytakeaways}
+

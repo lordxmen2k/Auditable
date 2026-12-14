@@ -1,0 +1,61 @@
+\chapter{Three statuses}
+\label{ch:03}
+
+\section{Two statuses are not enough}
+
+An audit produces a report, and a report says what was found. The vocabulary available for saying it is narrow. The gate passes, or the gate fails, and those are the two options the word ``audit'' brings to mind. The difficulty is that the word describes two different situations, and it describes them with the same two words.
+
+Consider an auditor who wants to know whether the deployed system runs the configuration\idx{Configuration} that was audited. If the provider has not disclosed the configuration, there is nothing to compare. The auditor has not found a mismatch and has not found a match. The same is true of a published number for which no protocol exists, of a representation the auditor cannot reach, and of a traffic record that the provider has written about itself. Four situations, one vocabulary, two available answers.
+
+The first available answer is to treat the provider's account as evidence. Under that answer the configuration criterion passes, because the provider says the configuration is what it claims, and the incident record\idx{Incident record} criterion passes, because the provider says the record is complete. The criterion is then satisfied by the assertion it was designed to test, and the report becomes a receipt for a claim. Everything the auditor has written is what the provider would have written if nobody had come, and the audit has cost money to arrive at a copy.
+
+The second available answer is to treat the absence as a failure. Under that answer the provider is marked down on four of five criteria for failing tests that nobody could perform. This is worse than the first answer, and not only because it is unjust. It is worse because the provider cannot fix it. The fix depends on the auditor's access, so the mark-down is not a thing the provider can act on, and a criterion that the subject of the audit cannot act on is not a criterion but a complaint. It also puts the law in the position of punishing the provider who says plainly that it cannot show something, while saying nothing to the provider who shows a document that means nothing.
+
+There is a third situation that the two-status vocabulary handles badly, and the practice of self-assessment has made it common. A provider that has not been audited at all is not a provider that failed an audit; it is a provider that nobody has looked at. A report that treats the absence of an audit as a failure of the audit is reporting on the auditor rather than on the provider, and the reader who receives it cannot tell which of the two it is about.
+
+\section{What the third status names}
+
+The reference implementation reports three statuses, and the third is the one that carries the argument of this book. When the configuration was not disclosed, the configuration-fidelity criterion comes back unverifiable\idx{UNVERIFIABLE}, with the reason recorded as the configuration's non-disclosure. When a number was published without the arrangement\idx{Arrangement} that produced it, the protocol criterion comes back unverifiable for the same kind of reason. When the representation was not made available, the interference criterion comes back unverifiable, and the reason it records is the sharpest of the three: without access to the representation the geometry cannot be examined, so interference can be neither found nor excluded. When the record is the provider's own account of its own traffic, the incident-record criterion comes back unverifiable too.
+
+The third of those reasons is worth keeping in view. It forbids an inference that a two-valued report invites. A report that must say pass or fail about interference says that a model free of interference is a model that passed a test. A report that may say unverifiable says that nobody has looked, and that is a different and weaker statement, and the difference is the whole content of the third status.
+
+None of this says that the model is defective. Unverifiable is not a verdict on the model; it is a verdict on the report. It says that the report contains no evidence about the question, and it says so about a specific arrangement that is missing rather than about the model in general. That specificity is what makes the status useful. An unverifiable criterion is a line item, and a line item can be priced, scheduled, and discharged by supplying the arrangement that would let somebody else look.
+
+The third status also draws a distinction the other two collapse. A failure says that the thing is there and is wrong: the configuration does not match, the number does not reproduce\idx{Reproduction}, the record has been tampered with. Unverifiable says that the thing is not there at all. The remedy follows from the difference. A failure is remediated by correcting the thing; an unverifiable criterion is remediated by producing the thing, or by arranging for somebody to be given the access that would produce it. The first is a repair and the second is a purchase, and a rule that cannot tell them apart cannot tell a provider what to do.
+
+\section{What a status costs}
+
+A status is not only an entry in a report. It is an instruction, and the three of them instruct differently.
+
+A pass says that a check was carried out and returned the expected result, and it obliges the provider to keep the arrangement in place, because a pass on a criterion is a claim about a configuration and a configuration can be changed at any time without anybody noticing. That obligation is the subject of the second criterion, and it is why a pass is never a permanent property of a model.
+
+A fail says that a check was carried out and did not return the expected result. It obliges the provider to correct the thing that was wrong, and it is a finding that somebody else may rely on, which is why the implementation records the mismatches it finds rather than only their count.
+
+An unverifiable says that no check was carried out, and it obliges somebody to arrange for one to be. The obligation is not on the provider alone: it is on whoever wanted the assurance. This is the point at which the third status becomes a price rather than a complaint, because a line item that reads as missing evidence can be quoted on an invoice. A provider that has not disclosed its configuration can be told what the disclosure would cost and what it would buy; a party that wanted the assurance and did not get it can be told what it would have had to pay for.
+
+This is also what makes the third status compatible with a rule that a provider can satisfy. The provider is not being asked to produce a result it cannot control. It is being asked to produce an arrangement, which is within its control, and the arrangement is the same thing whatever the result turns out to be.
+
+\section{The status belongs to the pair}
+
+A status is not a property of a model. It is a property of a model together with the arrangement under which the audit was carried out, and of the criterion applied to it.
+
+\[ s_i(m, A) \in \{\text{PASS\idx{PASS}}, \text{FAIL\idx{FAIL}}, \text{UNVERIFIABLE}\} , \]
+
+where $m$ is the model, $A$ the access arrangement, and $i$ the criterion. The reference implementation makes this visible by holding the model fixed and changing only $A$. The same weights that pass all five criteria when the artefact and its protocol are published pass one of them and come back unverifiable on four when the same model is served behind an endpoint with the provider's account as the only document, and pass all five again when an auditor is admitted under an arrangement. The criteria did not move. The arrangement did.
+
+That is a checkable statement about the world and not a definition, and the reference implementation is its witness. It could have come out otherwise: a criterion written so that the provider's account satisfied it would have passed in all three regimes, and the frame would have been vindicated, because the closed regime\idx{Closed regime} would then have been auditable in the relevant sense. The three-status vocabulary is not what makes the closed regime unauditable. The refusal to let an assertion pass as a check is what makes it unauditable, and the third status is what lets that refusal be stated without insulting anybody.
+
+\section{The limit}
+
+Two limits on the third status.
+
+The first is that it is not a way out, and the reference implementation is careful about this in a way that matters. The status is assigned from the auditor's side of the arrangement, not chosen by the party being audited. A provider cannot convert a failure into an unverifiable by declining to disclose, because the record of what was available and what was not is part of the report, and the difference between a document the auditor held and a document the provider withheld is exactly the difference the criterion turns on. The implementation draws the line at self-reporting: a record that the provider wrote about its own traffic is unverifiable because nothing independent has checked it, and a record that an auditor can replay is not. The same rule cuts the other way, and a report is only as good as its reasons: an auditor who records an unverifiable status without saying what was missing has produced a status that cannot be acted on, which is a different kind of uselessness.
+
+The second is that the three statuses are a property of the audit and not of the model, which means that a report full of unverifiable criteria says less about the model than a report full of passes does, and a reader who treats the two as comparable has made a mistake. The reference implementation puts the three regimes side by side for exactly this reason, and the line it prints under the table is the sentence the rest of the book is arguing for: the criteria do not change between regimes, what changes is what the auditor can reach, and unverifiable is not pass.
+
+\begin{keytakeaways}
+\item An audit needs three statuses, because the absence of evidence is neither a pass nor a fail, and two statuses force one of the two errors.
+\item Unverifiable is a statement about the report and not a verdict on the model, and it names the specific arrangement whose absence produced it.
+\item Letting a provider's own account satisfy a criterion turns the criterion into a receipt for the claim it was written to test, and a failure that the provider cannot act on is a complaint rather than a criterion.
+\item The status of a criterion belongs to the model together with the access arrangement, and the criteria themselves do not move when the arrangement changes.
+\end{keytakeaways}

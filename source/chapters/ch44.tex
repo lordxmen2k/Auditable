@@ -1,0 +1,74 @@
+\chapter{The position, stated}
+\label{ch:44}
+
+The book ends where it began, with a claim, and the claim is stated here in its final form, together with the conditions under which it would change. The conditions are not a courtesy. A position that cannot be shown to be wrong cannot be shown to be right either, and this book has tried to make its position falsifiable rather than merely attractive.
+
+\section{The claim}
+
+The rules that govern a machine-learning model should be written against whether the model can be audited at all, and not against how the model is distributed.
+
+The two axes are different questions, and the reason the book takes the second is not that the first is unimportant but that the first is a proxy for the second whose accuracy is a matter of practice rather than of logic. The Union's own general-purpose obligations are excepted for models released under a free and open-source licence, and the exception is voided by the classification of a model as carrying systemic risk (Article 53(2)), while the classification itself turns on capability rather than on openness (Article 51(1)(a)). The law therefore answers the question of who can check with a rule shaped by how the model is distributed.
+
+The claim is not that a released model is safer, and it is not that a hosted model is more dangerous. Both of those would be claims about models, and this book makes none. The claim is about what can be checked and what the check costs. The difference between the two regimes is not a difference in the standard and not a difference in what a determined auditor can reach; it is a difference in the cost of the audit and in who bears it. A released model can be audited by anybody who downloads it, at the cost of one download. A hosted model can be audited by an accredited auditor under an arrangement\idx{Arrangement} that protects both sides, at a cost that has to be named and paid for. Neither regime is auditable for free. Both are auditable.
+
+\section{The five criteria}
+
+The criteria are the same in both regimes, and there are five of them. Each is a principle made into a test with a number in it, and the numbers come from the arrangement rather than from the model.
+
+Frame-independence. Enumerate the redundancies in the description of an input and require the observable to be blind to them. The test applies every member of the group to every document of the evaluation split and compares the outputs with the canonical run; in the reference implementation the group has thirty-two members. The criterion is behavioural, which is why it is the one criterion that a closed deployment can satisfy: it needs nothing but the ability to send a request and compare the two answers.
+
+Configuration fidelity. The audited object is the deployed configuration\idx{Configuration} and not the checkpoint, and the test is a hash of it, taken over the artefact, the decision rule, the scaffold and the protocol. A provider that asserts its own configuration has not been audited. It has been described, and description is what the third status is for.
+
+Protocol attachment. A reported number travels with the arrangement that produced it, and an independent party reproduces it from the artefact and the protocol. The measure is the difference between the reported numbers and the reproduced ones. A number without its protocol is not a fact about a model; it is a fact about a laboratory.
+
+Interference. The geometry of the representation is an audit target that no benchmark touches: the interference between features that ought to be distinct, the distance from the decision boundary\idx{Decision boundary} for each evaluation document, and the smallest edit that changes a prediction. The measure comes out of the weights.
+
+The incident record\idx{Incident record}. The sequence of deployment decisions, complete, and replayable against the model it records. The measure is the number of entries against the number of requests served, and the number of replay mismatches.
+
+\section{What the distribution form changes}
+
+The table is the empirical claim of the book in one picture. In the open regime\idx{Open regime} every criterion passes, because the artefact and the protocol are published and the auditor needs nothing else. In the closed regime\idx{Closed regime} the behavioural criterion passes and the other four are unverifiable\idx{UNVERIFIABLE}, because the configuration was not disclosed, the protocol was not made available, the representation was not made available, and the provider's account of its own traffic is not evidence of that traffic. In the closed regime with access every criterion passes again, at a cost that has to be paid.
+
+The criteria do not change between the regimes. What changes is what the auditor can reach, and what cannot be reached is not a pass.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_criteria_matrix.pdf}
+\caption{The five criteria against the three deployment regimes, with the three statuses. The criteria do not change between regimes. What changes is what the auditor can reach, and what cannot be reached is not a pass.}
+\label{fig:criteria_matrix}
+\end{figure}
+
+Three things follow for the rule rather than for the model. The duty should be written in the criteria, so that it means the same thing in both regimes; the regime should determine the arrangement, the access, and the cost, and the law should say who pays it; and the third status should survive into the instrument, because a regime that converts an unverifiable criterion into a verdict has stopped measuring auditability and started measuring openness.
+
+\section{What the audit cannot show}
+
+The audit of this kind cannot establish that a model is safe, and nothing in this book says that it does. It cannot show that the model performs its intended function, or that it is fair across populations, or that it holds no memorised material. What it can show is narrower and, for the purpose of a rule, better: whether the claims made about the model can be checked by somebody else, and what that check costs.
+
+Its limits are structural and they have been set out in Chapter~\ref{ch:42}. The enumeration of redundancies is a choice, so a pass is a verdict about an enumerated group. The behavioural test sees a decision and a confidence, which is enough for one criterion and for nothing else. The thresholds of the interference criterion are the author's choices. The incident record replays exactly because the decision rule is deterministic, which is a fact about the reference implementation and not about most served models. The population is part of the arrangement, and a claim of frame-independence that does not carry it is a claim about a model and not about a measurement.
+
+\section{How an outside party uses the standard}
+
+The standard is not a document for regulators only. It is a procedure for anybody with an interest in the claims a provider makes, and the three regimes give it three different forms.
+
+In the open regime the procedure is the whole method of this book, and it costs one download. Take the artefact and the protocol as given. Compute the hash of the configuration and compare it with the configuration the deployment says it is running. Recompute the published numbers from the artefact and the protocol and see whether the difference falls within the tolerance the protocol names. Enumerate a group of redundancies in the description of the input and check whether the outputs are blind to them. Read the weights and compute the interference index\idx{Interference index}, the margin, and the single-token edit that flips a prediction. Nothing in that list requires anything of the provider beyond the release, which is why the open regime is the cheapest to audit and not, for that reason, the safest.
+
+In the closed regime the procedure is shorter and it stops earlier. Send the members of the group and compare the answers; that is the first criterion, and it is available to anybody who can send a request. The other four cannot be exercised, because the configuration, the protocol, the representation and the traffic are not available to be examined. The honest result of such an audit is that those four were not exercised. The temptation at that point is to read the silence as a pass, and the whole content of the third status is that it is not: the difference between a criterion that passed and a criterion that could not be run is the difference between a claim about a model and a claim about nothing.
+
+In the closed regime with access the procedure is the first one again, and the further question is what the arrangement gives the auditor and what it takes back. The access may be read-only and inside the provider's perimeter, it may be protected by the arrangements the book has described, and it may cost money. Every one of those is a term the law can name, and a law that names none of them leaves the cost of auditability on the provider's balance sheet, where it becomes a reason not to offer it.
+
+\section{The conditions under which it would change}
+
+The position would change if any of the following turned out to be true. If the criteria do not discriminate, that is, if two deployments that differ materially can produce the same verdict, then they are not measuring what they claim to measure. If checkability turns out to be unrelated to whether the claims it makes are accurate, then the axis gains nothing over the one the law already uses. If release form turns out in practice to track what outside parties can check, then the existing rule is a serviceable proxy and the second axis is unnecessary. If the observable behaviour under a fixed arrangement turns out to be sufficient for the questions that matter, then the internal criteria and the access regime\idx{Access regime} are unjustified burden. If the cost of the access arrangement exceeds the value of the audits it produces, then the regime should be left alone. And if the criteria can be derived without any reference to measurement, then the physics is decoration and the book should lose its title.
+
+\section{What is left}
+
+A claim about a model is worth what the arrangement under which somebody else could have refused it is worth. That is the whole of the standard this book defends, and the standard has the merit of being checkable: a reader can ask what was made available, who checked it, what it cost, and what happened when it failed.
+
+Auditing does not make a model safe. It makes a claim checkable, and it says what that costs, and it leaves the two of those alone.
+
+\begin{keytakeaways}
+\item The rules should be written against whether a model can be audited at all, and not against how it is distributed.
+\item The five criteria are the same in every regime, and the regime changes only the cost of the audit and who pays it.
+\item Unverifiable is not a pass, and an instrument that converts it into a verdict has stopped measuring auditability.
+\item The position changes if the criteria stop discriminating, or if release form turns out to track checkability in practice.
+\end{keytakeaways}

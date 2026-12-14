@@ -1,0 +1,59 @@
+\chapter{What the duty must not say}
+\label{ch:37}
+
+A duty of auditability can be drafted so that it satisfies the letter of the instrument and defeats its purpose, and the defeats are not exotic. Four provisions account for most of them, and each of the four has a plausible defence, which is what makes them dangerous. This chapter states them as prohibitions: a duty of auditability must not presume, must not purchase auditability by disclosure, must not accept an audit that verifies nothing, and must not require an assurance the audit cannot deliver.
+
+\section{The presumption}
+
+Article 53(4) provides that ``Compliance with European harmonised standards grants providers the presumption of conformity to the extent that those standards cover those obligations.'' A presumption is a rule about evidence: it decides what a tribunal may take as established without inquiry. The Act attaches the presumption to conformity with an instrument, which is sound for a question about procedure. A procedure that has been standardised can be followed, and a provider that follows it has discharged its obligation as to the method.
+
+It is not sound for a question about a number. If the presumption covers the provider's report of what it measured, then a well-formatted document about an unperformed measurement is worth as much as a document about a performed one, and the duty becomes a duty about formatting. The rule the drafting needs is that the presumption may attach to the existence of the arrangement\idx{Arrangement} and not to the truth of the claim: a provider that publishes a protocol, grants the access, and lets the number be reproduced has discharged the duty whatever the number turns out to be, while a provider that writes a careful protocol and reports a number nobody reproduced has discharged nothing.
+
+This is where a duty of auditability either works or becomes decoration. A document is the provider's account of its own configuration\idx{Configuration}, and ``A provider that asserts its own configuration has not been audited, it has been described.'' The account may be accurate. The point is that accuracy is not the property being asked for, and a presumption about accuracy is a presumption that the provider's self-description is evidence. A presumption about the arrangement is different in kind: it says that a check was possible, was made, and was reported, which is a fact about the world rather than a claim about the world.
+
+The Act's answer to the question of evidence is a presumption, and the alternative is a status. A status says what the check established, including the case in which it established nothing, and it attaches the consequence to each status rather than to the form of the evidence. The two mechanisms are not rivals: a presumption may attach to the existence of a valid protocol, and a status may attach to the result of the audit performed under it. What cannot happen is a presumption attached to the provider's report of its own measurement, because then the report and the finding are the same document and the duty has collapsed back into a reporting requirement.
+
+\section{The disclosure demand}
+
+The second prohibition is against a duty satisfied by publication. A duty that requires the release of weights, or of training data, or of source code, is written on the axis of distribution: it makes compliance an act of giving something away rather than an act of permitting a check. The Union's law already makes this substitution. Article 53(2) removes the documentation duties for models released under a free and open-source licence, and in doing so it treats the public availability of the parameters as a substitute for the documentation that would otherwise have been required.
+
+Two facts from this book argue against making disclosure the price of auditability. The first is that verification without disclosure is a construction rather than a proposal. The zero-knowledge construction produces proofs of model outputs that ``can be packaged into verifiable evaluation attestations showing that models with fixed private weights achieve stated performance or fairness metrics over public inputs''. The weights stay where they are; what moves is the ability of somebody outside to check a statement about a model they cannot run.
+
+The second is that disclosure is not sufficient. A released model is not thereby audited. The gates still have to be run against it, and they can fail, and the failure is a property of the model rather than of its distribution: in the reference implementation the plain pipeline fails the frame-independence\idx{Frame-independence} gate with 53 violations, and the remediation that works is the removal of a feature from the extractor and the canonicalisation of its synonyms, not the release of anything. A duty that is satisfied by publication buys the appearance of auditability and leaves the audits undone.
+
+There is also a political reason, which the next chapter takes up. A disclosure demand puts the whole question of verifiability at the mercy of a single veto, and the holder of that veto is the party with the most to lose from a check. An access regime\idx{Access regime} asks instead for a price, and a price can be paid.
+
+\section{The audit that verifies nothing}
+
+Three arrangements produce an audit that verifies nothing, and all three are plausible in a first draft.
+
+The first is the audit of the document. This is what conformity assessment is: under Article 43(1) the notified body assesses the quality management system and the technical documentation. It is a real check on the provider's process, and it is not a check on the model. A duty of auditability that is satisfied by a document review satisfies the duty without anybody having run anything.
+
+The second is the audit without an independence requirement. If the provider appoints the auditor, pays the auditor, and receives the auditor's report, then the audit is priced by the party whose position a finding could change. The arrangement may be honest in any particular case. The point is that the duty has to say what it wants from the arrangement rather than trusting the parties to arrange it well, and the field scan of the algorithmic auditing ecosystem found that the question of who audits the auditors is unresolved.
+
+The third is the audit without a record. If the output is a verdict, the reader is left in the position of the reader of the provider's own claim, with an extra signature attached to it. The Act shows the alternative already, in Article 12(1), which requires that ``High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.'' That requirement is the model for what an audit should leave behind: not a conclusion but a record, one that can be replayed, compared with another audit, and put in front of a tribunal.
+
+The audit output therefore has a minimum content, and the content is the five criteria read as a list of artefacts: the identifier of the configuration examined, the protocol under which each number was produced, the result of a reproduction\idx{Reproduction} where one was performed, the analysis of the representation where the access allowed it, and the record of what the system did during the audited period. An audit that returns all five is auditable in the sense this book uses the word. An audit that returns a verdict and a page of findings has returned an opinion, and a tribunal asked to act on an opinion will act on the verdict alone.
+
+\section{The assurance the audit cannot deliver}
+
+The fourth prohibition is the hardest to notice, because it is the one the pressure to be reassuring produces. A duty that requires a provider to certify that its model is safe asks for something no audit can supply. An audit establishes what was measured, under what arrangement, and whether the measurement could be repeated. It does not establish what was true of the model outside the measurement, and no amount of care in the audit changes that. The claim that a model is safe is worth exactly as much as the arrangement under which somebody else could have refused it, and the whole of a duty of auditability is contained in that arrangement.
+
+``The book does not claim that auditing makes a model safe. It claims that a claim which cannot be checked is not a safety claim, and it says what checking costs.'' A duty that converts a requirement to be checkable into a requirement to be safe has asked a tribunal a question that the evidence cannot answer, and the outcome will not be a better answer. It will be a paper answer with an audit attached, which is worse than the honest version because it consumes the credibility of the audit.
+
+The alternative is not that the duty say nothing. It is that the duty say what a reader is entitled to conclude. A claim published under a duty of auditability carries a status, and the status says what happened to it: reproduced, not reproduced, or not reachable. A reader may rely on a claim that has been reproduced under a protocol they can see, and must treat a claim that has not been reproduced as an assertion. That is a smaller promise than safety and a much larger one than silence, and it is a promise the audit can actually keep.
+
+What the duty should require instead is narrow and specific: that the claim be made in a form that can be checked; that the arrangement be specified well enough to be repeated; that an independent party be able to reach the arrangement; that the result be recorded; and that the outcome, whatever it is, be published with the configuration it was reached for. A duty of that kind says nothing about safety, and it is the only kind of duty that can be satisfied by an audit at all.
+
+\section{What this chapter does not establish}
+
+The four prohibitions are necessary conditions and not sufficient ones. A draft can avoid all four and still produce a duty that changes nothing, and the test for that is the five criteria rather than this list. Nor does the chapter claim that the existing instruments contain all four defects in full: the presumption in Article 53(4) is a deliberate and largely reasonable feature of a conformity regime, and it becomes a defect only when it is carried over to a claim about a number. What the chapter does claim is that these are the four places where a duty of auditability is most likely to be drafted into something else, and that each of them can be recognised before the text is published.
+
+The prohibitions also settle nothing about what the duty should contain. A draft that avoids all four defects still has to name an arrangement, say what happens when the check cannot be performed (Chapter~\ref{ch:36}), and say who is to pay for the arrangement (Chapter~\ref{ch:38}), and each of those choices is a choice about money and about power rather than a choice about language.
+
+\begin{keytakeaways}
+\item A presumption of conformity may attach to the existence of an arrangement and not to the provider's report of its own measurement, or the duty is a reporting requirement in another name.
+\item A duty satisfied by publication buys the appearance of auditability and leaves the audits undone, since a released model can fail the same gates a hosted one does.
+\item An audit that returns a verdict and no record leaves the reader where the provider's own claim left them, with a signature attached.
+\item A duty that demands an assurance of safety asks a tribunal a question the audit cannot answer, and spends the credibility of the audit when it is answered with paper.
+\end{keytakeaways}

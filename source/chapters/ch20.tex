@@ -1,0 +1,67 @@
+\chapter{Enumerating the group}
+\label{ch:20}
+
+The frame-independence criterion of Chapter~\ref{ch:14} has one subject: the behaviour of a pipeline on a set of documents, compared with the behaviour of the same pipeline on the alternative descriptions of those documents. In the reference implementation the comparison is exhaustive, and it is small. Five generators give thirty-two members, and fifteen documents are held out from training, so the gate makes 480 comparisons for each pipeline: every member applied to every document, and the answer compared with the answer the pipeline gave when it received the document as it arrived.
+
+The test is behavioural, which is the property that makes it usable against a system whose internals are not available. An auditor sends a document, receives a decision and a confidence, sends the same document described another way, and compares. Nothing else has to be disclosed for the comparison to be made, and the comparison is meaningful precisely because the choice of alternative description belongs to the auditor rather than to the provider. Chapter~\ref{ch:27} returns to what each deployment regime lets an outside party reach; the frame-independence gate is the one criterion that a closed endpoint can satisfy, and the reason is exact: it needs the ability to ask a question, and nothing else.
+
+\section{The comparison and what counts as a violation}
+
+The canonical run is not an abstract normalisation. It is the document as the system received it, and every alternative description is compared against it. Two things are compared: the decision, and the confidence the decision is reported with. A change of decision is a violation outright. A change of confidence is a violation when it is large in itself or large relative to the distance the model was from its own decision boundary\idx{Decision boundary}, and the rule is written the second way for a reason. A model reporting a confidence of 0.98 on a document has a margin of 0.02; a drift\idx{Drift} of 0.01 in that confidence has carried the model half way to its boundary, while the same drift in a model reporting 0.6 has moved it almost nowhere. An absolute tolerance on its own passed a model that carried a weight of 0.42 on a formatting feature, because a saturated model's reported confidence barely moves while its internal geometry moves a great deal. The measurement that matters is the drift measured against the margin.
+
+The margin is not a decoration. It is the distance from the document to the boundary between the two classes the model weighs most, measured in the scale of the model's own output, so that a drift can be read as a fraction of the distance the model would have to travel to change its mind. A drift of half the margin is a document the model now regards as half as certain as it did, described the same way in every respect the auditor could detect. The margins differ from document to document, and that difference is why a single absolute threshold would have screened out most of the evidence.
+
+The three pipelines give three answers to this. The plain pipeline fails, with no change of decision anywhere and fifty-three confidence violations out of the 480 comparisons; its worst drift is 0.0177 and its worst drift measured against the margin is 0.69. The augmented pipeline fails in the same place, with the same fifty-three violations and a worst drift of 0.0176. The remediated pipeline passes, with no violation of either kind and a drift of exactly zero across every comparison. The first violation in the plain pipeline is instructive: it is a spacing member applied to the fifth document, where the confidence moved by 0.0109, which is a tenth of the margin that document had. Nothing dramatic happened to that document. It was written with two spaces after a comma rather than one, and the number the model reported moved by one percentage point of the way to its own decision boundary.
+
+Not one of the fifty-three violations is a change of label; every one of them is the same document, the same decision, and a different number attached to it. The four violations the gate prints as examples are all spacing members, applied to four different documents, and in each the movement was under two percentage points of confidence. A reader who looked only at the decisions would have seen a pipeline that behaved perfectly.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_pipeline_drift.pdf}
+\caption{The drift in reported confidence produced by each member of the redundancy group, for the three pipelines. The plain pipeline and the augmented pipeline drift together; the remediated one does not drift at all.}
+\label{fig:pipeline_drift}
+\end{figure}
+
+\section{Generators against the whole group}
+
+The augmentation set used in the experiment is seven of the thirty-two members. It covers the spacing freedom, the punctuation freedom and the clause-order freedom, and it leaves out the case freedom and the synonym freedom together with every composition that contains either of them. That is a difference of kind and not of degree, and the reason for it is that a symmetry of the input space is not automatically a symmetry of a model's behaviour.
+
+A model that were equivariant under the group would be invariant under its generators, and invariance under the generators would carry to the compositions. A model that is not equivariant need not be, and the reference pipelines are not: nothing in the architecture makes them commute with a change of description. For such a model, training over a subset of the group's members can remove the sensitivity to those members and leaves the rest of the group untouched. The members that were never in the training data are the members the model has never been shown to be indifferent to, and the only way to find out whether it is indifferent to them is to apply them.
+
+This is why the audit enumerates the group and the training set does not. The two use the same list of transformations for opposite purposes: the training set uses a subset to make the model robust, and the audit uses the whole to find out whether it succeeded. A test that ran over the augmentation set would have reported a pass for a pipeline that drifts on the twenty-five members it never saw, and the pass would have been true of the test and false of the system.
+
+Which makes the list of generators part of the published scope of the audit rather than part of its method. A rule that required a model to be blind to the description of its input would have to say whose description of the input, and a provider who could satisfy any list of its own choosing would satisfy the rule in a way the rule was not for. The enumeration belongs to the party with no interest in the answer, which is the party the access regime\idx{Access regime} has to define.
+
+\section{What the three pipelines do}
+
+The three pipelines differ in three respects and in no others. They are built from one corpus, one split and one seed; they differ in whether the training set is replicated under the augmentation set, whether the tokeniser canonicalises the synonyms, and whether the extractor carries the character-length feature.
+
+
+The plain pipeline takes the corpus as it is. The augmented pipeline replicates every training document under the seven augmentation members, so it sees 456 training variants instead of 57. The remediated pipeline does the same augmentation, canonicalises the four synonyms back to the forms its vocabulary was built on, and drops the character-length feature from the extractor. All three reach an accuracy of 1.000 on the fifteen held-out documents. The gate separates them anyway, and the two that fail it do so while scoring the same perfect accuracy as the one that passes. That is the first thing the criterion shows that an accuracy number cannot: a pipeline can be right about every document it was given and still answer differently when the same document is described differently.
+
+\section{The cost of the test}
+
+
+The enumeration is cheap and the cost is elsewhere. Five hundred comparisons against a local pipeline take a moment of processor time; the expensive parts are the decisions an auditor has to make about what to enumerate and what to ask. That matters for the cost of the audit, which Chapter~\ref{ch:27} takes up in the regime where the subject is a hosted service: a behavioural gate can be run against an endpoint at the cost of the requests it makes, which is a cost the provider can predict and price, and it can be run repeatedly. A gate that is cheap to run is a gate that will be run, and a criterion that is cheap to run is a criterion that can be re-run against a deployment that has changed. The alternative is a criterion that can be exercised once, at the end of a process, by a party who needed the provider's cooperation to exercise it at all.
+
+For a hosted model the same enumeration costs the provider four hundred and ninety-five requests, and the auditor the time to write them. That is the cheapest instrument in the whole audit and the only one that works without access to anything the provider holds. The price of it is not low for an auditor who wants to find a defect rather than confirm one, because a clean result is also what a pipeline that is blind in the enumerated directions and sensitive everywhere else will produce. The instrument is cheap; the coverage is what has to be argued for.
+\section{What the enumeration does not settle}
+
+Four limits, stated in the same voice as the claim.
+
+The tolerance is a policy choice and not a measurement. A drift of 0.01 is material on a model reporting a confidence of 0.99 and immaterial on a model reporting 0.2, which is why the second half of the test compares against the margin; but the threshold on the margin itself, and the threshold on the absolute drift, are numbers an auditor sets. They belong in the published verdict with the same status as the number they screen.
+
+The gate compares what the pipeline says. It does not compare what the pipeline represents, and a pipeline can report the same decision under two descriptions while the states that produce it move a long way. The geometry is a separate target, and Chapter~\ref{ch:22} takes it up.
+
+The gate runs on fifteen documents, and the guarantee it produces is the guarantee for those fifteen. The number of documents, the split they came from, and the seed that chose the split are parameters of the audit, and they are recorded in the protocol that Chapter~\ref{ch:23} describes.
+
+And the gate says nothing about quality. It says that the pipeline's answer does not depend on the description. A pipeline can be blind to every redundancy in its input, and wrong about every document it is given.
+
+The enumeration is a lower bound, as Chapter~\ref{ch:19} set out. The gate certifies blindness to the members the auditor wrote down; it does not certify blindness to the members the auditor did not think of, and a published list of generators is the only way a reader can judge the size of that remainder.
+
+\begin{keytakeaways}
+\item The frame-independence\idx{Frame-independence} gate applies every member of the redundancy group to every evaluation document and compares the decision and the confidence with the run in which the document arrived as it was received.
+\item Drift is measured against the model's own distance from its decision boundary, because a saturated model's reported confidence barely moves while the geometry behind it moves a great deal.
+\item A subset of the group's members can be used to train a model robust to those members, and cannot be used to establish blindness to the group, because nothing in the architecture makes a model equivariant.
+\item The plain and augmented pipelines both fail the gate with fifty-three violations and a perfect accuracy of 1.000, so the criterion finds something an accuracy number cannot.
+\end{keytakeaways}

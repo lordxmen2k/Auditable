@@ -1,0 +1,62 @@
+\chapter{The cost of access}
+\label{ch:29}
+
+An access arrangement\idx{Arrangement} is a transfer, and a transfer has a price at both ends. The provider gives up something: the protection it has built around the thing it has made, and the machinery it has built to make the audit possible at all. The auditor spends something: time, money, equipment, and the opportunity cost of not doing something else. An access regime\idx{Access regime} that does not name both prices has not described an arrangement; it has described a transfer with the invoice missing, and the party that does not pay sets the terms. This chapter is about that invoice, and about the honest accounting of what an auditor may take away.
+
+\section{Two prices, not one}
+
+It is tempting to think of the price of access as a single number that the provider pays. That is the way the disclosure framing thinks about it: openness is a cost the provider bears and the public enjoys. Under an arrangement the price splits, and both parts have to be stated.
+
+The provider's price is the cost of protection. If the arrangement lets an auditor see the artefact, then what the provider pays for is the protection of the artefact, and it pays either in the risk of reconstruction or in the cost of the machinery that makes reconstruction hard. If the arrangement stops at a black box, the provider's price is the cost of running that box: the proving system, the attestation infrastructure, the probe generation, the hardware. The verified literature gives one point on that scale. The Groth16 workflow quoted in Chapter~\ref{ch:28} ``remains practical as the probe set scales from 1 to 50, where proving time increases from 1.02 to 1.78 seconds, verification remains near 0.84 seconds, and proof size remains constant.''
+
+The auditor's price is the cost of doing the work the arrangement enables. Here the reference implementation is more useful than an estimate would be, because the work is countable. To produce a verdict on the frame-independence\idx{Frame-independence} criterion an auditor has to enumerate the redundancy group of the pipeline first, five generators composing thirty-two members, because a behavioural test is meaningless unless it says which descriptions it compared; and then make four hundred and eighty comparisons across fifteen evaluation documents. To produce a verdict on the interference criterion the auditor has to reach the representation and compute a set of contrast pairs, five of them in the implementation, along with the interference index\idx{Interference index} and the distances to the decision boundary\idx{Decision boundary}. To produce a verdict on the incident record\idx{Incident record} the auditor has to have the record and a way to replay it, six entries in the implementation. Each of these is time and money, and each is a price the arrangement transfers to somebody.
+
+\section{The two corners of the trade}
+
+The three arrangements of the reference implementation are three points on this trade, and each of them can be priced in the units the evidence supplies.
+
+The cheapest point is the closed regime\idx{Closed regime}. The provider pays for an endpoint and for the machinery that produces the attestation, and it pays almost nothing else, because the artefact never leaves. The auditor pays for four hundred and eighty queries and for the work of designing them. What the auditor buys is one criterion and one verdict, and what the provider buys is a system that can say it has been tested. Both sides pay little and both sides get little, and this is the point that a rule written against disclosure would miss: on the disclosure dial this arrangement looks like a refusal, and it is in fact a cheap purchase of a small audit.
+
+There is a fourth point on this trade that the three regimes do not cover, and it is the one the regime with access is built on: the price of the arrangement's own supervision. Somebody has to decide what the auditor is allowed to see, when, for how long, under what supervision and with what record of what was taken. In the reference implementation that decision is made by the provider and by nobody else, and it costs nothing because the arrangement is a laboratory exercise. In a regime that asks for access as a matter of law, the supervision is a standing institution with its own staff, its own premises and its own liability, and it is the largest single line item on the provider's side of the invoice, larger than the artefact it protects.
+
+The dearest point is the regime with access. The provider pays for the protection of the artefact throughout the access and for the supervision of the access, and the price is high because the thing at risk is the thing the provider values most. The auditor pays for the whole of the audit, which in the implementation is the four hundred and eighty comparisons and the four further checks with them. What the auditor buys is all five criteria and a body of reproducible evidence.
+
+Between them lies the cryptographic arrangement of Chapter~\ref{ch:28}, where the provider's price is the proving infrastructure and the auditor's price is a verification that is close to constant at about 0.84 seconds however many probes the proof carries. What the auditor buys there is a check on an aggregate claim, not the geometry and not the record, which is the limit that chapter set out.
+
+\section{The cheapest arrangement}
+
+There is a data point in the same evidence that is worth separating out, because it sets the floor.
+
+The cheapest arrangement available to an auditor is the one that requires nothing but the ability to send a request. The redundancy group is the auditor's to choose, because the redundancies in the description of an input are properties of the description and not of the model. The discipline on which the first criterion rests is old and well tested: ``metamorphic\idx{Metamorphic relation} testing tests relations among inputs and outputs rather than the correctness of each output'' (10.1109/TSE.2018.2876433). It therefore needs no access to the system under test beyond its interface. In the closed regime of the reference implementation this arrangement delivers the first criterion and nothing else, at a cost to the provider close to nothing and at a cost to the auditor that is the time of running the queries.
+
+So the cheapest arrangement buys one of the five criteria. This is the sharpest form of the accounting: the arrangement determines both the reach and the bill, and the pair cannot be chosen independently.
+
+\section{The accounting of what can be taken}
+
+The other half of the honest accounting is what the auditor can leave with, and it is the half usually left out, because the arrangement is usually described from the auditor's side and the extraction risk is usually described as a threat rather than as a price.
+
+Let $A(X)$ be the set of artefacts an auditor can extract under an arrangement $X$, and let $P(S)$ be the cost of protecting a set $S$ from being reconstructed by somebody who has seen it. The provider's protection bill has a floor:
+\[
+C_p(X) ;\geq; P\bigl(A(X)\bigr),
+\]
+and the floor is monotone: the more an arrangement hands over, the more the provider must pay to keep what it did not hand over. The two prices are therefore not independent. An arrangement that grants the auditor everything has a large $A(X)$ and a large protection bill, and an arrangement that keeps everything has a small $A(X)$ and cannot reach the criteria that need the artefacts. There is no arrangement in which the reach is large and the protection bill is small, and a regime that promises both is promising a thing that does not exist.
+
+The reference implementation shows what the most generous arrangement looks like in practice. Its closed regime with access gives the auditor the artefact, the protocol and the record of the traffic. That is enough to rebuild the audited system from outside, which is exactly what it is for, and it is also everything the closed regime was withholding. The most complete audit and the most complete exposure are the same arrangement.
+
+Two further line items belong on the invoice and are routinely left off it. The first is what happens to the artefact after the audit: whether the auditor may keep it, whether the provider may require its destruction, and whether either of those can be checked afterwards. A regime that grants access without saying what follows the access has granted a licence without terms, and the terms are the part that protects the provider. The second is the cost of the auditor's independence. An auditor who is paid by the provider has an interest that the provider may not intend and cannot avoid, and a regime that fixes the price of the audit without saying who may pay it has left the independence of the audit up to the balance of the arrangement, which is where it will usually settle.
+
+\section{What this chapter does not establish}
+
+It does not put a price on anything. The book has no verified source for the cost of protecting a model from extraction, and the ledger records the literature on model extraction and on confidential computing as not yet verified, so this chapter specifies the two line items and the direction of the trade and stops there.
+
+It does not establish that the protections on offer are sufficient, nor that the protections a provider offers in exchange for access are honest. A regime that asks for a protection and does not test it has asked for a promise.
+
+It does not argue that access should be refused. The claim is narrower: an arrangement that is silent about who pays and about what can be taken is not a regime, and every provider and every regulator who writes one has to decide where on the trade it sits.
+
+The limit of the chapter is that it prices the arrangement in units of work rather than in money, because work is what the verified evidence measures. Money is what a regime has to name, and the two are related but not the same: a regime that specifies the work without specifying the money has specified a task rather than a right.
+\begin{keytakeaways}
+\item An access arrangement is paid for twice, once by the provider in protection and once by the auditor in time, and a regime that names one price and not the other has named half an arrangement.
+\item The cheapest arrangement available to an auditor requires nothing but the ability to send a request, and it buys exactly one of the five criteria.
+\item The provider's protection bill has a floor set by what the arrangement lets the auditor extract, so reach and protection cannot both be large.
+\item The arrangement that buys the most complete audit also produces the most complete exposure, and an account that omits the second is not an account.
+\end{keytakeaways}

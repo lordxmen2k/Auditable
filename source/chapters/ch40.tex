@@ -1,0 +1,71 @@
+\chapter{The quantum-washing precedent}
+\label{ch:40}
+
+A vocabulary can outlive the structure that justified it, and when it does, the writing it supports does not notice. There is a documented case of this in the machine-learning literature, and this chapter sets it beside the book's own argument, because the case is a test the book has to pass.
+
+\section{The precedent}
+
+The case is the reduction of quantum machine learning to kernel methods. For a period, supervised models built from quantum circuits were described in the language of quantum mechanics: states, superposition\idx{Superposition}, interference, measurement. Then the structure was examined, and the finding was that the models were much closer to something classical: ``it has been repeatedly noted that their mathematical structure is actually much more closely related to kernel methods`` (arXiv:2101.11020). The reduction that followed is not a complaint but a construction, with a guarantee attached: ``a lot of near-term and fault-tolerant quantum models can be replaced by a general support vector machine whose kernel computes distances between data-encoding quantum states``, and ``Kernel-based training is then guaranteed to find better or equally good quantum models than variational circuit training`` (arXiv:2101.11020).
+
+Note what that result does and does not say. It does not say that the quantum circuits were badly built, and it does not say that quantum computing cannot do what classical computing cannot; it is not a claim about the physics of the hardware. It says that the quantum apparatus was not what made these models work. The guarantee runs one way and it is the decisive direction: the classical substitute is never worse, so the quantum machinery cannot have been carrying the performance.
+
+\section{How the washing is detected}
+
+Three moves, and all three are reusable outside the case they came from.
+
+The removal test asks what the borrowed apparatus contributes that a model without it could not. In the kernel case the answer was nothing measurable, because the kernel computes the distances the circuit was computing, in a space the classical learner can also reach.
+
+The guarantee test asks what the borrowing buys, and then insists on the answer being a statement rather than a mood. A field that has been borrowing seriously will state what it gets; the kernel reduction goes further and states the opposite, in the form of a result about training.
+
+The survival test asks what is left after the borrowing is removed, because the survivor is what the borrowing was never carrying. Here the survivor is the encoding of data into states: ``the way that data is encoded into quantum states is the main ingredient that can potentially set quantum models apart from classical machine learning models`` (arXiv:2101.11020). The circuit was the costume; the encoding was the work.
+
+\section{Where this book came near it}
+
+The book borrows too, and the honest place to begin is with the borrowing it nearly made badly. The mean-field theory of transformers takes the number of layers to infinity and obtains a continuous formulation: ``It further considers an infinite number of layers leading to a time-continuous formulation`` (arXiv:2608.25055). What evolves is a distribution of tokens rather than a vector, and it evolves ``according to a McKean--Vlasov transport equation`` (arXiv:2608.25055). The consequence the book draws is a negative one, and it is the consequence that keeps the borrowing honest: the dynamics through depth is a semigroup rather than a unitary evolution, so it belongs nearer a heat equation than to a wave function, and the techniques that depend on genuine unitarity have no purchase here.
+
+Had the book written that a transformer propagates a state through depth, and left the sentence there, the passage would have been quantum decoration. The object is a distribution over tokens and the flow that carries it is a transport equation; a wave function was never in the picture. The book says what is in the picture, and the sentence it writes is a claim that could be false: that the deep limit of this architecture is a flow and not a unitary evolution. That claim can be checked against the mathematics of the model.
+
+\section{What washing looks like from the inside}
+
+Three symptoms, in the order they tend to appear.
+
+The first is a phrase that names the target rather than a structure of it. A structure of the target would be a relation the target either has or lacks: that the description of an input carries redundancy, that the representation packs features against each other, that a report is a statement about an arrangement\idx{Arrangement}. A phrase like the one the book refuses to use names a field, not a structure, and a field cannot be shown or refuted.
+
+The second is the removable apparatus: the borrowed machinery could be taken out and the results would stand. This is the only symptom that can be tested mechanically, and it is the one that ended the case above.
+
+The third is the need to defend the borrowing in every paper. A technique that is doing work is stated and used and its results depend on it; a label is asserted and explained, because the explanation has to do the work that the mechanism does not.
+
+None of this is fraud. The papers that used the vocabulary were, in the main, careful about their results. The cost falls on the reader, who receives an impression of depth that the apparatus did not supply, and on the field, which spends attention on a distinction that the evidence has already dissolved.
+
+\section{The third borrowing, which is a construction}
+
+The book's third borrowing is of a different kind, and the precedent separates the two kinds in a useful way. Attention heads are used to construct Euclidean scalar field theories, with correlators defined by averaging over random network parameters, and the statistics that result are not trivial: shared random softmax weights ``induce non-Gaussian field statistics that persist in the infinite-width limit`` (arXiv:2602.10209).
+
+This is a construction and not a label, so the removal test does not apply to it: there is no classical model of a field theory that reproduces the correlators, and to ask whether the quantum framing could be removed would be to ask whether the construction is the object. What applies instead is the other test, and the construction passes it, because what it claims is measurable. Two claims survive from it in this book, and both are claims about what an audit should look at. The first is that the meaningful object of the theory is a correlator\idx{Correlator}, which is an observable, so the auditable thing about a model is its behaviour under a stated arrangement rather than its internals. The second is that the theory is defined over an ensemble\idx{Ensemble} of parameters rather than over one network, which is the same move the access regime\idx{Access regime} makes when it audits a model served from a population rather than from a checkpoint.
+
+The three borrowings therefore fail and pass for different reasons, and the differences are the point. The general vocabulary fails because it names nothing. The measurement vocabulary passes because the claims it generates are about models and the evidence can refuse them. The construction passes because the claims it generates are about quantities that can be computed. The physics supplies criteria; it does not supply the model.
+
+\section{What the precedent costs this book}
+
+The book borrows the physics for the shape of its criteria, and the precedent is a warning about that borrowing in particular. The physics supplies four ideas: that a number without its arrangement is not a fact; that a description carries redundancies and the observable must be blind to them; that a representation packs features and the geometry of that packing can be examined; and that a measurement leaves a record that can be replayed.
+
+Apply the removal test to each of them, honestly. Strip the quantum vocabulary and what remains is this. A reported number is a claim about an arrangement, and another party can check it only if the arrangement is available. An input's description contains redundancies, and a system whose answer changes when those redundancies change is answering partly about the description. Features compete for representational capacity, and the geometry of that competition is computable from the weights. An audit is worth something only if it can be replayed. Every one of these is a statement about models. None of them requires a quantum system, and none of them is asserted about one.
+
+Two of the four have support in the machine-learning literature that has nothing to do with physics. The first: reproducibility is the condition under which a published number can be checked, and the reproducibility programme of 2019 exists because published results drift\idx{Drift} when the arrangement is not fixed (arXiv:2003.12206). The second: the engineering discipline of testing relations among outputs rather than the correctness of each output is the discipline the frame-independence\idx{Frame-independence} gate uses, and it has a literature of its own (10.1109/TSE.2018.2876433). The gauge-free language is therefore not borrowed from physics alone; it is the ordinary language of metamorphic\idx{Metamorphic relation} testing, with a physics-shaped notation laid over it.
+
+So the book keeps the physics for what it is actually for: a compact notation for a structure that measurement and inference share, and a set of five criteria that fall out of it. It does not claim that the model is a quantum system, and Chapter~\ref{ch:39} keeps a list of which of the book's analogies could be false.
+
+\section{The limit of the precedent}
+
+Two limits, and the first is a limit on the test rather than on the case.
+
+The removal test is available only where the borrowing can be removed. Some analogies are constructions rather than labels. A lattice gauge theory of attention is a claim that attention admits that structure, with a construction and a constraint attached, and the constraint is strong: the only equivariant update of an edge is the one the symmetry permits (arXiv:2610.37656). Such a construction can be wrong in ways that no removal test can detect, because there is no classical version to remove it to. Those analogies are answerable by the test of falsifiability instead, and by nothing else.
+
+The second limit is that the precedent is a precedent and not a theory. It shows a failure and shows how the failure was detected, in one field, once. The general account of how an analogy may carry a conclusion without an identity is not something this book has verified, and Chapter~\ref{ch:41} says so at the length the evidence allows.
+
+\begin{keytakeaways}
+\item The quantum-vocabulary case is a documented reduction with a guarantee attached, not a complaint.
+\item The removal test, the guarantee test and the survival test are reusable ways to detect it.
+\item The book's own criteria survive the removal of the quantum vocabulary, and two of them have independent support.
+\item The removal test does not apply to analogies that are constructions rather than labels.
+\end{keytakeaways}
