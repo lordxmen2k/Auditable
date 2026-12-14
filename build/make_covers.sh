@@ -7,9 +7,9 @@
 # DCTDecode JPEG, which keeps the file small and makes the cover
 # typography identical to the book's own.
 #
-# The plates are not drawn by this script. They were drawn in code for
-# earlier titles in the series; for this title the plate is a generated
-# image, and the history is in research/cover_draw.json.
+# The plates are not drawn by this script. They were generated for this
+# title; the record of what was asked for, what came back, and what was
+# redrawn is in research/cover_draw.json.
 #
 # Usage: ./build/make_covers.sh
 set +e
@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 
 mkdir -p "$HOME/.fonts"
-cp fonts/Outfit-*.ttf fonts/JetBrainsMono-*.ttf fonts/DejaVuSansMono-*.ttf "$HOME/.fonts/" 2>/dev/null || true
+cp fonts/Outfit-*.ttf fonts/DejaVuSansMono-*.ttf "$HOME/.fonts/" 2>/dev/null || true
 fc-cache -f >/dev/null 2>&1 || true
 
 # 1. the plates

@@ -1,0 +1,43 @@
+{
+  "seed_material": "Auditable",
+  "standing_rule": "The cover picture of a title must be about that title. A plate, drawn or generated, may not reuse the geometry of an earlier title in the series: every cover in the series is a different picture of a different subject. The front and the back are two different pictures. The ground is dark enough for light type to read over it, and the artwork carries no lettering of its own.",
+  "draw_order": [
+    "the field of fine parallel rails of pale mint light",
+    "the one closed rectangle among them, brighter than the rest",
+    "the single warm amber point at one corner of the rectangle",
+    "the short upright hairline of light, low in the frame",
+    "the row of twelve small amber points, each a little different",
+    "baked legibility scrim",
+    "crop marks"
+  ],
+  "redraws": [
+    {
+      "draw": "image-model generation, first attempt at the back plate",
+      "result": "the subject was right but it stood too high and too far left: the slit ran from 32 per cent of the frame height to the bottom edge and sat across the imprint area",
+      "resolution": "the back plate was generated again with the subject low and to the right; the second plate was still too tall and ran off the foot of the frame, so a third was generated with the subject rearranged as a short horizontal group in the bottom sixth"
+    }
+  ],
+  "shipped_artwork": {
+    "method": "generated image; the cover typography is set over it in LaTeX, as the plates of the earlier titles were",
+    "front": {
+      "file": "figures/cover_front_art.jpg",
+      "print_size": "6 x 9 in at 300 DPI (1800 x 2700 px)",
+      "source_pixels": "3360 x 5024",
+      "node_id": "473979188740190",
+      "sha256": "dab65cbe6cd550f214eb9ee76636462df6d6c90ab12542240ac80c7f512e3f1f",
+      "subject": "a field of very fine parallel rails of pale mint light, and among them one single closed rectangle drawn brighter than the rest, with a small warm amber point at one corner of it",
+      "prompt": "Cover artwork for a technical monograph titled \"Auditable\". A deep indigo-black ground. Across the middle of the picture runs a vast field of very fine, closely spaced parallel rails of pale mint light, all horizontal, all evenly spaced, running from the left edge to the right edge and fading into the darkness at both edges. Among these many parallel open rails, one single closed rectangular loop stands out: the loop is formed by four of the rails turning to close on themselves, drawn brighter than the rest, so that a clean rectangle of mint light sits inside the field with its own interior empty and dark. The loop is the only closed figure among the open rails, and it sits slightly right of centre and slightly below the middle. Flat orthographic graphic composition, vertical poster format, fine grain in the black, soft halo around the light, hairline precision. The upper quarter and the lower fifth of the frame are empty black, so that a publisher can set a title and an imprint over them; the artwork carries no lettering of its own. Print-like, high contrast, minimal, dark, with a single restrained warm amber accent point at one corner of the loop.",
+      "note": "the closed rectangle is the one figure in the picture that does not run off the edge, and it is the quantity in a gauge description that cannot be removed. The rails stop about 1.7 in above the foot, so the type sits in the empty bands above and below them and nothing falls on the artwork"
+    },
+    "back": {
+      "file": "figures/cover_back_art.jpg",
+      "print_size": "6 x 9 in at 300 DPI (1800 x 2700 px)",
+      "source_pixels": "3360 x 5024",
+      "node_id": "473980475056400",
+      "sha256": "480c2e976292a08eea594cf5227f27b3c9c5d7c8e5550e228b85f48729e4198f",
+      "subject": "a single short upright hairline of pale mint light, and beside it a horizontal row of twelve small warm amber points, each a little different, the row ending abruptly",
+      "prompt": "Cover artwork for a technical monograph. Deep indigo-black ground with fine grain. The subject is a single measurement and the record it leaves, arranged as a SHORT HORIZONTAL GROUP that sits entirely in the bottom sixth of the picture, spanning the right half of the width and no more. In that group: one short upright hairline of pale mint-white light, about one twelfth of the frame height, standing alone; and immediately to its right, a horizontal row of twelve tiny warm amber points, evenly spaced, each one a small dot of a slightly different size, the row running to the right and ending abruptly. The whole group is small and low: the upper five sixths of the picture is empty flat black, and the left half of the picture is empty flat black, including the bottom-left corner, which is completely clear. Flat orthographic graphic composition, vertical poster format, hairline precision, soft halo, print-like, high contrast, minimal, dark, with a single restrained warm amber accent, and carrying no lettering of its own.",
+      "note": "the hairline is the arrangement and the row of points is the record the measurement leaves behind. It is the counterpart of the front plate: light that has been recorded rather than light that closes a loop. It sits in the bottom sixth, below the blurb, and the imprint runs clear of it on the left"
+    }
+  }
+}

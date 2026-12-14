@@ -1,0 +1,95 @@
+% =====================================================================
+%  Front cover — Auditable
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+%
+%  The plate under the type is a generated image, not a drawing: a field
+%  of very fine parallel rails of pale mint light, and among them one
+%  single closed rectangle, brighter than the rest, with a small warm
+%  amber point at one corner of it. The closed loop is the one figure
+%  in the picture that does not run off the edge, and it is the one
+%  quantity in a gauge description that cannot be removed.
+%
+%  The rails stop about 1.7 in above the foot, and the type sits in the
+%  empty bands above and below them, so that no lettering falls on the
+%  artwork.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ground}{HTML}{0C1016}
+
+% ---- Standing identity, shared with the book and the back cover --------
+\input{identity.tex}
+\definecolor{ink}{HTML}{E6EBEF}
+\definecolor{inkdim}{HTML}{8B9BA7}
+\definecolor{accent}{HTML}{E0A458}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed ---------------------------------------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.jpg}};
+
+  % ---- the eyebrow ---------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent,text width=4.55in,align=left] at ([xshift=0.62in,yshift=8.68in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=22}\MakeUppercase{Five criteria, and the third status}};
+
+  % ---- the title -----------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=8.38in]current page.south west)
+    {\fontsize{30}{34}\selectfont\sffamily\bfseries AUDITABLE};
+
+  \fill[accent] ([xshift=0.62in,yshift=7.82in]current page.south west)
+         rectangle ([xshift=2.60in,yshift=7.835in]current page.south west);
+
+  % ---- the promise ---------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=ink,text width=4.55in,align=left] at ([xshift=0.62in,yshift=7.32in]current page.south west)
+    {\fontsize{11.4}{14.4}\selectfont\sffamily
+     What the physics of measurement says about models, and what it does not.};
+
+  % ---- the caution ---------------------------------------------------------
+  %  Below the rails, in the field the plate leaves empty, where the light
+  %  has already fallen away and the ground is flat.
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=4.55in,align=left] at ([xshift=0.62in,yshift=1.52in]current page.south west)
+    {\fontsize{9.2}{12.2}\selectfont\sffamily\itshape
+     What can be checked at all, and what it costs to have it checked.};
+
+  % ---- credits -------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.20in]current page.south west)
+    {\fontsize{12.4}{14.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \fill[accent] ([xshift=0.62in,yshift=1.02in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=1.035in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=4.0in,align=left] at ([xshift=0.62in,yshift=0.36in]current page.south west)
+    {\fontsize{8.4}{11.6}\selectfont\sffamily
+     \bookImprint\\
+     \bookEdition\\
+     Licensed under the \bookLicense\\
+     DOI \bookDOI};
+\end{tikzpicture}
+\null
+\end{document}
