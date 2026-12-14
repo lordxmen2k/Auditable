@@ -467,17 +467,24 @@
     "authors": [
      "Max Born"
     ],
-    "container": "Zeitschrift f\ufffdr Physik",
+    "container": "Zeitschrift f\u00fcr Physik",
     "publisher": "Springer Science and Business Media LLC",
-    "title": "Zur Quantenmechanik der Sto\ufffdvorg\ufffdnge",
+    "title": "Zur Quantenmechanik der Sto\u00dfvorg\u00e4nge",
     "type": "journal-article",
     "url": "https://doi.org/10.1007/bf01397477",
     "year": 1926
    },
    "doi": "10.1007/BF01397477",
    "expected": "Quantenmechanik der Sto",
+   "repair": {
+    "index_container": "Zeitschrift f\ufffdr Physik",
+    "index_title": "Zur Quantenmechanik der Sto\ufffdvorg\ufffdnge",
+    "publisher_container": "Zeitschrift f\u00fcr Physik",
+    "publisher_title": "Zur Quantenmechanik der Sto\u00dfvorg\u00e4nge",
+    "source": "https://link.springer.com/article/10.1007/BF01397477?error=cookies_not_supported&code=9595ecfc-d0ff-44be-a8be-ecfe48853f86"
+   },
    "resolution": {
-    "final": "https://link.springer.com/article/10.1007/BF01397477?error=cookies_not_supported&code=a143a41a-5d78-4f01-9966-d2047d374be7",
+    "final": "https://link.springer.com/article/10.1007/BF01397477?error=cookies_not_supported&code=9595ecfc-d0ff-44be-a8be-ecfe48853f86",
     "http": 200
    },
    "resolved": true
@@ -656,10 +663,11 @@
    "url": "https://archive.org/details/ost-physics-36276-pdf"
   },
   "eu_ai_act": {
+   "confirmed_manually": "Regulation (EU) 2024/1689; EUR-Lex answers an automated request with a 202 challenge and an empty body, and the official text was fetched instead from the Publications Office's Cellar resource, both the original of 2024 and the consolidated text of 27 July 2026, which are held in research/sources/",
    "expected": "2024/1689",
    "resolution": {
     "final": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=en",
-    "http": 200
+    "http": 202
    },
    "resolved": true,
    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=en"

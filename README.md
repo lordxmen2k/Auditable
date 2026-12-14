@@ -81,7 +81,7 @@ Two scripts make the ledger mechanical rather than remembered:
 
 The book is finished and it builds. Forty-four chapters in seven parts, a
 mean of 1,848 words a chapter, eight computed figures, two covers drawn
-for this title, and a body of 87,945 words over 318 numbered pages. The
+for this title, and a body of 87,793 words over 321 numbered pages. The
 manuscript gate and the PDF gate both pass.
 
 The research is done: thirty-four of thirty-five identifiers resolve to the

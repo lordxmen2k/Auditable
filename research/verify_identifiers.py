@@ -14,6 +14,7 @@ the fix is in one place.
     python3 research/verify_identifiers.py --quiet    check only
 """
 
+import html
 import json
 import pathlib
 import re
@@ -84,6 +85,10 @@ MANUAL = {
                       "the archive returned 429 to the checker and was confirmed by search"),
     "oecd_ai_principles": ("OECD AI principles, oecd.org/en/topics/ai-principles.html; the host "
                            "returned 403 to the checker and was confirmed by search"),
+    "eu_ai_act": ("Regulation (EU) 2024/1689; EUR-Lex answers an automated request with a 202 "
+                  "challenge and an empty body, and the official text was fetched instead from "
+                  "the Publications Office's Cellar resource, both the original of 2024 and the "
+                  "consolidated text of 27 July 2026, which are held in research/sources/"),
 }
 
 
@@ -149,6 +154,40 @@ def crossref_record(doi, tries=4):
     }
 
 
+def publisher_record(url):
+    """The publisher's own metadata for a DOI, when the index has mangled it.
+
+    A few early German titles carry the replacement character in the
+    indexing service's stored metadata, where an umlaut or a sharp s
+    belongs. The publisher's page carries the right characters and is
+    the primary record, so the reference is written from the publisher
+    and the index's copy is recorded beside it.
+    """
+    try:
+        status, body = get(url)
+        if status != 200:
+            return None
+        text = body.decode("utf-8", "replace")
+    except Exception:
+        return None
+    out = {}
+    for name in ("citation_title", "citation_journal_title"):
+        m = re.search(r'<meta[^>]+name="%s"[^>]+content="([^"]*)"' % name, text)
+        if not m:
+            m = re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="%s"' % name, text)
+        if m:
+            out[name.replace("citation_", "")] = html.unescape(m.group(1)).strip()
+    if not out:
+        m = re.search(r"<title[^>]*>(.*?)</title>", text, re.S | re.I)
+        if m:
+            parts = [p.strip() for p in strip_tags(m.group(1)).split("|")]
+            if parts and parts[0]:
+                out["title"] = parts[0]
+            if len(parts) > 1 and parts[1]:
+                out["journal_title"] = parts[1]
+    return out or None
+
+
 def live(url):
     try:
         req = urllib.request.Request(url, headers=UA, method="GET")
@@ -186,8 +225,30 @@ def main():
         title_ok = rec is not None and fragment.lower() in rec.get("title", "").lower()
         link_ok = (res.get("http") or 500) < 400
         ok = title_ok or link_ok
+        repair = None
+        if rec is not None and ("�" in rec.get("title", "")
+                                or "�" in rec.get("container", "")):
+            # The index has mangled the characters of this title. The
+            # publisher's page is the primary record and carries them
+            # correctly, so the record is taken from there and the
+            # index's copy is kept beside it.
+            fix = publisher_record(res.get("final") or ("https://doi.org/" + doi))
+            if fix and fix.get("title"):
+                repair = {"source": res.get("final"),
+                          "index_title": rec.get("title"),
+                          "index_container": rec.get("container"),
+                          "publisher_title": fix.get("title"),
+                          "publisher_container": fix.get("journal_title", "")}
+                rec = dict(rec)
+                rec["title"] = fix["title"]
+                if fix.get("journal_title"):
+                    rec["container"] = fix["journal_title"]
+                title_ok = fragment.lower() in rec.get("title", "").lower()
+                ok = title_ok or link_ok
         results["doi"][key] = {"doi": doi, "expected": fragment, "resolved": ok,
                                 "crossref": rec, "resolution": res}
+        if repair:
+            results["doi"][key]["repair"] = repair
         return key, ok
 
     with ThreadPoolExecutor(max_workers=3) as pool:

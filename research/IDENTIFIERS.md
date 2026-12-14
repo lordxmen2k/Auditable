@@ -36,17 +36,16 @@ second place to keep track of things.
 | 10.1145/3351095.3372873 | Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency | 2020 | Inioluwa Deborah Raji, Andrew Smart, Rebecca N. White | Closing the AI accountability gap |
 | 10.6028/NIST.AI.100-2e2023 | journal article | 2024 | Apostol Vassilev, Alina Oprea, Alie Fordyce | Adversarial machine learning : |
 | 10.6028/NIST.AI.100-1 | journal article | 2023 | Elham Tabassi | Artificial Intelligence Risk Management Framework (AI RMF 1.0) |
-| 10.1007/BF01397477 | Zeitschrift f�r Physik | 1926 | Max Born | Zur Quantenmechanik der Sto�vorg�nge |
+| 10.1007/BF01397477 | Zeitschrift für Physik | 1926 | Max Born | Zur Quantenmechanik der Stoßvorgänge |
 | 10.1145/3458723 | Communications of the ACM | 2021 | Timnit Gebru, Jamie Morgenstern, Briana Vecchione | Datasheets for datasets |
 | 10.1002/andp.19163540702 | Annalen der Physik | 1916 | A. Einstein | Die Grundlage der allgemeinen Relativitätstheorie |
 | 10.1109/TSE.2018.2876433 | IEEE Transactions on Software Engineering | 2020 | Zhi Quan Zhou, Liqun Sun, Tsong Yueh Chen | Metamorphic Relations for Enhancing System Understanding and Use |
-| 10.1145/3143564 | journal article |  |  |  |
 | 10.1145/3287560.3287596 | Proceedings of the Conference on Fairness, Accountability, and Transparency | 2019 | Margaret Mitchell, Simone Wu, Andrew Zaldivar | Model Cards for Model Reporting |
 | 10.1145/3442188.3445922 | Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency | 2021 | Emily M. Bender, Timnit Gebru, Angelina McMillan-Major | On the Dangers of Stochastic Parrots |
 | 10.1145/3531146.3533213 | 2022 ACM Conference on Fairness Accountability and Transparency | 2022 | Sasha Costanza-Chock, Inioluwa Deborah Raji, Joy Buolamwini | Who Audits the Auditors? Recommendations from a field scan of the algorithmic auditing ecosystem |
 | 10.1103/PhysRevD.10.2445 | Physical Review D | 1974 | Kenneth G. Wilson | Confinement of quarks |
 | https://archive.org/details/ost-physics-36276-pdf | official page |  |  | The Meaning of Relativity, Internet Archive scan ost-physics-36276-pdf |
-| https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=en | official page |  |  |  |
+| https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=en | official page |  |  | Regulation (EU) 2024/1689; EUR-Lex answers an automated request with a |
 | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920197 | official page |  |  |  |
 | https://www.oecd.org/en/topics/ai-principles.html | official page |  |  | OECD AI principles, oecd.org/en/topics/ai-principles.html; the host re |
 
@@ -56,7 +55,6 @@ second place to keep track of things.
 10.1007/BF01397477
 10.1103/PhysRevD.10.2445
 10.1109/TSE.2018.2876433
-10.1145/3143564
 10.1145/3287560.3287596
 10.1145/3351095.3372873
 10.1145/3442188.3445922

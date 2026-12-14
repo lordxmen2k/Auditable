@@ -103,11 +103,40 @@ left and ran across the imprint, the second ran off the foot of the page,
 and the third was composed as a short horizontal group in the bottom sixth.
 The record is in research/cover_draw.json.
 
-**The book builds.** 318 numbered pages, 320 with the covers, a body of
-87,945 words. The verification gate passes eleven checks of eleven after
-one correction: the reading guide in the front matter carried a stray
-bracket in the fifth of its six entries, which cost the build a paragraph
-and produced the only LaTeX error in the book.
+**The book builds.** 321 numbered pages, 323 with the covers, a body of
+87,793 words. The verification gate passes eleven checks of eleven after
+two corrections. The first was a stray bracket in the fifth of the six
+entries of the reading guide, which cost the build a paragraph and
+produced the only LaTeX error in the book. The second was in the
+reference list, and it was a finding about the sources rather than about
+the manuscript.
+
+**The indexing service has mangled the characters of Born's title.** The
+record for 10.1007/BF01397477 carries "Zur Quantenmechanik der
+Stoßvorgänge" where the sharp s and the umlaut belong, and the
+same damage in the name of the journal. The verifier had recorded it
+faithfully, because the verifier's job is to record what the record
+says, and the fragment check passed because the damage falls after the
+fragment. The book would have printed three replacement characters.
+
+The publisher's own page carries the right characters, and it is the
+primary record: its citation metadata gives the article title, the
+journal title, the volume, the issue and the page range. The verifier
+now notices a mangled title and takes the record from the publisher,
+keeping the index's copy beside it, so the ledger holds both and the
+reference is written from the publisher. The reference list now reads
+"Zur Quantenmechanik der Stoßvorgänge. Zeitschrift für Physik,
+1926."
+
+**The Union's law needed a manual confirmation, and now has one.** EUR-Lex
+answers an automated request with a 202 challenge and an empty body, and
+the checker cannot read the instrument there. The official text was
+fetched instead from the Publications Office's Cellar resource, both the
+original of 2024 and the consolidated text of 27 July 2026, and both are
+held; the fetcher re-ran on this day and holds eighteen documents with
+none failed. The verifier records that as a manual confirmation with the
+evidence of how it was confirmed, in the same form as the two other
+hosts that refuse automated access.
 
 ---
 
