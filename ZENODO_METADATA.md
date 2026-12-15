@@ -61,9 +61,12 @@ it must generate a claim that the evidence could refuse, and the quantum
 vocabulary is held to that standard: gauge-group enumeration and interference
 geometry are load-bearing, and "AI is quantum" is not.
 
-Seven parts, forty-four chapters, eight computed figures, and a reference
-implementation in which every gate has a test that shows it catches the defect
-it exists for. Apache License 2.0.
+Seven parts, forty-four chapters, 349 pages, eight computed figures, and a
+reference implementation in which every gate has a test that shows it catches
+the defect it exists for. The function that decides each criterion is printed
+in the text beside it, so that the machinery can be read rather than taken on
+trust, and every paper the book relies on is explained in plain words at the
+first time it is used. Apache License 2.0.
 
 ## Creators
 
